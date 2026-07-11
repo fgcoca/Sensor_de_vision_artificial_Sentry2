@@ -1,0 +1,65 @@
+.center-text {
+  text-align: center;
+}
+
+.enlace-centrado {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.center-img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%; /* Opcional: ajusta el tamaño si lo deseas */
+}
+
+.center-img33 {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 33%; /* Opcional: ajusta el tamaño si lo deseas */
+}
+
+.center-img100 {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%; /* Opcional: ajusta el tamaño si lo deseas */
+}
+
+.center-img75 {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 75%; /* Opcional: ajusta el tamaño si lo deseas */
+}
+
+.center-img20 {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 20%; /* Opcional: ajusta el tamaño si lo deseas */
+}
+
+.img50 {
+  width: 50%;
+}
+
+.img40 {
+  width: 40%;
+}
+
+.img30 {
+  width: 30%;
+}
+
+.img20 {
+  width: 20%;
+}
+
+<figure markdown="span">
+  ![WiFi ESP32](../img/MB/globo_wifi.png){.center-img100}
+  <figcaption>Imagen creada con ChatGPT</figcaption>
+</figure>

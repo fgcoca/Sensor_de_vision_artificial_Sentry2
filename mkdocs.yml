@@ -1,0 +1,204 @@
+# 1. Información de la web
+site_name: Guia Fundamental Sentry2
+site_description: Página dedica a la descripción y uso de la cámara de visión artificial Sentry2
+site_author: Federico Coca
+site_url: https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/
+
+# 2. Repositorio
+repo_name: Sensor_de_vision_artificial_Sentry2
+repo_url: https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2
+edit_uri: ""
+
+# 3. Footer
+copyright:
+  Copyright &copy; Copyright y copia; 2025 Federico Coca –
+  <a href="#consent">Cambiar configuración de cookies</a>
+
+extra:
+  # Footer - No poner que está hecho con MkDocs
+  generator: true
+  # Footer - Iconos
+  social:
+    - icon: fontawesome/brands/bluesky
+      link: https://bsky.app/profile/fgcoca.bsky.social
+      name: Bluesky de Federico Coca
+    - icon: fontawesome/brands/github
+      link: https://github.com/fgcoca
+      name: Github de Federico Coca
+    - icon: fontawesome/brands/square-instagram
+      link: https://www.instagram.com/cocafederico/?hl=es
+      name: Instagram de Federico Coca
+
+# Cookies
+extra:
+  consent:
+    title: Consentimiento de cookies
+    description: 
+      Se utilizan cookies para reconocer las visitas repetidas
+      y sus preferencias, así como para medir la eficacia de 
+      nuestra documentación y si los usuarios encuentran lo que buscan.
+      Al aceptar, nos ayuda a mejorar nuestra documentación.
+    actions:
+      - accept
+      - reject
+      - manage
+
+# 4. Navegación
+nav:
+  - Introducción: index.md
+  - Conceptos básicos de Python 3: py3_10min.md
+  - Sentry2:
+    - Antes de: Sentry2/contSentry2.md
+    - Visión general del sensor Sentry2: Sentry2/vision_general.md
+    - Hardware: Sentry2/hard.md
+    - Algoritmos: Sentry2/vision.md
+    - Ideas de utilización y videos: Sentry2/ideas.md
+    - Sentry2 - WiFi: Sentry2/wifi_sentry2.md
+    - Sentry2 y MakeCode: Sentry2/sentry2_MC.md
+    - Sentry2 y STEAMakersBlocks: Sentry2/sentry2_SMBlocks.md
+    - Modo Sentry2MV (micropython): Sentry2/Sentry2MV.md
+    - Uso de CanMV a base de ejemplos:
+      - Introducción: Sentry2/introCanMV.md
+      - Conceptos básicos: Sentry2/basicos.md
+      - Dibujo: Sentry2/dibujo.md
+      - Filtros de imagen: Sentry2/filtrosCanMV.md
+      - Instantánea: Sentry2/snapshot.md
+      - Detección: Sentry2/deteccion.md
+      - Seguimiento: Sentry2/seguimiento.md
+      - Pantalla LCD: Sentry2/lcd.md
+      - Comparación de imágenenes: Sentry2/dif_cuadros_imagen.md
+      - Control del sensor IA: Sentry2/control_sentry2.md
+      - Etiquetas April: Sentry2/april.md
+    - Actualización del firmware: Sentry2/act_firmw.md
+    - Protocolo de comunicaciones: Sentry2/protocolo.md
+
+
+#- Ayuda:
+    #- Chuleta: ayuda/ayuda.md
+    #- Chuleta de Markdown: ayuda/markdown.md
+    #- Chuleta de Material Design: ayuda/material.md
+
+  - Miscelanea:
+    - Autor: Miscelanea/about.md 
+    - Licencias: Miscelanea/lic.md
+    - Software utilizado: Miscelanea/soft.md
+
+# 5. Google Analytics
+#google_analytics:
+#  - !!python/object/apply:os.getenv ["GOOGLE_ANALYTICS_KEY"]
+#  - auto
+
+extra_css:
+  - stylesheets/extra.css
+
+# 6. Configuración del tema
+theme:
+  name: material
+  # Color - Fuentes - Lenguaje
+  palette:
+    # Light Mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/lightbulb
+        name: Modo Oscuro
+      primary: light blue
+      accent: deep purple 
+    # Dark Mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/lightbulb-outline
+        name: Modo Claro
+      primary: light blue
+      accent: deep purple
+  # Fuente
+  font:
+    text: Roboto 
+    code: Roboto Mono 
+  # Lenguage
+  language: es
+  logo: img/favicon.png 
+  favicon: img/favicon.png 
+  # Icono del repo
+  icon:
+    repo: fontawesome/brands/github
+  # Pestañas de navegación y botón copiar
+  features:
+    #- navigation.tabs
+    - navigation.tabs.sticky #pestañas fijas
+    - content.code.copy # Botón copiar en bloques de código    
+# Caracteristicas especiales
+features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    # Experimental
+    - search.suggest
+    - search.highlight
+    - search.share
+
+# 7. Extensiones
+markdown_extensions:
+  # Python Markdown
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  # Python Markdown Extensions
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: false
+      linenums: false
+      linenums_style: pymdownx-inline
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+# 8. Necesario para la extensión pydownx.arithmatex
+extra_javascript:
+  - plugins/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# 9. Plugins
+plugins:
+  - search:
+      lang: es
+      separator: '[\s\-,:!=\[\]()"/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - glightbox:
+      touchNavigation: true
+      loop: false
+      effect: zoom
+      slide_effect: slide
+      width: "100%"
+      height: auto
+      zoomable: true
+      draggable: true
+      auto_caption: false
+      caption_position: bottom
