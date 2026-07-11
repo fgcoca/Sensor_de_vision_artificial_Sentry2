@@ -1,0 +1,2130 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Página dedica a la descripción y uso de la cámara de visión artificial Sentry2">
+      
+      
+        <meta name="author" content="Federico Coca">
+      
+      
+        <link rel="canonical" href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/sentry2_SMBlocks/">
+      
+      
+        <link rel="prev" href="../sentry2_MC/">
+      
+      
+        <link rel="next" href="../Sentry2MV/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Sentry2 y STEAMakersBlocks - Guia Fundamental Sentry2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduccion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-header__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Fundamental Sentry2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sentry2 y STEAMakersBlocks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-nav__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    Guia Fundamental Sentry2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../py3_10min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos de Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sentry2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contSentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general del sensor Sentry2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ideas de utilización y videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_MC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y MakeCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-iniciar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque Iniciar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#establecer-algoritmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Establecer algoritmo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#establecer-maximo-numero-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Establecer máximo número de resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#establecer-zoom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Establecer zoom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numero-de-resultados-del-algoritmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Número de resultados del algoritmo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obtener-los-valores-de-los-resultados-del-algoritmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtener los valores de los resultados del algoritmo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta de color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-de-tarjeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta de tarjeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-de-objeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta de objeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplos-de-utilizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplos de utilización
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejemplos de utilización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#contador-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contador de color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconocimiento-del-color-de-la-luz-de-un-semaforo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconocimiento del color de la luz de un semáforo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robot-seguidor-de-objeto-de-un-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robot seguidor de objeto de un color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-de-servo-con-etiquetas-april" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control de servo con etiquetas April
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alerta-por-desviacion-de-carril" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerta por desviación de carril
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alerta-por-desviacion-de-carril-con-3dbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerta por desviación de carril con 3DBot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconocimiento-de-logotipos-con-3dbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconocimiento de logotipos con 3DBot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conduccion-autonoma-con-tarjetas-de-trafico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conducción autónoma con tarjetas de tráfico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguir-una-cara" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguir una cara
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitor-de-postura-sentada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitor de postura sentada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desbloqueo-por-reconocimiento-facial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desbloqueo por reconocimiento facial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guardia-de-trafico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardia de tráfico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sentry2MV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10">
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de CanMV a base de ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso de CanMV a base de ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dibujo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dibujo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtrosCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instantánea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deteccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pantalla LCD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dif_cuadros_imagen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación de imágenenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../control_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control del sensor IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../april/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etiquetas April
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act_firmw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualización del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscelanea
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscelanea
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/lic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/soft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software utilizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bloque-iniciar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bloque Iniciar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#establecer-algoritmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Establecer algoritmo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#establecer-maximo-numero-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Establecer máximo número de resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#establecer-zoom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Establecer zoom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#numero-de-resultados-del-algoritmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Número de resultados del algoritmo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obtener-los-valores-de-los-resultados-del-algoritmo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtener los valores de los resultados del algoritmo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta de color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-de-tarjeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta de tarjeta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etiqueta-de-objeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Etiqueta de objeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejemplos-de-utilizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplos de utilización
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejemplos de utilización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#contador-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contador de color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconocimiento-del-color-de-la-luz-de-un-semaforo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconocimiento del color de la luz de un semáforo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#robot-seguidor-de-objeto-de-un-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Robot seguidor de objeto de un color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-de-servo-con-etiquetas-april" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control de servo con etiquetas April
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alerta-por-desviacion-de-carril" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerta por desviación de carril
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alerta-por-desviacion-de-carril-con-3dbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alerta por desviación de carril con 3DBot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconocimiento-de-logotipos-con-3dbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconocimiento de logotipos con 3DBot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conduccion-autonoma-con-tarjetas-de-trafico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conducción autónoma con tarjetas de tráfico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguir-una-cara" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguir una cara
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monitor-de-postura-sentada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitor de postura sentada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desbloqueo-por-reconocimiento-facial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desbloqueo por reconocimiento facial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guardia-de-trafico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guardia de tráfico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Sentry2 y STEAMakersBlocks</h1>
+
+<p>Antes de comenzar se recomienda encarecidamente leer los contenidos anteriores relativos a Sentry2.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/sentry_mas_SMB.png" data-desc-position="bottom"><img alt="Sentry 2 + STEAMakersBlocks" src="../../img/sentry2/sentry_mas_SMB.png"></a>  </p>
+<h2 id="introduccion"><font color="#007575"><strong>Introducción</strong></font><a class="headerlink" href="#introduccion" title="Permanent link">¶</a></h2>
+<p>Aunque podemos programar la cámara de visión artificial Sentry 2 con el IDE de Arduino (C++) o con MicroPython tienes más información, mayoritariamente en chino, en:</p>
+<ul>
+<li><a href="https://tosee.readthedocs.io/zh/latest/Common/Arduino/index.html">https://tosee.readthedocs.io/zh/latest/Common/Arduino/index.html</a></li>
+<li>y en <a href="https://tosee.readthedocs.io/zh/latest/Sentry2/microPython/index.html">https://tosee.readthedocs.io/zh/latest/Sentry2/microPython/index.html</a></li>
+<li>así como con <a href="https://tosee.readthedocs.io/zh/latest/Sentry2/Mixly/index.html">Mixly</a>, <a href="https://tosee.readthedocs.io/zh/latest/Sentry2/MindPlus/index.html">Mind+</a>, <a href="https://tosee.readthedocs.io/zh/latest/Sentry2/MakeCode/index.html">MakeCode</a> o <a href="https://www.bilibili.com/video/BV19h4y1g72X/">Scratch</a>.</li>
+</ul>
+<p><strong><a href="https://www.steamakersblocks.com/">STEAMakersBlocks</a></strong> facilita su programación con bloques que permiten:</p>
+<ul>
+<li>iniciar el dispositivo</li>
+<li>establecer el algoritmo de visión (escogiendo uno de los 8 tipos disponibles)</li>
+<li>establecer el número máximo de resultados esperados</li>
+<li>establecer el zoom de la cámara (entre 1 y 5)</li>
+<li>obtener el número de resultados</li>
+<li>obtener, para cada resultado, sus valores (coordenadas, tamaños e identificación)</li>
+<li>identificar la imagen obtenida en función del color, del tipo de tarjeta o del objeto</li>
+</ul>
+<p>Los bloques disponibles son:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/bloquesS2_SMB.png" data-desc-position="bottom"><img alt="Bloques Sentry 2 en STEAMakersBlocks" src="../../img/sentry2/bloquesS2_SMB.png"></a>  </p>
+<h3 id="bloque-iniciar"><font color="#AA0000"><strong>Bloque Iniciar</strong></font><a class="headerlink" href="#bloque-iniciar" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_inic.png" data-desc-position="bottom"><img alt="Bloque Iniciar" src="../../img/sentry2/B_inic.png"></a>  </p>
+<p>Podemos conectar a nuestra placa microcontroladora hasta 4 cámaras Sentry 2, y con este bloque podemos seleccionar las direcciones individuales del bus I2C.</p>
+<p>Es el primer bloque que utilizaremos siempre, concretamente dentro del blog <strong>Inicializar</strong>.</p>
+<h3 id="establecer-algoritmo"><font color="#AA0000"><strong>Establecer algoritmo</strong></font><a class="headerlink" href="#establecer-algoritmo" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_est_algorit.png" data-desc-position="bottom"><img alt="Establecer algoritmo" src="../../img/sentry2/B_est_algorit.png"></a>  </p>
+<p>Con este bloque escogeremos el algoritmo de visión que queremos utilizar, de entre los 8 disponibles:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_algorit_disp.png" data-desc-position="bottom"><img alt="Algoritmos disponibles" src="../../img/sentry2/B_algorit_disp.png"></a>  </p>
+<p>Es el segundo bloque que utilizaremos siempre, también dentro del bloque <strong>Inicializar</strong>, aunque podemos utilizarlo en cualquier otro lugar del programa si queremos cambiar el algoritmo de visión.</p>
+<p>Para más información sobre cada algoritmo, aquí tienes los enlaces:</p>
+<ul>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id1-color">ID:1 Color</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id2-blob-gotas-manchas-o-bloques-de-color">ID:2 Blob (bloques de color)</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id3-apriltag-etiquetas">ID:3 Apriltag (etiquetas)</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id4-line-lineas">ID:4 Line (lineas)</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id5-learning-aprendizaje">ID:5 Learning (aprendizaje)</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id6-card-tarjeta">ID:6 Card (tarjeta)</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id7-face-caras">ID:7 Face (Caras)</a></li>
+<li><a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id8-20class-objetos">ID:8 20Class (objetos)</a></li>
+</ul>
+<h3 id="establecer-maximo-numero-de-resultados"><font color="#AA0000"><strong>Establecer máximo número de resultados</strong></font><a class="headerlink" href="#establecer-maximo-numero-de-resultados" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_est_max_res.png" data-desc-position="bottom"><img alt="Establecer máximo número de resultados" src="../../img/sentry2/B_est_max_res.png"></a>  </p>
+<p>Generalmente estableceremos este valor a 1, pero puede interesarnos, en algunos casos, obtener más resultados.</p>
+<h3 id="establecer-zoom"><font color="#AA0000"><strong>Establecer zoom</strong></font><a class="headerlink" href="#establecer-zoom" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_est_zoom.png" data-desc-position="bottom"><img alt="Establecer zoom" src="../../img/sentry2/B_est_zoom.png"></a>  </p>
+<p>Aumentar el zoom hará que el objeto sea mayor, pero el campo de visión será más pequeño y verás menos. Reducir el zoom hará que el objeto sea menor, pero el campo de visión será mayor y te permitirá ver más.</p>
+<p>También puedes cambiar el zoom con el joystick de la cámara:</p>
+<ul>
+<li>Acercar (zoom in) → pulsación larga hacia arriba</li>
+<li>Alejar (zoom out) → pulsación larga hacia abajo</li>
+</ul>
+<p>Admite de 1 a 5 niveles de ajuste:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_est_zoom_niveles.png" data-desc-position="bottom"><img alt="Niveles de zoom" src="../../img/sentry2/B_est_zoom_niveles.png"></a>  </p>
+<h3 id="numero-de-resultados-del-algoritmo"><font color="#AA0000"><strong>Número de resultados del algoritmo</strong></font><a class="headerlink" href="#numero-de-resultados-del-algoritmo" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_num_res.png" data-desc-position="bottom"><img alt="Número de resultados del algoritmo" src="../../img/sentry2/B_num_res.png"></a>  </p>
+<p>Nos permite confirmar si se han obtenido resultados al aplicar el algoritmo seleccionado, concretando su número. Lo utilizaremos dentro de un bloque <strong>+ si … hacer …</strong> o de un bloque <strong>+ si … hacer … si no …</strong>, básicamente para comprobar si hay algún resultado al aplicar el algoritmo de visión.</p>
+<h3 id="obtener-los-valores-de-los-resultados-del-algoritmo"><font color="#AA0000"><strong>Obtener los valores de los resultados del algoritmo</strong></font><a class="headerlink" href="#obtener-los-valores-de-los-resultados-del-algoritmo" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_obtener_val_res.png" data-desc-position="bottom"><img alt="Obtener los valores de los resultados del algoritmo" src="../../img/sentry2/B_obtener_val_res.png"></a>  </p>
+<p>Cada algoritmo de visión devuelve 5 valores para cada resultado, que son (excepto para los algoritmos de reconocimiento de color, detección de líneas y aprendizaje profundo):</p>
+<p>· coordenada X<br>
+· coordenada Y<br>
+· ancho<br>
+· altura<br>
+· identificación de la etiqueta → valor numérico</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_obtener_val_res_opc.png" data-desc-position="bottom"><img alt="Opciones para los valores de los resultados del algoritmo" src="../../img/sentry2/B_obtener_val_res_opc.png"></a>  </p>
+<p>El algoritmo de reconocimiento de color devuelve estos 4 valores para cada resultado:</p>
+<p>· rojo (entre 0 y 255)<br>
+· verde (entre 0 y 255)<br>
+· azul (entre 0 y 255)<br>
+· identificación de la etiqueta (<strong>negro</strong>, <strong>blanco</strong>, <strong>rojo</strong>, <strong>verde</strong>, <strong>azul</strong>, <strong>amarillo</strong>, <strong>desconocido</strong>) → 1, 2 , 3, 4, 5, 6, 0</p>
+<p>Tienes toda la información en <a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id1-color">ID: 1 → Color</a></p>
+<p>El algoritmo de detección de líneas devuelve estos 5 valores para cada resultado:</p>
+<p>· coordenada X del punto final de la línea (superior)<br>
+· coordenada Y del punto final de la línea (superior)<br>
+· coordenada X del punto inicial de la línea (inferior) → es la opción Anchura del desplegable<br>
+· coordenada Y del punto inicial de la línea (inferior) → es la opción Altura del desplegable<br>
+· grados de la línea → es la opción ID de etiqueta del desplegable</p>
+<p>Tienes toda la información en ID: <a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id4-line-lineas">4 → Line (líneas)</a></p>
+<p>El algoritmo de aprendizaje profundo devuelve estos 5 valores para cada resultado:</p>
+<p>· fijo, 160<br>
+· fijo, 120<br>
+· fijo, 224<br>
+· fijo, 224<br>
+· identificación de la etiqueta de la imagen aprendida</p>
+<p>por lo que nosotros sólo utilizaremos uno, el que aparece como ID de etiqueta en el bloque, que es el número con el que se ha identificado la imagen al aplicar el algoritmo de aprendizaje con la cámara.</p>
+<p>Tienes toda la información en ID: <a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id5-learning-aprendizaje">5 → Learning (aprendizaje)</a></p>
+<h3 id="etiqueta-de-color"><font color="#AA0000"><strong>Etiqueta de color</strong></font><a class="headerlink" href="#etiqueta-de-color" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_etiq_color.png" data-desc-position="bottom"><img alt="Etiqueta de color" src="../../img/sentry2/B_etiq_color.png"></a>  </p>
+<p>Nos proporciona la identificación de la etiqueta del resultado obtenido al aplicar el algoritmo de reconocimiento de color o el algoritmo de reconocimiento de bloques de color:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_ident_etiq_color.png" data-desc-position="bottom"><img alt="Identificadores de la etiqueta de color" src="../../img/sentry2/B_ident_etiq_color.png"></a>  </p>
+<h3 id="etiqueta-de-tarjeta"><font color="#AA0000"><strong>Etiqueta de tarjeta</strong></font><a class="headerlink" href="#etiqueta-de-tarjeta" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_etiq_tarjeta.png" data-desc-position="bottom"><img alt="Etiqueta de tarjeta" src="../../img/sentry2/B_etiq_tarjeta.png"></a>  </p>
+<p>Nos proporciona la identificación de la etiqueta del resultado obtenido al aplicar el algoritmo de reconocimiento de tarjetas (tráfico, formas o números):</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_etiq_tarjeta_ident.png" data-desc-position="bottom"><img alt="Identificadores de la etiqueta de tarjeta" src="../../img/sentry2/B_etiq_tarjeta_ident.png"></a>  </p>
+<p>Tienes toda la información en <a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id6-card-tarjeta">ID: 6 → Card (tarjetas)</a></p>
+<h3 id="etiqueta-de-objeto"><font color="#AA0000"><strong>Etiqueta de objeto</strong></font><a class="headerlink" href="#etiqueta-de-objeto" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_etiq_object.png" data-desc-position="bottom"><img alt="Etiqueta de objeto" src="../../img/sentry2/B_etiq_object.png"></a>  </p>
+<p>Nos proporciona la identificación de la etiqueta del resultado obtenido al aplicar el algoritmo de reconocimiento de objetos predeterminados:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/B_etiq_object_ident.png" data-desc-position="bottom"><img alt="Identificadores de la etiqueta de objeto" src="../../img/sentry2/B_etiq_object_ident.png"></a>  </p>
+<p>Tienes toda la información en <a href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/#id8-20class-objetos">ID: 8 → 20Class (objetos)</a></p>
+<h2 id="ejemplos-de-utilizacion"><font color="#007575"><strong>Ejemplos de utilización</strong></font><a class="headerlink" href="#ejemplos-de-utilizacion" title="Permanent link">¶</a></h2>
+<h3 id="contador-de-color"><font color="#AA0000">Contador de color</font><a class="headerlink" href="#contador-de-color" title="Permanent link">¶</a></h3>
+<p>Cuando Sentry 2 detecta algo de color rojo, irá acumulando el número de detecciones que se mostrará en la consola serie. Cuando enviemos desde la consola serie la letra R, el valor del contador se pondrá a cero.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Contador_color.png" data-desc-position="bottom"><img alt="Contador de color" src="../../img/sentry2/P_Contador_color.png"></a><br>
+<strong><a href="../../program/Sentry2/Reconocer%20color%20con%20Sentry2.abp">Descargar el programa</a></strong></p>
+<p>Un posible resultado es el siguiente:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Contador_color_R.png" data-desc-position="bottom"><img alt="Resultado contador de color" src="../../img/sentry2/P_Contador_color_R.png"></a>  </p>
+<p>Un ejemplo de uso puede ser un sistema de clasificación de caramelos por colores en una línea de producción. La Sentry 2 estaría montada sobre la cinta transportadora y configurada para detectar distintas regiones de interés. El programa analizaría la salida del algoritmo de reconocimiento de color para cada región y, en base al color detectado, activaría un mecanismo (como un desviador neumático) para dirigir cada caramelo a su contenedor correspondiente.</p>
+<h3 id="reconocimiento-del-color-de-la-luz-de-un-semaforo"><font color="#AA0000">Reconocimiento del color de la luz de un semáforo</font><a class="headerlink" href="#reconocimiento-del-color-de-la-luz-de-un-semaforo" title="Permanent link">¶</a></h3>
+<p>Configuramos manualmente la Sentry2 para detectar bloques de color rojo, amarillo y verde. Sólo los bloques rojos y verdes situados en la zona central de la imagen pueden ser los colores emitidos por los semáforos.</p>
+<ul>
+<li>Si se reconoce la luz roja, se enciende el LED rojo y se muestra "ROJO" en la pantalla.</li>
+<li>Si se reconoce la luz verde, se enciende el LED verde y se muestra "VERDE" en la pantalla.</li>
+<li>Si se reconoce la luz amarilla, se apagan los dos LEDs y se muestra "NINGUNO" en la pantalla.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_rec_color_semaforo.png" data-desc-position="bottom"><img alt="Reconocimiento del color de la luz de un semáforo" src="../../img/sentry2/P_rec_color_semaforo.png"></a><br>
+<strong><em><a href="../../program/Sentry2/Sentry2_reconocer_color_luz_semaforo.abp">Descargar el programa</a></em></strong></p>
+<h3 id="robot-seguidor-de-objeto-de-un-color"><font color="#AA0000">Robot seguidor de objeto de un color</font><a class="headerlink" href="#robot-seguidor-de-objeto-de-un-color" title="Permanent link">¶</a></h3>
+<p>Se trata de un sistema de seguimiento de objetos donde un robot sigue un objeto de un color específico. El sensor detectaría el bloque de color y proporcionaría su posición, permitiendo al robot ajustar su movimiento para mantener el objeto dentro de su campo de visión.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota:</p>
+<p>El color del objeto a detectar hay que configurarlo previamente en la Sentry2 entrando en las opciones de "Blob" y dejando activo el color deseado.</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id2_param.png" data-desc-position="bottom"><img alt="Configuración de Blob en Sentry2" src="../../img/sentry2/id2_param.png"></a>  </p>
+<p>En la imagen anterior se ha configurado el color rojo como bloque de color a detectar.</p>
+<p>El programa completo y su descarga la tienes disponible en la imagen siguiente:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_robot_seguidor_color.png" data-desc-position="bottom"><img alt="Robot seguidor de objeto de un color" src="../../img/sentry2/P_robot_seguidor_color.png"></a><br>
+<strong><em><a href="../../program/Sentry2/3DBot_seguidor_objeto_color.abp">Descargar el programa</a></em></strong></p>
+<h3 id="control-de-servo-con-etiquetas-april"><font color="#AA0000">Control de servo con etiquetas April</font><a class="headerlink" href="#control-de-servo-con-etiquetas-april" title="Permanent link">¶</a></h3>
+<p>Utiliza diferentes etiquetas April para que cuando el resultado del reconocimiento sea 1, un servo gire a la izquierda. Si el resultado del reconocimiento es 2, hacia la derecha. En ambos casos, muestra en una pantalla OLED o en la matriz de leds 8x8 una flecha correspondiente a cada movimiento.</p>
+<p>El programa completo y su descarga la tienes disponible en la imagen siguiente:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Control_servo_April.png" data-desc-position="bottom"><img alt="Control de servo con etiquetas April" src="../../img/sentry2/P_Control_servo_April.png"></a><br>
+<strong><em><a href="../../program/Sentry2/Control_servo_April.abp">Descargar el programa</a></em></strong></p>
+<h3 id="alerta-por-desviacion-de-carril"><font color="#AA0000">Alerta por desviación de carril</font><a class="headerlink" href="#alerta-por-desviacion-de-carril" title="Permanent link">¶</a></h3>
+<p>Se trata de crear un sistema de alerta de desviación de carril para una bicicleta. La Sentry2 debe estar orientada hacia delante en la parte delentera de la bicicleta para detectar las líneas de la carretera. El programa analiza la salida con el algoritmo de detección de líneas (específicamente el ángulo de la línea detectada respecto a la dirección de la bicicleta) y emite una alerta sonora si la bicicleta comienza a desviarse demasiado hacia la derecha o izquierda de las líneas detectadas.</p>
+<p>El programa completo utilizando una ESP32 STEAMakers, la Sentry2, un zumbador y una pantalla OLED lo tienes disponible en la imagen siguiente, debajo de la cual está el enlace para su descarga:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Alerta_desv_carril_SM.png" data-desc-position="bottom"><img alt="Alerta por desviación de carril con ESP32 STEAMakers" src="../../img/sentry2/P_Alerta_desv_carril_SM.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Alerta_desv_carril_SM.abp">Descargar el programa</a></em></strong></p>
+<h3 id="alerta-por-desviacion-de-carril-con-3dbot"><font color="#AA0000">Alerta por desviación de carril con 3DBot</font><a class="headerlink" href="#alerta-por-desviacion-de-carril-con-3dbot" title="Permanent link">¶</a></h3>
+<p>Se trata de aplicar el ejemplo anterior al robot 3DBot.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Alerta_desv_carril_3DBot.png" data-desc-position="bottom"><img alt="Alerta por desviación de carril con 3DBot" src="../../img/sentry2/P_Alerta_desv_carril_3DBot.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Alerta_desv_carril_3DBot.abp">Descargar el programa</a></em></strong></p>
+<h3 id="reconocimiento-de-logotipos-con-3dbot"><font color="#AA0000">Reconocimiento de logotipos con 3DBot</font><a class="headerlink" href="#reconocimiento-de-logotipos-con-3dbot" title="Permanent link">¶</a></h3>
+<p>En primer lugar hay que entrenar la Sentry2 para que reconozca los logotopos que vamos a utilizar. En este caso serán el de <a href="../../img/aux/20thcenturyfox.png">20<sup>th</sup> Century Fox</a>, <a href="../../img/aux/StarWars.png">Star Wars</a> y <a href="../../img/aux/Ghostbusters.png">Ghostbusters</a>. Para que el programa coincida hazlo en el orden citado, y así los identificadores de cada imagen serán, respectivamente, 1, 2 y 3. Programa el 3DBot para que reproduzca la melodía asociada a cada imagen cuando la mostramos en la Sentry2.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_reconocimiento_logos.png" data-desc-position="bottom"><img alt="Reconocimiento de logotipos con 3DBot" src="../../img/sentry2/P_reconocimiento_logos.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_reconocimiento_logos.abp">Descargar el programa</a></em></strong></p>
+<p>Propuestas similares de ejercicios son:</p>
+<ul>
+<li><strong>Reconocimiento de dígitos escritos a mano.</strong> Escribe a mano los números 1, 2 y 3 en tamaño grande y con cierto grosor en un papel blanco. Realiza el entrenamiento en secuencia, haciendo que la etiqueta 1 corresponda al número 1, la etiqueta 2 al número 2 y la etiqueta 3 al número 3. Después del entrenamiento, utiliza la Sentry2 para reconocer los dígitos escritos a mano y mostrar los resultados del reconocimiento en la pantalla OLED.</li>
+<li><strong>Papelera inteligente.</strong> Entrena diferentes patrones de basura, como la etiqueta de entrenamiento 1 para cáscaras de plátano, la etiqueta 2 para las espinas de pescado, la etiqueta 3 para las botellas, la etiqueta 4 para los recipientes de papel, etc. Una vez completado el entrenamiento, cuando Sentry2 reconozca los patrones de las pieles de plátano y las espinas de pescado, mostrará un icono de verificación que indicará que se trata de residuos orgánicos. El resto no son orgńaicos y se tratan como desconocidos mostrándose un signo de interrogación.</li>
+<li><strong>Sistema de identificación de fruta.</strong> Se podría entrenar la Sentry2 con imágenes de distintos tipos de fruta (manzanas, plátanos, naranjas, etc.) asignando una etiqueta a cada tipo. Cuando un cliente coloca una fruta frente a la cámara, el algoritmo de aprendizaje profundo intentaría identificarla y proporcionaría esta información a un sistema de punto de venta o a una aplicación móvil.</li>
+<li><strong>Identificación de plantas o flores.</strong> Entrena la Sentry2 para que reconozca plantas o flores específicas. Al detectarlas, ofrece información educativa o activa riego automático específico por planta.</li>
+<li><strong>Resolución matemática.</strong> Entrena la Sentry2 para que reconozca tarjetas con los símbolos de las operaciones básicas (suma, resta, multiplicación y división) y tarjetas con los diez primeros números (del 0 al 9). Una vez entrenada la Sentry2, coloca 3 tarjetas horizontalmente. La primera y la tercera son tarjetas de un solo número, y la segunda tarjeta, la del medio, es una tarjeta con un operador de suma, resta, multiplicación o división "+ - * /", como "2", "+", "7". Coloca las 3 tarjetas dentro del campo de visión de Sentry2 y, a continuación, acciona un pulsador. En ese momento se empieza a calcular el problema de matemáticas con las tarjetas detectadas y el resultado del cálculo se muestran en la pantalla OLED.</li>
+</ul>
+<h3 id="conduccion-autonoma-con-tarjetas-de-trafico"><font color="#AA0000">Conducción autónoma con tarjetas de tráfico</font><a class="headerlink" href="#conduccion-autonoma-con-tarjetas-de-trafico" title="Permanent link">¶</a></h3>
+<p>Controla el desplazamiento del 3DBot mediante las tarjetas de tráfico, como avanzar, girar a la izquierda, girar a la derecha, detenerse, acelerar o frenar.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_cond_aut_tarjetas_trafico.png" data-desc-position="bottom"><img alt="Conducción autónoma con tarjetas de tráfico" src="../../img/sentry2/P_cond_aut_tarjetas_trafico.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_cond_aut_tarjetas_trafico.abp">Descargar el programa</a></em></strong></p>
+<h3 id="seguir-una-cara"><font color="#AA0000">Seguir una cara</font><a class="headerlink" href="#seguir-una-cara" title="Permanent link">¶</a></h3>
+<p>Utiliza la coordenada horizontal (X) de la orientación de cualquier cara para determinar si el robot 3DBot debe moverse hacia la izquierda, hacia la derecha o recto. Si no se detecta ninguna cara, el robot se detiene.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Seguir_cara.png" data-desc-position="bottom"><img alt="Seguir una cara" src="../../img/sentry2/P_Seguir_cara.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Seguir_cara.abp">Descargar el programa</a></em></strong></p>
+<h3 id="monitor-de-postura-sentada"><font color="#AA0000">Monitor de postura sentada</font><a class="headerlink" href="#monitor-de-postura-sentada" title="Permanent link">¶</a></h3>
+<p>Utiliza las coordenadas horizontales y verticales de la orientación de la cara para determinar si la postura sentada es correcta y utiliza la anchura de la cara para determinar si la cara está demasiado cerca de la mesa o lejos. Si la postura sentada no cumple con los requisitos, se emitirá un sonido de aviso y se mostrará la ubicación actual. La pantalla OLED facilita a los usuarios ajustar su postura sentada.</p>
+<div class="admonition note">
+<p class="admonition-title">NOTAS:</p>
+<ul>
+<li>Configura en la cámara las coordenadas absolutas (319 x 239)</li>
+<li>La postura correcta sería la correspondiente a X = 160 e Y = 120 y W = 80 y H = 60</li>
+<li>Se dibuja un píxel en la OLED mapeando el X y la Y</li>
+<li>Se dibuja un rectángulo en la OLED mapeando las coordenadas (x y y) de la esquina superior izquierda y la anchura y la altura de la cara</li>
+</ul>
+</div>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Monitor_postura_sentada.png" data-desc-position="bottom"><img alt="Monitor de postura sentada" src="../../img/sentry2/P_Monitor_postura_sentada.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Monitor_postura_sentada.abp">Descargar el programa</a></em></strong></p>
+<h3 id="desbloqueo-por-reconocimiento-facial"><font color="#AA0000">Desbloqueo por reconocimiento facial</font><a class="headerlink" href="#desbloqueo-por-reconocimiento-facial" title="Permanent link">¶</a></h3>
+<p>Cuando la Sentry2 detecta y reconoce la cara de una persona, se desbloquean, por ejemplo, todas las funcionalidades de un coche y se enciende un LED verde y suena un mensaje personalizado de bienvenida.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Desbloqueo_reconoc_facial.png" data-desc-position="bottom"><img alt="Desbloqueo por reconocimiento facial" src="../../img/sentry2/P_Desbloqueo_reconoc_facial.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Desbloqueo_reconoc_facial.abp">Descargar el programa</a></em></strong></p>
+<h3 id="guardia-de-trafico"><font color="#AA0000">Guardia de tráfico</font><a class="headerlink" href="#guardia-de-trafico" title="Permanent link">¶</a></h3>
+<p>Se trata de supervisar los carriles de vehículos a motor y emitir avisos si se detectan peatones o bicicletas. A continuación se dan dos versiones de un posible programa.</p>
+<div class="admonition failure">
+<p class="admonition-title">ADVERTENCIA</p>
+<p><b>En el experimento de simulación se utilizan tarjetas que representan personas, bicicletas y automóviles con el fin de modelar distintos escenarios. Es importante destacar que este procedimiento está diseñado exclusivamente para fines experimentales y no debe implementarse en contextos reales.</b></p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Primera versión</label><label for="__tabbed_1_2">Variante</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Guardia_trafico1.png" data-desc-position="bottom"><img alt="Desbloqueo por reconocimiento facial" src="../../img/sentry2/P_Guardia_trafico1.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Guardia_trafico1.abp">Descargar el programa</a></em></strong></p>
+</div>
+<div class="tabbed-block">
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/P_Guardia_trafico2.png" data-desc-position="bottom"><img alt="Desbloqueo por reconocimiento facial" src="../../img/sentry2/P_Guardia_trafico2.png"></a><br>
+<strong><em><a href="../../program/Sentry2/P_Guardia_trafico2.abp">Descargar el programa</a></em></strong></p>
+</div>
+</div>
+</div>
+<p>A continuación se realiza un propuesta de ejercicio para resolver:</p>
+<p>Implementar un sistema de asistencia visual para el hogar que identifica objetos cotidianos. La Sentry2 podría estar instalada en un lugar fijo de la casa (por ejemplo, en la cocina). Un programa podría utilizar el algoritmo de reconocimiento de 20 objetos para identificar los elementos que se encuentran en el campo de visión (taza, botella, silla, etc.) y proporcionar esta información al usuario mediante una salida de voz, ayudando a personas con dificultades de visión a interactuar con su entorno.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © Copyright y copia; 2025 Federico Coca – <a href="#consent">Cambiar configuración de cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>Consentimiento de cookies</h4>
+<p>Se utilizan cookies para reconocer las visitas repetidas y sus preferencias, así como para medir la eficacia de nuestra documentación y si los usuarios encuentran lo que buscan. Al aceptar, nos ayuda a mejorar nuestra documentación.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked="">
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Aceptar</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Rechazar</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestionar cookies</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../plugins/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

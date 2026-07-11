@@ -1,0 +1,3552 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Página dedica a la descripción y uso de la cámara de visión artificial Sentry2">
+      
+      
+        <meta name="author" content="Federico Coca">
+      
+      
+        <link rel="canonical" href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/vision/">
+      
+      
+        <link rel="prev" href="../hard/">
+      
+      
+        <link rel="next" href="../ideas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Algoritmos - Guia Fundamental Sentry2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#resumen" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-header__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Fundamental Sentry2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Algoritmos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-nav__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    Guia Fundamental Sentry2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../py3_10min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos de Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sentry2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contSentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general del sensor Sentry2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-los-algoritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción a los algoritmos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción a los algoritmos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#id1-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:1 Color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id2-blob-gotas-manchas-o-bloques-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:2 Blob (Gotas, manchas o bloques de color)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id3-apriltag-etiquetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:3 Apriltag\(^*\) (etiquetas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id4-line-lineas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:4 Line (lineas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id5-learning-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:5 Learning\(^*\) (aprendizaje)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id6-card-tarjeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:6 Card\(^*\) (tarjeta)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id7-face-caras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:7 Face\(^*\) (Caras)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id8-20class-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:8 20Class\(^*\) (objetos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id9-codigo-qr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:9 Código QR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id10-custom-personalizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:10 Custom (Personalizado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id11-motion-movimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:11 Motion (Movimiento)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejecutardetener-algoritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejecutar/Detener algoritmos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejecutar/Detener algoritmos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desde-la-pagina-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desde la página de configuración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#con-el-joystick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con el joystick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#con-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datos-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datos de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#visualizacion-de-datos-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualización de datos de resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obtencion-de-datos-de-resultados-mediante-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtención de datos de resultados mediante comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ideas de utilización y videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_MC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y MakeCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_SMBlocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sentry2MV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10">
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de CanMV a base de ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso de CanMV a base de ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dibujo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dibujo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtrosCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instantánea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deteccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pantalla LCD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dif_cuadros_imagen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación de imágenenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../control_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control del sensor IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../april/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etiquetas April
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act_firmw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualización del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscelanea
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscelanea
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/lic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/soft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software utilizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listado
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-los-algoritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción a los algoritmos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Introducción a los algoritmos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#id1-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:1 Color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id2-blob-gotas-manchas-o-bloques-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:2 Blob (Gotas, manchas o bloques de color)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id3-apriltag-etiquetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:3 Apriltag\(^*\) (etiquetas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id4-line-lineas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:4 Line (lineas)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id5-learning-aprendizaje" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:5 Learning\(^*\) (aprendizaje)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id6-card-tarjeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:6 Card\(^*\) (tarjeta)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id7-face-caras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:7 Face\(^*\) (Caras)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id8-20class-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:8 20Class\(^*\) (objetos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id9-codigo-qr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:9 Código QR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id10-custom-personalizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:10 Custom (Personalizado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#id11-motion-movimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ID:11 Motion (Movimiento)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejecutardetener-algoritmos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejecutar/Detener algoritmos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejecutar/Detener algoritmos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#desde-la-pagina-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desde la página de configuración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#con-el-joystick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con el joystick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#con-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Con comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datos-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datos de resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datos de resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#visualizacion-de-datos-de-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visualización de datos de resultados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obtencion-de-datos-de-resultados-mediante-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Obtención de datos de resultados mediante comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Algoritmos</h1>
+
+<h2 id="resumen"><font color="#007575"><strong>Resumen</strong></font><a class="headerlink" href="#resumen" title="Permanent link">¶</a></h2>
+<p>El sensor de visión Sentry2 integra una variedad de algoritmos de visión offline para reconocer objetos sin necesidad de conexión a la red, y el chip ESP8285-WiFi integrado permite realizar la función de reconocimiento de imágenes basada en la nube.</p>
+<h2 id="listado"><font color="#007575"><strong>Listado</strong></font><a class="headerlink" href="#listado" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: center;">Nombre</th>
+<th>Resumen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">Color</td>
+<td>Devuelve información sobre el color (valores RGB y una etiqueta de clasificación) de hasta 25 regiones de reconocimiento.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">Blob<br>(Burbuja)<br></td>
+<td>Detectar un bloque de color específico. Admite la detección de bloques de color negro, blanco, rojo, verde, azul y amarillo</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Apriltag <span class="arithmatex">\(^*\)</span></td>
+<td>Reconoce etiquetas Apriltags en los formatos 16H5, 25H9 o 36H11 (predeterminado: 36H11), hasta 25 etiquetas del mismo formato simultáneamente</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">Line</td>
+<td>Detecta hasta 5 líneas en la imagen simultáneamente y devuelve las coordenadas de los dos puntos extremos y el ángulo de inclinación</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">Learning <span class="arithmatex">\(^*\)</span></td>
+<td>Entrenar objetos y clasificarlos. Hasta 25 datos. No requiere ordenador</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">Card <span class="arithmatex">\(^*\)</span></td>
+<td>Identificar patrones predefinidos de tarjetas. La versión C solo reconoce 10 de tráfico</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">Face <span class="arithmatex">\(^*\)</span></td>
+<td>Detección y reconocimiento facial, compatible con detección de máscaras, puede almacenar datos de 15 modelos</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">20Class <span class="arithmatex">\(^*\)</span></td>
+<td>Clasifica 20 objetos comunes, como gato, coche, persona, etc. No soportado en la versión Consumer</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">QrCode</td>
+<td>Detecta y descodifica un código QR generado por no más de 25 caracteres</td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">Custom</td>
+<td>Ejecutar algoritmos personalizados que se ejecutan en el chip ESP8285-WiFi integrado</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">Motion</td>
+<td>Determinar si hay áreas en movimiento en la imagen. No soportado en la versión Consumer</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>Los algoritmos sin asterisco (*) pueden ejecutarse simultáneamente, mientras que los algoritmos marcados con asterisco solo pueden ejecutarse uno a la vez, aunque pueden ejecutarse en paralelo con algoritmos sin asterisco. Tenga en cuenta que la paralelización de varios algoritmos reducirá la velocidad de procesamiento general.</li>
+<li>Algunos algoritmos admiten la detección o el reconocimiento de varios objetos a la vez. Sin embargo, ciertos controladores principales, como Arduino Nano y UNO, carecen de suficiente RAM para recibir todos los datos de los resultados, por lo que se debe prestar atención al utilizarlos para evitar el desbordamiento de datos.</li>
+<li>Para recibir datos de más de cinco resultados de reconocimiento, se recomienda utilizar un controlador principal con mayor capacidad de RAM.</li>
+</ul>
+</div>
+<h2 id="introduccion-a-los-algoritmos"><font color="#007575"><strong>Introducción a los algoritmos</strong></font><a class="headerlink" href="#introduccion-a-los-algoritmos" title="Permanent link">¶</a></h2>
+<h3 id="id1-color"><font color="#AA0000"><strong>ID:1 Color</strong></font><a class="headerlink" href="#id1-color" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+El usuario puede establecer desde una hasta 25 regiones para el reconocimiento de colores y obtener los valores R (rojo), G (verde) y B (azul) y la etiqueta de cada región. Las coordenadas y el tamaño de cada región se pueden configurar.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/color.png" data-desc-position="bottom"><img alt="ID:1 Color. Resumen" src="../../img/sentry2/color.png"></a>  </p>
+<ul>
+<li><strong>Etiqueta Color</strong><br>
+Una etiqueta de color es un número que se utiliza para representar un color:</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/etiq_color.png" data-desc-position="bottom"><img alt="ID:1 Color. Etiqueta Color" src="../../img/sentry2/etiq_color.png"></a>  </p>
+<p>Sentry2 define 7 categorías de color, cada una asociada a una etiqueta de clasificación:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Etiqueta</th>
+<th>Nombre</th>
+<th style="text-align: center;">Etiqueta</th>
+<th>Nombre</th>
+<th style="text-align: center;">Etiqueta</th>
+<th>Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Negro (Black)</td>
+<td style="text-align: center;">2</td>
+<td>Blanco (White)</td>
+<td style="text-align: center;">3</td>
+<td>Rojo (Red)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Verde (Green)</td>
+<td style="text-align: center;">5</td>
+<td>Azul (Blue)</td>
+<td style="text-align: center;">6</td>
+<td>Amarillo (Yellow)</td>
+</tr>
+<tr>
+<td style="text-align: center;">0</td>
+<td>Desconocido (Unknown)</td>
+<td style="text-align: center;"></td>
+<td></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Nota:</p>
+<p>Otros colores comunes, como el morado, el cian (azul verdoso), el naranja y el gris, difieren ligeramente de uno o varios colores de la tabla, lo que aumenta la probabilidad de que se produzcan errores de reconocimiento. Estos colores se clasifican como "Desconocido" (etiqueta 0) de forma predeterminada. Si es necesario reconocerlos, se recomienda identificarlos manualmente basándose en los valores RGB devueltos.</p>
+</div>
+<ul>
+<li><strong>Parámetros</strong><br>
+El usuario puede configurar las coordenadas y el tamaño para el reconocimiento. En caso de que estos parámetros no estén configurados, el algoritmo funcionará con los valores por defecto que se especifican a continuación:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Parámetro</th>
+<th>Descripción</th>
+<th style="text-align: center;">Valor por defecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada X del centro de la región</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada Y del centro de la región</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho de la región</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto de la región</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Ninguno</td>
+<td style="text-align: center;">-</td>
+</tr>
+</tbody>
+</table>
+<p>Al accionar el joystick, se pueden seleccionar las siguientes opciones preestablecidas que se proporcionan en la página de configuración del algoritmo:</p>
+<ul>
+<li>
+<p>Cuadrícula (X x Y)<br>
+1x1, 2x2, 3x3, 4x4, 5x5, 1x10, 2x10, 6x1, 6x2</p>
+</li>
+<li>
+<p>Tamaño (Ancho x Alto) en el sistema de coordenadas por porcentaje<br>
+2x2, 4x4, 8x8, 16x16, 32x32</p>
+</li>
+<li>
+<p>Tamaño (Ancho x Alto) en el sistema de coordenadas absolutas<br>
+1x1, 2x3, 3x4, 6x8, 9x12</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">NOTA:</p>
+<p>Para representar un cuadrado en el sistema de coordenadas porcentuales, la anchura y la altura no son iguales, sino que se ajustan a la relación 3:4. Por ejemplo, si la anchura de un cuadrado es del 12%, entonces su altura h debe ser 12/3 × 4 = 16%.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/parametros.png" data-desc-position="bottom"><img alt="ID:1 Color. Parámetros" src="../../img/sentry2/parametros.png"></a>  </p>
+</div>
+<ul>
+<li><strong>Resultados</strong><br>
+En la pantalla aparecerá un recuadro rectangular que identifica el color, y un recuadro de cuatro esquinas que identifica el color desconocido.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/resultados.png" data-desc-position="bottom"><img alt="ID:1 Color. Resultados" src="../../img/sentry2/resultados.png"></a>  </p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>R, valor del canal rojo con rango 0 a 255</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>G, valor del canal verde con rango 0 a 255</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>B, valor del canal azul con rango 0 a 255</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Etiqueta de clasificación de color</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Consejos:</p>
+<ul>
+<li>Cuando el área de reconocimiento es pequeña (por ejemplo, 2 x 2), el reconocimiento es rápido, pero, debido al número limitado de píxeles, el resultado es menos fiable y se ve fácilmente afectado. Esto solo es adecuado para aplicaciones con un fondo simple.</li>
+<li>Por el contrario, cuando el área de reconocimiento es grande (por ejemplo, 20 x 20), el mayor número de píxeles ayuda a filtrar la interferencia de los colores variados dentro del área, lo que da como resultado una mayor fiabilidad. Sin embargo, la velocidad de reconocimiento será más lenta.</li>
+<li>Si varios colores ocupan áreas similares dentro de la región de reconocimiento, el valor de la etiqueta puede fluctuar de forma impredecible.</li>
+</ul>
+</div>
+<h3 id="id2-blob-gotas-manchas-o-bloques-de-color"><font color="#AA0000"><strong>ID:2 Blob (Gotas, manchas o bloques de color)</strong></font><a class="headerlink" href="#id2-blob-gotas-manchas-o-bloques-de-color" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+El algoritmo detecta si hay bloques de colores y tamaño especificados en la imagen y devuelve las coordenadas de su centro y el tama
+ño si se detecta. Los algoritmos Color y Blob tienen las mismas etiquetas de clasificación.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id2_res.png" data-desc-position="bottom"><img alt="ID:2 Blob. Resumen" src="../../img/sentry2/id2_res.png"></a>  </p>
+<ul>
+<li><strong>Parámetros</strong><br>
+Es posible especificar el límite de la cantidad de bloques de cada color, su tamaño mínimo y su color. Si estos parámetros no están configurados, el algoritmo funcionará con los valores predeterminados que se indican a continuación:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+<th style="text-align: center;">Valor por defecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Ninguno</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Ninguno</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Anchura mínima (W) del bloque objetivo</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Altura mínima (H) del bloque objetivo</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Etiqueta de clasificación por colores (L) para el bloq8ue objetivo. Los valores 1-6 corresponden a colores predeterminados, mientras que los valores 11-16 corresponden a colores personalizados</td>
+<td style="text-align: center;">3 (Red)</td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id2_param.png" data-desc-position="bottom"><img alt="ID:2 Blob. Parámetros" src="../../img/sentry2/id2_param.png"></a>  </p>
+<p>Al accionar el joystick, se pueden seleccionar las siguientes opciones preestablecidas que se proporcionan en la página de configuración del algoritmo:</p>
+<div class="admonition quote">
+<p><strong>Nivel de rendimiento del algoritmo</strong>. Son seleccionables tres niveles de rendimiento: "Sensitive - Sensible", "Balance - Equilibrado" y "Accurate - Preciso".</p>
+<ul>
+<li>Sensitive: Este nivel tiene una alta velocidad de reconocimiento y una alta tasa de fotogramas.</li>
+<li>Balance: Valor por defecto</li>
+<li>Accurate: Este nivel tiene mejores efectos de reconocimiento y seguimiento, pero la velocidad de detección disminuirá y el número de resultados de detección no será superior a uno.</li>
+</ul>
+<p><strong>Número máximo de bloques</strong>: Soporta de 1 a 5 bloques para cada color.</p>
+<p><strong>Tamaño mínimo del bloque</strong>:</p>
+<p>En sistema de coordenadas absolutas:<br>
+Tamaño (W x H): 2x2, 4x4, 8x8, 16x16, 32x32, 64x64, 128x128 píxeles</p>
+<p>En sistema de coordenadas porcentuales:<br>
+Tamaño (W x H): 1x1, 2x3, 3x4, 6x8, 9x12, 21x28, 42x56 %</p>
+<p><strong>Color a detectar</strong>: Los ajustes se realizan mediante botones con el dibujo de un ojo. El icono del botón de un color habilitado es un ojo normal, mientras que el icono del botón de un color deshabilitado es un ojo tachado con una barra. El algoritmo admite la habilitación de uno o más colores simultáneamente. La compatibilidad con colores personalizados se introdujo a partir del firmware V2.5.X. Al hacer clic en un botón para ajustar el color, el estado cambia entre: Habilitar color predeterminado → Habilitar color personalizado → Deshabilitar color.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>Si la página de configuración de colores personalizados se abre mediante un botón determinado, el color personalizado generado se asociará a dicho botón y se le asignará la etiqueta de color correspondiente. Los botones, de izquierda a derecha, corresponden a las etiquetas de colores personalizados del 11 al 16.</li>
+<li>La velocidad de detección de los bloques de colores personalizados es más lenta que la de los bloques de colores predeterminados. Para mejorar la velocidad de detección, establece el rendimiento del algoritmo en el nivel "Sensible".</li>
+</ul>
+</div>
+<ul>
+<li><strong>Resultados</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id2_result.png" data-desc-position="bottom"><img alt="ID:2 Blob. Resultados" src="../../img/sentry2/id2_result.png"></a>  </p>
+<p>Cuando el controlador principal obtiene los resultados de la detección, el algoritmo devuelve los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horixontal (X) del centro del bloque</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro del bloque</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho (W) del bloque</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto (H) del bloque</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Etiqueta de clasificación por color (L)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Consejos:</p>
+<ul>
+<li>Cuando se rastrea un solo objeto, por ejemplo, la línea negra durante el seguimiento de líneas o una pelota, se debe establecer el recuento máximo de detección en 1 para mejorar la velocidad de detección y reducir los falsos positivos.</li>
+<li>El uso de una región de reconocimiento más pequeña con el modo preciso permite detectar objetos distantes.</li>
+<li>Al detectar grandes manchas de color, la velocidad de detección disminuye significativamente. En este caso, cambia al modo sensible.</li>
+<li>Si hay un sesgo de color en la imagen, bloquea el balance de blancos o ajusta otros parámetros de la cámara para corregir el color.</li>
+</ul>
+</div>
+<h3 id="id3-apriltag-etiquetas"><font color="#AA0000"><strong>ID:3 Apriltag<span class="arithmatex">\(^*\)</span> (etiquetas)</strong></font><a class="headerlink" href="#id3-apriltag-etiquetas" title="Permanent link">¶</a></h3>
+<p>Los <a href="https://april.eecs.umich.edu/software/apriltag">AprilTag</a> son marcadores visuales para detección e identificación mediante sistemas de visión artificial desarrollados por investigadores de la universidad de Michigan.</p>
+<p>Tecnicamente su diseño fiducial y sistema de codificación se basan en lexicografia. El sistema se describe en los artículos enlazados en la web anterior.</p>
+<p>Conceptualmente son similares a los códigos QR pero diseñados para cargas de datos mucho mas pequeñas (entre 4 y 12 bits), lo que permite una detección mejor a mayor distancia. Están diseñados para calcular su posición 3D precisa respecto a la cámara.</p>
+<p>Se utilizan como marcadores fiduciales en robótica y otras aplicaciones.</p>
+<p>Un marcador fiducial o solamente fiducial es un objeto colocado en el campo de visión de un sistema de imágenes que aparece en la imagen producida, para su uso como punto de referencia o medida.</p>
+<p>Su nombre procede del laboratorio de robótica "April" de la Universidad de Michigan, siendo AprilTag una biblioteca y algoritmo que permite a un sistema identificar características en hasta seis grados de libertad.</p>
+<ul>
+<li><strong>Resumen</strong><br>
+Este algoritmo detecta si hay AprilTags en las imágenes, los identifica y genera sus ID, y admite tres formatos de codificación: 16H5, 25H9 y 36H11.</li>
+</ul>
+<p>Antes de ejecutar el algoritmo, se debe seleccionar un formato de codificación; el predeterminado es 36H11.</p>
+<p>No se pueden reconocer AprilTags con diferentes formatos de codificación simultáneamente, pero el algoritmo puede reconocer hasta 25 AprilTags del mismo formato al mismo tiempo.</p>
+<div class="admonition warning">
+<p class="admonition-title">Nota:</p>
+<p>Este algoritmo no puede ejecutarse simultaneamente con otros algoritmos marcados con un asterísco (<span class="arithmatex">\(^*\)</span>)</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id3_res.png" data-desc-position="bottom"><img alt="ID:3 AprilTag. Resumen" src="../../img/sentry2/id3_res.png"></a>  </p>
+<p><strong>Etiqueta</strong>  </p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/etq_apriltag.png" data-desc-position="bottom"><img alt="Etiquetas AprilTag soportadas" src="../../img/sentry2/etq_apriltag.png"></a>  </p>
+<p>Un Apriltag es un patrón cuadrado en blanco y negro predefinido. El número de cuadrados (módulos) varía en función del formato de codificación (por ejemplo, 16H5, 25H9 o 36H11). Cada patrón corresponde a una etiqueta de clasificación única (ID).</p>
+<p>Una vez reconocida una etiqueta, el algoritmo devuelve su valor al controlador principal.</p>
+<p>En el enlace puedes <a href="https://github.com/AprilRobotics/apriltag-imgs/tree/master">descargar imágenes en formato png de AprilTag</a> y aprender mas sobre el tema.</p>
+<p>Puedes imprimir etiquetas AprilTag de las especificaciones y tamaños adecuados descargando de alguno de los enlaces siguientes. O puedes generar e imprimir etiquetas AprilTag con las especificaciones y dimensiones deseadas desde el <a href="https://chev.me/arucogen/">Generador de etiquetas ArUco</a>.</p>
+<ul>
+<li><a href="../../img/aux/apriltag_16h5.pdf">Apriltags-16h5 (pdf con 30 etiquetas)</a></li>
+<li><a href="../../img/aux/AprilTag_16h5_8x8cm.pdf">Apriltags-16h5 de 8x8 cm</a></li>
+<li><a href="../../img/aux/apriltag_25h9.pdf">Apriltags tag code-25h9 (pdf con 35 etiquetas)</a></li>
+<li><a href="../../img/aux/apriltag_36h11.pdf">Apriltags tag code-36h11 (pdf con 587 etiquetas)</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">IMPORTANTE</p>
+<p>Cuando imprimimos nuestras propias etiquetas AprilTags es muy importante dejar alrededor del fondo negro un marco de color blanco (u otro color) para que el sensor Sentry2 pueda definir correctamente los límites de la etiqueta. Si no dejamos dicho borde no puede delimitar el tamaño y no reconocerá la misma. La imagen aclara lo que debemos y no debemos hacer:</p>
+<div class="admonition note"></div>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/bordeApril.png" data-desc-position="bottom"><img alt="Borde en las etiquetas AprilTags" src="../../img/sentry2/bordeApril.png"></a>  </p>
+</div>
+<ul>
+<li><strong>Parámetros</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id3_param.png" data-desc-position="bottom"><img alt="ID:3 AprilTag. Parámetros" src="../../img/sentry2/id3_param.png"></a>  </p>
+<p>Existen varios parámetros preestablecidos en la página de configuración de la interfaz de usuario:</p>
+<div class="admonition quote">
+<p><strong>Nivel de rendimiento del algoritmo</strong>. Son seleccionables tres niveles de rendimiento: "Sensitive - Sensible", "Balance - Equilibrado" y "Accurate - Preciso".</p>
+<p>En el modo "Sensitive - Sensible" la velocidad de reconocimiento es rápida con una alta frecuencia de imagen. En el modo "Accurate - Preciso" se pueden detectar etiquetas distantes, pero la velocidad disminuye. El ajuste predeterminado es "Balance - Equilibrado".</p>
+<p><strong>Formato</strong>. Antes de ejecutar el algoritmo, se debe especificar un formato de codificación AprilTag. Si no se especifica, el algoritmo adoptará la configuración predeterminada: 36H11.</p>
+<p>Tras cambiar el formato de codificación, es necesario reiniciar el algoritmo para que los cambios surtan efecto.</p>
+</div>
+<ul>
+<li><strong>Resultados</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id3_resul.png" data-desc-position="bottom"><img alt="ID:3 AprilTag. Resultados" src="../../img/sentry2/id3_resul.png"></a>  </p>
+<p>Una vez que el controlador principal ha obtenido los resultados del reconocimiento, el algoritmo procede a la devolución de los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del centro del marcador</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro del marcador</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho (W) del marcador detectado</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto (H) del marcador detectado</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Tag ID (clasificación de la etiqueta)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Consejos:</p>
+<ul>
+<li>Los valores de anchura (W) y altura (H) que devuelve el algoritmo son relativamente estables y se pueden utilizar para estimar la distancia a la etiqueta. La rotación de la etiqueta no afecta a su tamaño; sin embargo, la inclinación de esta puede causar una distorsión del mismo.</li>
+<li>Cuando es necesario reconocer varias etiquetas, se pueden desactivar las líneas de coordenadas para reducir el contenido mostrado y facilitar la observación de los resultados.</li>
+</ul>
+</div>
+<h3 id="id4-line-lineas"><font color="#AA0000"><strong>ID:4 Line (lineas)</strong></font><a class="headerlink" href="#id4-line-lineas" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+BEl algoritmo detecta segmentos de línea en la imagen y devuelve las coordenadas de los extremos de las líneas y los ángulos de inclinación.</li>
+</ul>
+<p>Si la línea es curva, el algoritmo devuelve el ángulo de la línea recta que se forma al conectar los puntos inicial y final de la curva.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id4_res.png" data-desc-position="bottom"><img alt="ID:4 Linea. Resumen" src="../../img/sentry2/id4_res.png"></a>  </p>
+<ul>
+<li><strong>Parámetros</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id4_param.png" data-desc-position="bottom"><img alt="ID:4 Linea. Parámetros" src="../../img/sentry2/id4_param.png"></a>  </p>
+<div class="admonition quote">
+<p><strong>Nivel de rendimiento del algoritmo</strong>. Son seleccionables tres niveles de rendimiento: "Sensitive - Sensible", "Balance - Equilibrado" y "Accurate - Preciso".</p>
+<p><strong>Número máximo de líneas</strong>. El número máximo de segmentos de línea detectables es configurable en un rango de 1 a 5. Si no se especifica este parámetro, el algoritmo adoptará el ajuste por defecto: 1 segmento de línea.</p>
+</div>
+<ul>
+<li><strong>Resultados</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id4_resul.png" data-desc-position="bottom"><img alt="ID:4 Linea. Resultados" src="../../img/sentry2/id4_resul.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">NOTA:</p>
+<p>La horizontal hacia la derecha es 0 grados, el valor aumenta en sentido antihorario. Hacia arriba es 90 grados, y la horizontal hacia la izquierda es 180 grados.</p>
+</div>
+<p>Se utilizan 5 colores diferentes para distinguir las líneas: rojo, amarillo, verde, azul y púrpura.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id4_resul_color_lin.png" data-desc-position="bottom"><img alt="ID:4 Linea. Colores de las líneas" src="../../img/sentry2/id4_resul_color_lin.png"></a>  </p>
+<p>Cuando el controlador principal obtiene resultados de detección, el algoritmo devuelve los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del punto final del segmento de línea</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del punto final del segmento de línea</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Coordenada Horizontal (X) del punto inicial del segmento de línea</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Coordenada vertical (Y) del punto inicial del segmento de línea</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Ángulo de inclinación del segmento de línea</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>El ángulo de inclinación aumenta en sentido antihorario en el rango: 0°-180°.</li>
+<li>Una línea horizontal hacia la derecha tiene un ángulo de 0°.</li>
+<li>Una línea vertical hacia arriba tiene un ángulo de 90°.</li>
+<li>Una línea horizontal hacia la izquierda tiene un ángulo de 180°.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Consejos:</p>
+<ul>
+<li>No utilices planos con superficies suavizadas o brillantes para evitar que los reflejos provoquen fallos en la detección.</li>
+<li>Las líneas deben tener límites claros y bien definidos, con un contraste de color significativo, por ejemplo, líneas negras sobre fondo blanco.</li>
+<li>Manten el fondo lo más sencillo y monocromático posible. Si el fondo está recargado, las líneas que contiene pueden provocar detecciones falsas.</li>
+<li>El grosor de las líneas debe ser moderado; tanto las líneas excesivamente finas como las anchas afectarán a la detección. Durante el seguimiento de líneas, el primer segmento de línea es siempre el que se detecta primero en la mitad inferior de la pantalla.</li>
+</ul>
+</div>
+<h3 id="id5-learning-aprendizaje"><font color="#AA0000"><strong>ID:5 Learning<span class="arithmatex">\(^*\)</span> (aprendizaje)</strong></font><a class="headerlink" href="#id5-learning-aprendizaje" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+El algoritmo permite aprender y reconocer nuevos objetos. Puede aprender hasta 15 objetos. Los datos de los objetos pueden borrarse por completo o individualmente.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_res.png" data-desc-position="bottom"><img alt="ID:5 Learning. Resumen" src="../../img/sentry2/id5_res.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>Este algoritmo sólo puede clasificar objetos y no puede detectar sus coordenadas o tamaños.</li>
+<li>La edición Enterprise admite el aprendizaje de 25 objetos, mientras que la edición Consumer admite el aprendizaje de 15 objetos</li>
+<li>El algoritmo no puede ejecutarse simultáneamente con otros algoritmos marcados con un asterisco (*).</li>
+</ul>
+</div>
+<ul>
+<li><strong>Etiquetas de clasificación</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Etiqueta</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1-15</td>
+<td>ID de la clasificación del objeto</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Entrenamiento de un nuevo objeto</strong>: Cuando el algoritmo esté en marcha, apunta Sentry2 hacia el objeto de destino y pulsa brevemente el botón del joystick; Sentry2 iniciará el proceso de aprendizaje. Cuando finalice el proceso, los datos del objeto se guardarán y se les asignará un ID (es decir, un valor de etiqueta).</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_param.png" data-desc-position="bottom"><img alt="ID:5 Learning. Parámetros" src="../../img/sentry2/id5_param.png"></a>  </p>
+<p>El principio para asignar ID es el siguiente: se utiliza el ID más pequeño disponible. Si no existe ningún ID disponible, Sentry2 indicará un fallo de almacenamiento.</p>
+<p><strong>Eliminar todos los objetos</strong>: Manten pulsado verticalmente el joystick durante más de 2 segundos en la página en ejecución.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_param1.png" data-desc-position="bottom"><img alt="ID:5 Learning. Eliminar todos los objetos" src="../../img/sentry2/id5_param1.png"></a>  </p>
+<ul>
+<li><strong>Borrar o renombrar datos de un solo objeto</strong></li>
+</ul>
+<p>Puedes renombrar o borrar el objeto entrenado.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_param2.png" data-desc-position="bottom"><img alt="ID:5 Learning. Renombrar o borrar el objeto entrenado" src="../../img/sentry2/id5_param2.png"></a>  </p>
+<p><mark><strong>Renombrar</strong>:</mark></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_param3.png" data-desc-position="bottom"><img alt="ID:5 Learning. Renombrar el objeto entrenado" src="../../img/sentry2/id5_param3.png"></a>  </p>
+<p><mark><strong>Borrar</strong>:</mark></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_param4.png" data-desc-position="bottom"><img alt="ID:5 Learning. Borrar el objeto entrenado" src="../../img/sentry2/id5_param4.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>Sólo se pueden utilizar caracteres del alfabeto inglés.</li>
+<li>La longitud máxima de un nombre es de 32 caracteres.</li>
+<li>Los nombres no se pueden devolver al controlador principal y sólo se pueden mostrar en la pantalla.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Parámetros</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Parámetro</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>0: Si ya existen datos de objeto para el ID especificado, al escribir "0" se eliminarán los datos. <br>100: Al escribir "100" se aprenderá un objeto y se le asignará el ID especificado. Si ya existen datos de objeto para ese ID, primero se eliminarán los datos existentes.<br></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Resultados</strong><br>
+Sólo se puede reconocer la existencia del objeto entrenado, pero no sus coordenadas y tamaño, por lo que el cuadro de reconocimiento es un valor de salida fijo.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id5_resul.png" data-desc-position="bottom"><img alt="ID:5 Learning. Resultados" src="../../img/sentry2/id5_resul.png"></a>  </p>
+<p>Cuando el controlador adquiere resultados del reconocimiento, el algoritmo devuelve los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Valor fijado, 160</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Valor fijado, 120</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Valor fijado, 224</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Valor fijado, 224</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>ID de la clasificación del objeto</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Consejos:</p>
+<ul>
+<li>Para ciertas aplicaciones, como el reconocimiento de un objeto a larga distancia o desde diferentes ángulos (por ejemplo, una tarjeta girada 60° o 120°), la solución es la siguiente:</li>
+</ul>
+<p><em>Aprende el objeto a diferentes distancias o desde diferentes ángulos y asígnale ID1, ID2, etc. Durante el reconocimiento, si el valor de la etiqueta devuelta coincide con cualquiera de los ID asignados, se puede considerar que se ha reconocido el mismo objeto.</em></p>
+<ul>
+<li>El entorno de trabajo (incluidas las condiciones de iluminación) durante el reconocimiento de objetos debe ser idéntico o similar al del aprendizaje de objetos. Cualquier discrepancia en el fondo o la iluminación puede afectar al rendimiento del reconocimiento.</li>
+</ul>
+</div>
+<h3 id="id6-card-tarjeta"><font color="#AA0000"><strong>ID:6 Card<span class="arithmatex">\(^*\)</span> (tarjeta)</strong></font><a class="headerlink" href="#id6-card-tarjeta" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong>  </li>
+</ul>
+<p>El algoritmo detecta si hay tarjetas coincidentes en la imagen y devuelve información sobre ellas, como las coordenadas centrales, el tamaño y la etiqueta de clasificación.</p>
+<p>Puede reconocer varias tarjetas al mismo tiempo. Estas se pueden reconocer dentro de ciertos límites de ángulos de rotación, inclinación y cabeceo. Para obtener un rendimiento óptimo, se recomienda colocar las tarjetas directamente frente al dispositivo durante su uso.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id6_res.png" data-desc-position="bottom"><img alt="ID:6 Tarjeta (Card). Resumen" src="../../img/sentry2/id6_res.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>La edición Enterprise admite el reconocimiento de las 29 tarjetas, mientras que la edición Consumer solo puede reconocer las 10 tarjetas de señales de tráfico.</li>
+<li>El algoritmo no admite tarjetas personalizadas.</li>
+<li>El algoritmo no puede ejecutarse simultáneamente con otros algoritmos marcados con un asterisco (*).</li>
+</ul>
+</div>
+<ul>
+<li><strong>Tarjetas de señales de tráfico</strong></li>
+</ul>
+<p>Las etiquetas se muestran en la siguiente tabla. Del 1 al 10 para <strong>Tráfico</strong>, del 11 al 19 para <strong>Formas</strong> y del 20 al 29 para <strong>Números</strong>.</p>
+<p><mark><strong>Tráfico</strong></mark></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">Icono</th>
+<th>Descripción</th>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">Icono</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/avanzar.png" data-desc-position="bottom"><img alt="Avanzar (Forward)" src="../../img/sentry2/traffic/avanzar.png"></a></td>
+<td>Avanzar (Forward)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/izda.png" data-desc-position="bottom"><img alt="Izquierda (Left)" src="../../img/sentry2/traffic/izda.png"></a></td>
+<td>Izquierda (Left)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Derecha.png" data-desc-position="bottom"><img alt="Derecha (Right)" src="../../img/sentry2/traffic/Derecha.png"></a></td>
+<td>Derecha (Right)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Cambio.png" data-desc-position="bottom"><img alt="Cambio de sentido (Turn Around)" src="../../img/sentry2/traffic/Cambio.png"></a></td>
+<td>Cambio de sentido (Turn Around)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Aparcamiento.png" data-desc-position="bottom"><img alt="Aparcamiento (Park)" src="../../img/sentry2/traffic/Aparcamiento.png"></a></td>
+<td>Aparcamiento (Park)</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/verde.png" data-desc-position="bottom"><img alt="Semáforo verde (Green light)" src="../../img/sentry2/traffic/verde.png"></a></td>
+<td>Semáforo verde (Green light)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/rojo.png" data-desc-position="bottom"><img alt="Semáforo rojo (Red light)" src="../../img/sentry2/traffic/rojo.png"></a></td>
+<td>Semáforo rojo (Red light)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/40.png" data-desc-position="bottom"><img alt="Velocidad 40 (Speed 40)" src="../../img/sentry2/traffic/40.png"></a></td>
+<td>Velocidad 40 (Speed 40)</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/60.png" data-desc-position="bottom"><img alt="Velocidad 60 (Speed 60)" src="../../img/sentry2/traffic/60.png"></a></td>
+<td>Velocidad 60 (Speed 60)</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/80.png" data-desc-position="bottom"><img alt="Velocidad 80 (Speed 80)" src="../../img/sentry2/traffic/80.png"></a></td>
+<td>Velocidad 80 (Speed 80)</td>
+</tr>
+</tbody>
+</table>
+<p><mark><strong>Formas (Sólo disponible en la versión Enterprise)</strong></mark></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">Icono</th>
+<th>Descripción</th>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">Icono</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Check.png" data-desc-position="bottom"><img alt="Validar (Check)" src="../../img/sentry2/traffic/Check.png"></a></td>
+<td>Validar (Check)</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Times.png" data-desc-position="bottom"><img alt="Multiplicación (Times)" src="../../img/sentry2/traffic/Times.png"></a></td>
+<td>Multiplicación (Times)</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Circle.png" data-desc-position="bottom"><img alt="Círculo (Circle)" src="../../img/sentry2/traffic/Circle.png"></a></td>
+<td>Círculo (Circle)</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Square.png" data-desc-position="bottom"><img alt="Cuadrado (Square)" src="../../img/sentry2/traffic/Square.png"></a></td>
+<td>Cuadrado (Square)</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Triangle.png" data-desc-position="bottom"><img alt="Triángulo (Triangle)" src="../../img/sentry2/traffic/Triangle.png"></a></td>
+<td>Triángulo (Triangle)</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Plus.png" data-desc-position="bottom"><img alt="Suma (Plus)" src="../../img/sentry2/traffic/Plus.png"></a></td>
+<td>Suma (Plus)</td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Minus.png" data-desc-position="bottom"><img alt="Resta (Minus)" src="../../img/sentry2/traffic/Minus.png"></a></td>
+<td>Resta (Minus)</td>
+<td style="text-align: center;">18</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Division.png" data-desc-position="bottom"><img alt="División (Division)" src="../../img/sentry2/traffic/Division.png"></a></td>
+<td>División (Division)</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/Equal.png" data-desc-position="bottom"><img alt="Igual (Equal)" src="../../img/sentry2/traffic/Equal.png"></a></td>
+<td>Igual (Equal)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><mark><strong>Números (Sólo disponible en la versión Enterprise)</strong></mark></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">Icono</th>
+<th>Descripción</th>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">Icono</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n1.png" data-desc-position="bottom"><img alt="1" src="../../img/sentry2/traffic/n1.png"></a></td>
+<td>1</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n2.png" data-desc-position="bottom"><img alt="2" src="../../img/sentry2/traffic/n2.png"></a></td>
+<td>2</td>
+</tr>
+<tr>
+<td style="text-align: center;">23</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n3.png" data-desc-position="bottom"><img alt="3" src="../../img/sentry2/traffic/n3.png"></a></td>
+<td>3</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n4.png" data-desc-position="bottom"><img alt="4" src="../../img/sentry2/traffic/n4.png"></a></td>
+<td>4</td>
+</tr>
+<tr>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n5.png" data-desc-position="bottom"><img alt="5" src="../../img/sentry2/traffic/n5.png"></a></td>
+<td>5</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n6.png" data-desc-position="bottom"><img alt="6" src="../../img/sentry2/traffic/n6.png"></a></td>
+<td>6</td>
+</tr>
+<tr>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n7.png" data-desc-position="bottom"><img alt="7" src="../../img/sentry2/traffic/n7.png"></a></td>
+<td>7</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n8.png" data-desc-position="bottom"><img alt="8" src="../../img/sentry2/traffic/n8.png"></a></td>
+<td>8</td>
+</tr>
+<tr>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n9.png" data-desc-position="bottom"><img alt="9" src="../../img/sentry2/traffic/n9.png"></a></td>
+<td>9</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;"><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/traffic/n0.png" data-desc-position="bottom"><img alt="0" src="../../img/sentry2/traffic/n0.png"></a></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Parámetros</strong><br>
+Ninguno.</p>
+</li>
+<li>
+<p><strong>Resultados</strong>  </p>
+</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id6_resul.png" data-desc-position="bottom"><img alt="ID:6 Tarjeta (Card). Resultados" src="../../img/sentry2/id6_resul.png"></a>  </p>
+<p>Cuando el controlador principal adquiere resultados del reconocimiento, el algoritmo devolverá los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del centro de la tarjeta</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro de la tarjeta</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho (W) de la tarjeta</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto (H) de la tarjeta</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Etiqueta de clasificación (L) de la tarjeta</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>Este algoritmo puede detectar tarjetas a distancia. No obstante, si las operaciones correspondientes solo se van a realizar cuando la distancia entre el Sentry2 y la tarjeta no supere un rango determinado, el valor W devuelto se puede utilizar para la evaluación. Por ejemplo, si W es mayor que 50, se considera que la distancia cumple los requisitos de la aplicación.</li>
+<li>Cuando hay varias tarjetas en la imagen (por ejemplo, tarjetas dispuestas en dos filas), los resultados se mostrarán en el siguiente orden: según las coordenadas centrales de las tarjetas, comenzando por la esquina superior izquierda de la imagen y continuando de izquierda a derecha y de arriba abajo.</li>
+</ul>
+</div>
+<h3 id="id7-face-caras"><font color="#AA0000"><strong>ID:7 Face<span class="arithmatex">\(^*\)</span> (Caras)</strong></font><a class="headerlink" href="#id7-face-caras" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+El algoritmo detecta rostros humanos en la imagen y realiza el reconocimiento facial. El aprendizaje de rostros o la eliminación de todos los datos faciales se puede llevar a cabo mediante el botón de navegación. Sentry2 puede aprender hasta 25 rostros.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id7_res.png" data-desc-position="bottom"><img alt="ID:7 Face (Cara). Resumen" src="../../img/sentry2/id7_res.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>La edición Enterprise admite el aprendizaje de 25 rostros, mientras que la edición Consumer admite el aprendizaje de 15 rostros.</li>
+<li>El algoritmo no puede ejecutarse simultáneamente con otros algoritmos marcados con un asterisco (*).</li>
+</ul>
+</div>
+<ul>
+<li><strong>Clasificación de etiquetas</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Clasificación</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td>Nueva cara</td>
+</tr>
+<tr>
+<td style="text-align: center;">1-15</td>
+<td>ID</td>
+</tr>
+<tr>
+<td style="text-align: center;">200</td>
+<td>Lleva puesta una máscara</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Entrenando carad</strong></li>
+</ul>
+<p>Después de ejecutar este algoritmo, apunta la cámara directamente hacia el rostro. Pulsa brevemente el botón del joystick y, a continuación, suéltalo; el algoritmo aprenderá el rostro actual y le asignará un ID (es decir, una etiqueta de clasificación).</p>
+<p>El principio para asignar ID es el siguiente: utiliza el ID más pequeño disponible. Si no hay ningún ID disponible, Sentry2 mostrará un mensaje de error de almacenamiento.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id7_param.png" data-desc-position="bottom"><img alt="ID:7 Face (Cara). Parámetros" src="../../img/sentry2/id7_param.png"></a>  </p>
+<ul>
+<li><strong>Borrar todas las caras</strong></li>
+</ul>
+<p>Pulsa y manten pulsado el botón del joystick por un tiempo superior a 2 segundos, y después suéltalo. Esto borra todos los datos relativos a caras.</p>
+<ul>
+<li><strong>Borrar o renombrar una sola cara</strong></li>
+</ul>
+<p>Realiza esta operación en la página Setting UI.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id7_param1.png" data-desc-position="bottom"><img alt="ID:7 Face (Cara). Renombrar o borrar" src="../../img/sentry2/id7_param1.png"></a>  </p>
+<ul>
+<li><strong>Parámetros</strong></li>
+</ul>
+<p>La escritura de valores diferentes en el parámetro 5 permite el aprendizaje facial o la eliminación de los datos faciales:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Parámetro</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>0: Si ya existen datos de objeto para el ID especificado, al escribir "0" se eliminarán los datos. <br>100: Al escribir "100" se aprenderá un objeto y se le asignará el ID especificado. Si ya existen datos de objeto para ese ID, primero se eliminarán los datos existentes.<br></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Resultados</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id7_resul.png" data-desc-position="bottom"><img alt="ID:7 Face (Cara). Resultados" src="../../img/sentry2/id7_resul.png"></a>  </p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id7_resul1.png" data-desc-position="bottom"><img alt="ID:7 Face (Cara). Resultados" src="../../img/sentry2/id7_resul1.png"></a>  </p>
+<p>Este algoritmo permite la detección simultánea de rostros (para rostros no entrenados) y el reconocimiento de rostros (para rostros entrenados). Cuando se detecta un rostro no entrenado, se muestra una etiqueta con el número 0 y el nombre "New Face" (rostro nuevo). Si se detecta un rostro entrenado, se muestra el ID correspondiente y el nombre registrado.</p>
+<p>En particular, si se detecta un rostro nuevo que lleva mascarilla, se mostrará New Face (Mask) con una etiqueta fija de 200.</p>
+<p>Cuando el controlador principal obtiene resultados del reconocimiento, el algoritmo devuelve los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del centro de la cara</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro de la cara</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho (W) de la cara</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto (H) de la cara</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Etiqueta de clasificación (L) de la cara</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Consejos:</p>
+<ul>
+<li>El reconocimiento funciona mejor cuando hay suficiente iluminación, el rostro está directamente frente a la cámara y ocupa un área relativamente grande en la imagen.</li>
+<li>Los obstáculos pueden afectar a la detección: el uso de gafas o el cabello que cubre el rostro pueden reducir la precisión de la detección facial.</li>
+</ul>
+</div>
+<h3 id="id8-20class-objetos"><font color="#AA0000"><strong>ID:8 20Class<span class="arithmatex">\(^*\)</span> (objetos)</strong></font><a class="headerlink" href="#id8-20class-objetos" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+El algoritmo reconoce 20 tipos comunes de objetos y devuelve sus coordenadas, tamaño y etiquetas.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id8_res.png" data-desc-position="bottom"><img alt="ID:8 20Class. Resumen" src="../../img/sentry2/id8_res.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">Nota:</p>
+<p>El algoritmo no puede ejecutarse simultáneamente con otros algoritmos marcados con un asterisco (*).</p>
+</div>
+<ul>
+<li><strong>Etiquetas de clasificación</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+<th style="text-align: center;">Resultado</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Avión (Airplane)</td>
+<td style="text-align: center;">2</td>
+<td>Bicicleta (Bicycle)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Pájaro (Bird)</td>
+<td style="text-align: center;">4</td>
+<td>Barco (Boat)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Botella (Bottle)</td>
+<td style="text-align: center;">6</td>
+<td>Autobús (Bus)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>Coche (Car)</td>
+<td style="text-align: center;">8</td>
+<td>Gato (Cat)</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td>Silla (Chair)</td>
+<td style="text-align: center;">10</td>
+<td>Vaca (Cow)</td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td>Mesa de comedor (DiningTable)</td>
+<td style="text-align: center;">12</td>
+<td>Perro (Dog)</td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td>Caballo (Horse)</td>
+<td style="text-align: center;">14</td>
+<td>Motocicleta (Motorbike)</td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td>Persona (Person)</td>
+<td style="text-align: center;">16</td>
+<td>Maceta (PottedPlant)</td>
+</tr>
+<tr>
+<td style="text-align: center;">17</td>
+<td>Oveja (Sheep)</td>
+<td style="text-align: center;">18</td>
+<td>Sofá (Sofa)</td>
+</tr>
+<tr>
+<td style="text-align: center;">19</td>
+<td>Tren (Train)</td>
+<td style="text-align: center;">20</td>
+<td>Monitor de televisión (Tvmonitor)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Parámetros</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id8_param.png" data-desc-position="bottom"><img alt="ID:8 20Class. Parámetros" src="../../img/sentry2/id8_param.png"></a>  </p>
+<p><strong>Nivel de rendimiento del algoritmo</strong></p>
+<p>Elige el rendimiento del algoritmo que mejor se adapte a los requisitos de la aplicación. Hay tres opciones disponibles: "Sensitive - Sensible", "Balance - Equilibrado", y "Accurate - Preciso".</p>
+<p>En el modo Sensitive, los objetos se detectan con mayor facilidad, pero puede haber una mayor tasa de falsos positivos. En el modo Accurate, los reconocimientos falsos se reducen considerablemente y el modo predeterminado es Balance.</p>
+<ul>
+<li><strong>Resultados</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id8_resul.png" data-desc-position="bottom"><img alt="ID:8 20Class. Resultados" src="../../img/sentry2/id8_resul.png"></a>  </p>
+<p>Cuando el controlador adquiere resultados del reconocimiento, el algoritmo devuelve los siguientes datos:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Resumen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del centro del objeto</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro del objeto</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho (W) del objeto</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto (H) del objeto</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Etiqueta de clasificación (L) del objeto</td>
+</tr>
+</tbody>
+</table>
+<p>!!! Tip "Consejos:|
+    * Cuando el objeto es demasiado pequeño, es necesario acercarse a él para ampliar su tamaño en la imagen. Si la distancia es demasiado corta, el objeto se desviará del punto focal de la lente, lo que dará lugar a una imagen borrosa y a un posible fallo en el reconocimiento.
+    * Al reconocer patrones que se muestran en una pantalla, ajusta el brillo de esta adecuadamente para evitar la sobreexposición.</p>
+<h3 id="id9-codigo-qr"><font color="#AA0000"><strong>ID:9 Código QR</strong></font><a class="headerlink" href="#id9-codigo-qr" title="Permanent link">¶</a></h3>
+<div class="admonition bug">
+<p class="admonition-title"> </p>
+<p><strong>SOLAMENTE DISPONIBLE PARA LA VERSIÓN ENTERPRISE</strong></p>
+</div>
+<ul>
+<li><strong>Resumen</strong>  </li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id9_res.png" data-desc-position="bottom"><img alt="ID:9 Código QR. Resumen" src="../../img/sentry2/id9_res.png"></a>  </p>
+<p>El algoritmo es capaz de reconocer un código QR sencillo y devolver sus coordenadas, su tamaño y el contenido de texto. La información textual del código QR no debe exceder de 25 caracteres y los caracteres ASCII pueden mostrarse en pantalla.</p>
+<p><strong>Tabla <a href="https://es.wikipedia.org/wiki/ASCII">ASCII</a></strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">ASCII</th>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">ASCII</th>
+<th style="text-align: center;">Etiqueta</th>
+<th style="text-align: center;">ASCII</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">Espacio</td>
+<td style="text-align: center;">33</td>
+<td style="text-align: center;">!</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;">“</td>
+</tr>
+<tr>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">#</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">$</td>
+<td style="text-align: center;">37</td>
+<td style="text-align: center;">%</td>
+</tr>
+<tr>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">&amp;</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">‘</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">(</td>
+</tr>
+<tr>
+<td style="text-align: center;">41</td>
+<td style="text-align: center;">)</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">*</td>
+<td style="text-align: center;">43</td>
+<td style="text-align: center;">+</td>
+</tr>
+<tr>
+<td style="text-align: center;">44</td>
+<td style="text-align: center;">,</td>
+<td style="text-align: center;">45</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">.</td>
+</tr>
+<tr>
+<td style="text-align: center;">47</td>
+<td style="text-align: center;">/</td>
+<td style="text-align: center;">48</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">49</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">51</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">53</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">54</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">55</td>
+<td style="text-align: center;">7</td>
+</tr>
+<tr>
+<td style="text-align: center;">56</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">57</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">58</td>
+<td style="text-align: center;">:</td>
+</tr>
+<tr>
+<td style="text-align: center;">59</td>
+<td style="text-align: center;">;</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">&lt;</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">=</td>
+</tr>
+<tr>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">&gt;</td>
+<td style="text-align: center;">63</td>
+<td style="text-align: center;">?</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">@</td>
+</tr>
+<tr>
+<td style="text-align: center;">65</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">66</td>
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">67</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td style="text-align: center;">68</td>
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr>
+<td style="text-align: center;">71</td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;">72</td>
+<td style="text-align: center;">H</td>
+<td style="text-align: center;">73</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">J</td>
+<td style="text-align: center;">75</td>
+<td style="text-align: center;">K</td>
+<td style="text-align: center;">76</td>
+<td style="text-align: center;">L</td>
+</tr>
+<tr>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: center;">N</td>
+<td style="text-align: center;">79</td>
+<td style="text-align: center;">O</td>
+</tr>
+<tr>
+<td style="text-align: center;">80</td>
+<td style="text-align: center;">P</td>
+<td style="text-align: center;">81</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: center;">82</td>
+<td style="text-align: center;">R</td>
+</tr>
+<tr>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: center;">84</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">85</td>
+<td style="text-align: center;">U</td>
+</tr>
+<tr>
+<td style="text-align: center;">86</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">87</td>
+<td style="text-align: center;">W</td>
+<td style="text-align: center;">88</td>
+<td style="text-align: center;">X</td>
+</tr>
+<tr>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">Z</td>
+<td style="text-align: center;">91</td>
+<td style="text-align: center;">[</td>
+</tr>
+<tr>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">\</td>
+<td style="text-align: center;">93</td>
+<td style="text-align: center;">]</td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">^</td>
+</tr>
+<tr>
+<td style="text-align: center;">95</td>
+<td style="text-align: center;">_</td>
+<td style="text-align: center;">96</td>
+<td style="text-align: center;">`</td>
+<td style="text-align: center;">97</td>
+<td style="text-align: center;">a</td>
+</tr>
+<tr>
+<td style="text-align: center;">98</td>
+<td style="text-align: center;">b</td>
+<td style="text-align: center;">99</td>
+<td style="text-align: center;">c</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">d</td>
+</tr>
+<tr>
+<td style="text-align: center;">101</td>
+<td style="text-align: center;">e</td>
+<td style="text-align: center;">102</td>
+<td style="text-align: center;">f</td>
+<td style="text-align: center;">103</td>
+<td style="text-align: center;">g</td>
+</tr>
+<tr>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">h</td>
+<td style="text-align: center;">105</td>
+<td style="text-align: center;">i</td>
+<td style="text-align: center;">106</td>
+<td style="text-align: center;">j</td>
+</tr>
+<tr>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">k</td>
+<td style="text-align: center;">108</td>
+<td style="text-align: center;">l</td>
+<td style="text-align: center;">109</td>
+<td style="text-align: center;">m</td>
+</tr>
+<tr>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">n</td>
+<td style="text-align: center;">111</td>
+<td style="text-align: center;">o</td>
+<td style="text-align: center;">112</td>
+<td style="text-align: center;">p</td>
+</tr>
+<tr>
+<td style="text-align: center;">113</td>
+<td style="text-align: center;">q</td>
+<td style="text-align: center;">114</td>
+<td style="text-align: center;">r</td>
+<td style="text-align: center;">115</td>
+<td style="text-align: center;">s</td>
+</tr>
+<tr>
+<td style="text-align: center;">116</td>
+<td style="text-align: center;">t</td>
+<td style="text-align: center;">117</td>
+<td style="text-align: center;">u</td>
+<td style="text-align: center;">118</td>
+<td style="text-align: center;">v</td>
+</tr>
+<tr>
+<td style="text-align: center;">119</td>
+<td style="text-align: center;">w</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">x</td>
+<td style="text-align: center;">121</td>
+<td style="text-align: center;">y</td>
+</tr>
+<tr>
+<td style="text-align: center;">122</td>
+<td style="text-align: center;">z</td>
+<td style="text-align: center;">123</td>
+<td style="text-align: center;">{</td>
+<td style="text-align: center;">124</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">125</td>
+<td style="text-align: center;">}</td>
+<td style="text-align: center;">126</td>
+<td style="text-align: center;">~</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Notas:</p>
+<ul>
+<li>Este algoritmo sólo está integrado en la edición Enterprise.</li>
+<li>En cualquier momento, el número de códigos QR en el campo de visión no debe ser superior a uno.</li>
+</ul>
+</div>
+<ul>
+<li>
+<p><strong>Parámetros</strong><br>
+Ninguno</p>
+</li>
+<li>
+<p><strong>Resultados</strong><br>
+El algoritmo devuelve dos tipos de datos: información de atributos y datos de caracteres descodificados. Estos datos se transmiten en grupos de 5 bytes.</p>
+</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id9_resul.png" data-desc-position="bottom"><img alt="ID:9 Código QR. Resultados" src="../../img/sentry2/id9_resul.png"></a>  </p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Dato ID</th>
+<th>Descripción</th>
+<th style="text-align: center;">Dato ID</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del centro del QR</td>
+<td style="text-align: center;">1</td>
+<td>Caracter 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro del QR</td>
+<td style="text-align: center;">2</td>
+<td>Caracter 2</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Ancho (W) del QR</td>
+<td style="text-align: center;">3</td>
+<td>Caracter 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Alto (H) del QR</td>
+<td style="text-align: center;">4</td>
+<td>Caracter 4</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Número de grupos de datos</td>
+<td style="text-align: center;">5</td>
+<td>Caracter 5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="id10-custom-personalizado"><font color="#AA0000"><strong>ID:10 Custom (Personalizado)</strong></font><a class="headerlink" href="#id10-custom-personalizado" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Resumen</strong><br>
+Habilitar este algoritmo significa ejecutar el que está flasheado en el chip ESP8285, como el algoritmo de reconocimiento de imágenes basado en la nube. El firmware del ESP8285 se puede programar utilizando Arduino IDE.&nbsp;Mas detalles en:</li>
+</ul>
+<p><strong><ins>Versión en Inglés:</ins></strong><br>
+<a href="../Sentry2%20WiFi%20Firmware%20Developing%20User%20Guide_V1.1.pdf">Sentry2 WiFi Firmware Developing User Guide_V1.1.pdf</a>  </p>
+<p><strong><ins>Versión en Castellano:</ins></strong><br>
+<a href="../Gu%C3%ADa%20de%20desarrollo%20del%20firmware%20WiFi%20Sentry2_V1.1.pdf">Guía de desarrollo del firmware WiFi Sentry2_V1.1.pdf</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id10_res.png" data-desc-position="bottom"><img alt="ID:10 Personalizado. Resumen" src="../../img/sentry2/id10_res.png"></a>  </p>
+<ul>
+<li>
+<p><strong>Parámetros</strong><br>
+Personalizados</p>
+</li>
+<li>
+<p><strong>Resultados</strong><br>
+Personalizados</p>
+</li>
+</ul>
+<h3 id="id11-motion-movimiento"><font color="#AA0000"><strong>ID:11 Motion (Movimiento)</strong></font><a class="headerlink" href="#id11-motion-movimiento" title="Permanent link">¶</a></h3>
+<div class="admonition bug">
+<p class="admonition-title"> </p>
+<p><strong>SOLAMENTE DISPONIBLE PARA LA VERSIÓN ENTERPRISE</strong></p>
+</div>
+<ul>
+<li><strong>Resumen</strong><br>
+Cuando el Sentry2 permanece inmóvil, el algoritmo compara las diferencias de píxeles entre fotogramas consecutivos para determinar si alguna región de la imagen ha cambiado. Si se detectan cambios, se asume que hay un objeto en movimiento en el campo de visión, y se devolverán las coordenadas del objeto en movimiento. El algoritmo sólo devuelve un resultado de detección.</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id11_res.png" data-desc-position="bottom"><img alt="ID:11 Movimiento. Resumen" src="../../img/sentry2/id11_res.png"></a>  </p>
+<ul>
+<li>
+<p><strong>Parámetros</strong><br>
+Ninguno</p>
+</li>
+<li>
+<p><strong>Resultados</strong>  </p>
+</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/id11_resul.png" data-desc-position="bottom"><img alt="ID:11 Movimiento. Resultados" src="../../img/sentry2/id11_resul.png"></a>  </p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Resultado</th>
+<th>Resumen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Coordenada horizontal (X) del centro del objeto en movimiento</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Coordenada vertical (Y) del centro del objeto en movimiento</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Valor fijo</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Valor fijo</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Ninguno</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ejecutardetener-algoritmos"><font color="#007575"><strong>Ejecutar/Detener algoritmos</strong></font><a class="headerlink" href="#ejecutardetener-algoritmos" title="Permanent link">¶</a></h2>
+<p>Existen 3 métodos para activar/desactivar los algoritmos de visión: a través de la página de configuración de visión, a través del joystick o a través de comandos.</p>
+<h3 id="desde-la-pagina-de-configuracion"><font color="#AA0000"><strong>Desde la página de configuración</strong></font><a class="headerlink" href="#desde-la-pagina-de-configuracion" title="Permanent link">¶</a></h3>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/act_des_vision.png" data-desc-position="bottom"><img alt="Desde la página de la interfaz de usuario" src="../../img/sentry2/act_des_vision.png"></a>  </p>
+<p>El proceso a seguir es el siguiente:</p>
+<ol type="a"> 
+<li>Selecciona un algoritmo de la lista de la parte izquierda de la página de Configuración de Visión, pulsa brevemente el botón del joystick.
+</li><li>Algunos algoritmos son configurables, pulsa el botón "SETTING" para entrar en la página de configuración.
+</li><li>Si aparece el botón rojo "STOP" en la esquina inferior izquierda de la ventana de la derecha, significa que este algoritmo está actualmente desactivado. Después de hacer clic en él, cambiará a un botón verde "RUN", lo que significa que el algoritmo se ha iniciado. Vuelve a hacer clic en él y volverá a aparecer el botón rojo "STOP".
+</li></ol>
+
+<h3 id="con-el-joystick"><font color="#AA0000"><strong>Con el joystick</strong></font><a class="headerlink" href="#con-el-joystick" title="Permanent link">¶</a></h3>
+<p>Mueve el joystick hacia arriba o hacia abajo para activar o desactivar un algoritmo de visión. El algoritmo anterior se detendrá automáticamente antes de que se inicie uno nuevo.</p>
+<p>La secuencia de cambio de algoritmo se ordena por Vision-ID.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/ejec_deten_con_joystick.png" data-desc-position="bottom"><img alt="Con el joystick" src="../../img/sentry2/ejec_deten_con_joystick.png"></a>  </p>
+<h3 id="con-comandos"><font color="#AA0000"><strong>Con comandos</strong></font><a class="headerlink" href="#con-comandos" title="Permanent link">¶</a></h3>
+<p>De esta manera, el controlador principal debe escribir registros para habilitar o deshabilitar los algoritmos. Hay disponibles diversas bibliotecas de controladores encapsulados para diferentes entornos de desarrollo integrado (IDE).</p>
+<p>En el modo UART, la lectura o escritura de registros debe realizarse de acuerdo con el protocolo de comandos estándar o comandos simples. Para obtener más detalles, consulta las secciones correspondientes en el apartado <strong>Protocolo de comunicaciones</strong>.</p>
+<p>En el modo I2C, los registros se pueden leer o escribir directamente.</p>
+<p>El proceso de funcionamiento es el siguiente:</p>
+<ol type="a"> 
+<li>Escribe el **ID del algoritmo** en el registro **0x20(VISION_ID)**
+</li><li>Escribe **0x01** en el registro **0x21(VISIO_CONF1)** para habilitar el algoritmo. De lo contrario, escribe **0x00** para desactivar el algoritmo.
+</li></ol>
+
+<h2 id="datos-de-resultados"><font color="#007575"><strong>Datos de resultados</strong></font><a class="headerlink" href="#datos-de-resultados" title="Permanent link">¶</a></h2>
+<h3 id="visualizacion-de-datos-de-resultados"><font color="#AA0000"><strong>Visualización de datos de resultados</strong></font><a class="headerlink" href="#visualizacion-de-datos-de-resultados" title="Permanent link">¶</a></h3>
+<p>El objeto objetivo se marcará en la pantalla cuando sea detectado. Significado de las marcas:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/signif_marcas.png" data-desc-position="bottom"><img alt="Significado de las marcas" src="../../img/sentry2/signif_marcas.png"></a>  </p>
+<h3 id="obtencion-de-datos-de-resultados-mediante-comandos"><font color="#AA0000"><strong>Obtención de datos de resultados mediante comandos</strong></font><a class="headerlink" href="#obtencion-de-datos-de-resultados-mediante-comandos" title="Permanent link">¶</a></h3>
+<p>De esta manera, el controlador principal necesita escribir y leer registros para obtener los datos de los resultados. Existe una gran variedad de bibliotecas de controladores encapsulados para diferentes entornos de desarrollo integrados de programación (IDE).</p>
+<p>En el modo UART, la lectura o escritura de registros debe realizarse de acuerdo con el protocolo de comandos estándar o comandos simples. Para obtener más detalles, consulta las secciones correspondientes en el apartado <strong>Protocolo de comunicaciones</strong>.</p>
+<p>En el modo I2C, los registros se pueden leer o escribir directamente.</p>
+<p>El proceso de funcionamiento es el siguiente:</p>
+<ol type="a"> 
+<li>Escribe el **ID del algoritmo** en el registro **0x20(VISION_ID)**
+</li><li>Lee el valor del registro 0x34(RESULT_NUM) para obtener el número de objetos objetivo que se han detectado. Por ejemplo, si el valor de retorno es 2, indica que se han detectado 2 objetos.
+</li><li>Escribe el ID del resultado en el registro 0x24(RESULT_ID). Por ejemplo, escribir 1 significa leer el primer grupo de datos de resultados, y escribir 2 significa leer el segundo grupo de datos de resultados.
+</li><li>Lee los valores de los registros 0x80 a 0x89 para obtener los datos del resultado de la detección.
+</li></ol>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Dirección</th>
+<th>Nombre</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0x80</td>
+<td>RESULT_DATA1_H8</td>
+<td>8 bits de mayor peso de Resultado 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x81</td>
+<td>RESULT_DATA1_L8</td>
+<td>8 bits de menor peso de Resultado 1</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x82</td>
+<td>RESULT_DATA2_H8</td>
+<td>8 bits de mayor peso de Resultado 2</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x83</td>
+<td>RESULT_DATA2_L8</td>
+<td>8 bits de menor peso de Resultado 2</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x84</td>
+<td>RESULT_DATA3_H8</td>
+<td>8 bits de mayor peso de Resultado 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x85</td>
+<td>RESULT_DATA3_L8</td>
+<td>8 bits de menor peso de Resultado 3</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x86</td>
+<td>RESULT_DATA4_H8</td>
+<td>8 bits de mayor peso de Resultado 4</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x87</td>
+<td>RESULT_DATA4_L8</td>
+<td>8 bits de menor peso de Resultado 4</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x88</td>
+<td>RESULT_DATA5_H8</td>
+<td>8 bits de mayor peso de Resultado 5</td>
+</tr>
+<tr>
+<td style="text-align: center;">0x89</td>
+<td>RESULT_DATA5_L8</td>
+<td>8 bits de menor peso de Resultado 5</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © Copyright y copia; 2025 Federico Coca – <a href="#consent">Cambiar configuración de cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>Consentimiento de cookies</h4>
+<p>Se utilizan cookies para reconocer las visitas repetidas y sus preferencias, así como para medir la eficacia de nuestra documentación y si los usuarios encuentran lo que buscan. Al aceptar, nos ayuda a mejorar nuestra documentación.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked="">
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Aceptar</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Rechazar</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestionar cookies</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../plugins/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

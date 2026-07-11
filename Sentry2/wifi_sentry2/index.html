@@ -1,0 +1,1900 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Página dedica a la descripción y uso de la cámara de visión artificial Sentry2">
+      
+      
+        <meta name="author" content="Federico Coca">
+      
+      
+        <link rel="canonical" href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/wifi_sentry2/">
+      
+      
+        <link rel="prev" href="../ideas/">
+      
+      
+        <link rel="next" href="../sentry2_MC/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Sentry2 - WiFi - Guia Fundamental Sentry2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configurar-el-entorno-de-desarrollo" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-header__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Fundamental Sentry2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sentry2 - WiFi
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-nav__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    Guia Fundamental Sentry2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../py3_10min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos de Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sentry2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contSentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general del sensor Sentry2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ideas de utilización y videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#configurar-el-entorno-de-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurar el entorno de desarrollo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configurar el entorno de desarrollo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anade-la-placa-esp8266" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añade la placa ESP8266
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Añade la placa ESP8266">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prueba-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prueba simple
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución de problemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aplicaciones-de-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aplicaciones de demostración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aplicaciones de demostración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bemfa-aiot-carga-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bemfa AIoT - Carga de imágenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bemfa-aiot-mqtt-para-sentry2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bemfa AIoT - MQTT para Sentry2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-clasificacion-de-ingredientes-por-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Clasificación de ingredientes por URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-clasificacion-de-ingredientes-por-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Clasificación de ingredientes por imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-matricula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Matricula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-ocr-reconocimiento-optico-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - OCR (Reconocimiento óptico de caracteres)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-clasificacion-general-de-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Clasificación general de objetos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-gestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Gestos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-azure-clasificacion-general-de-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Azure - Clasificación general de objetos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transmision-de-imagenes-y-mando-a-distancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transmisión de imágenes y mando a distancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activa-vision-desde-el-chip-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activa visión desde el chip WiFi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_MC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y MakeCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_SMBlocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sentry2MV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10">
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de CanMV a base de ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso de CanMV a base de ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dibujo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dibujo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtrosCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instantánea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deteccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pantalla LCD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dif_cuadros_imagen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación de imágenenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../control_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control del sensor IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../april/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etiquetas April
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act_firmw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualización del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscelanea
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscelanea
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/lic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/soft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software utilizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#configurar-el-entorno-de-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurar el entorno de desarrollo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configurar el entorno de desarrollo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anade-la-placa-esp8266" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Añade la placa ESP8266
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Añade la placa ESP8266">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prueba-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prueba simple
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solución de problemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aplicaciones-de-demostracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aplicaciones de demostración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aplicaciones de demostración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bemfa-aiot-carga-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bemfa AIoT - Carga de imágenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bemfa-aiot-mqtt-para-sentry2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bemfa AIoT - MQTT para Sentry2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-clasificacion-de-ingredientes-por-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Clasificación de ingredientes por URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-clasificacion-de-ingredientes-por-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Clasificación de ingredientes por imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-matricula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Matricula
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-ocr-reconocimiento-optico-de-caracteres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - OCR (Reconocimiento óptico de caracteres)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-clasificacion-general-de-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Clasificación general de objetos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baidu-ai-gestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baidu AI - Gestos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#microsoft-azure-clasificacion-general-de-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microsoft Azure - Clasificación general de objetos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transmision-de-imagenes-y-mando-a-distancia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transmisión de imágenes y mando a distancia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activa-vision-desde-el-chip-wifi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activa visión desde el chip WiFi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Sentry2 - WiFi</h1>
+
+<p>Sentry2 tiene un chip WiFi ESP8285 integrado que se puede programar directamente con el IDE de Arduino para hacer reconocimiento online, transmisión de imágenes, AIoT y otras aplicaciones. El ESP8285 se puede utilizar como controlador para K210, que es una ayuda para la programación de IA sin dispositivo externo.</p>
+<h2 id="configurar-el-entorno-de-desarrollo"><font color="#007575"><strong>Configurar el entorno de desarrollo</strong></font><a class="headerlink" href="#configurar-el-entorno-de-desarrollo" title="Permanent link">¶</a></h2>
+<h3 id="anade-la-placa-esp8266"><font color="#AA0000"><strong>Añade la placa ESP8266</strong></font><a class="headerlink" href="#anade-la-placa-esp8266" title="Permanent link">¶</a></h3>
+<p>En primer lugar, descarga e instala el IDE de Arduino: <a href="https://www.arduino.cc/en/software/">Enlace a la web de descarga</a> o bien desde el <a href="https://github.com/arduino/arduino-ide/releases">Github de Arduino</a>.</p>
+<p>Abre el IDE de Arduino:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/IDE_light.png" data-desc-position="bottom"><img alt="IDE de Arduino en modo Light" src="../../img/sentry2/IDE_light.png"></a>  </p>
+<p>Si prefieres el modo "Dark o Nightly" puedes configurarlo desde "Archivo <span class="arithmatex">\(\rightarrow\)</span> Preferencias":</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/IDE_Dark.png" data-desc-position="bottom"><img alt="IDE de Arduino en modo Dark" src="../../img/sentry2/IDE_Dark.png"></a>  </p>
+<p>Para continuar con la configuración de la placa, abre el IDE de Arduino y haz clic en <strong>Archivo <span class="arithmatex">\(\rightarrow\)</span> Preferencias</strong>.</p>
+<p>Escribe, o copia y pega, http://arduino.esp8266.com/stable/package_esp8266com_index.json en <strong>URL Adicionales de gestor de placas</strong>. Guarda los cambios.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/URL_adicional.png" data-desc-position="bottom"><img alt="Configuración de URL adicional" src="../../img/sentry2/URL_adicional.png"></a><br>
+<strong>URL a copiar:</strong> <em>http://arduino.esp8266.com/stable/package_esp8266com_index.json</em></p>
+<p>Abre <strong>Herramientas <span class="arithmatex">\(\rightarrow\)</span> Placa <span class="arithmatex">\(\rightarrow\)</span> Gestor de placas</strong></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/herr_placas_gestor.png" data-desc-position="bottom"><img alt="Herramientas \(\rightarrow\) Placa \(\rightarrow\) Gestor de placas" src="../../img/sentry2/herr_placas_gestor.png"></a>  </p>
+<p>En <strong>Filtrar la búsqueda…</strong> escribe <strong>esp8266</strong> y después clica en <strong>Instalar</strong>:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/inst_placa_esp8266.png" data-desc-position="bottom"><img alt="Instalar gestor placa ESP8266" src="../../img/sentry2/inst_placa_esp8266.png"></a>  </p>
+<p>Cuando finalice la instalación el IDE se mostrará así:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/fin_inst_placa_esp8266.png" data-desc-position="bottom"><img alt="Finalizada instalación placa ESP8266" src="../../img/sentry2/fin_inst_placa_esp8266.png"></a>  </p>
+<h4 id="prueba-simple"><font color="#0000FF"><strong>Prueba simple</strong></font><a class="headerlink" href="#prueba-simple" title="Permanent link">¶</a></h4>
+<p>Abre <strong>Herramientas <span class="arithmatex">\(\rightarrow\)</span> Placa <span class="arithmatex">\(\rightarrow\)</span> ESP8266… <span class="arithmatex">\(\rightarrow\)</span> Generic ESP8285 Module</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/abrir_esp8266.png" data-desc-position="bottom"><img alt="Abrir Herramientas \(\rightarrow\) Placa \(\rightarrow\) ESP8266… \(\rightarrow\) Generic ESP8285 Module" src="../../img/sentry2/abrir_esp8266.png"></a>  </p>
+<p>Abre <strong>Archivo <span class="arithmatex">\(\rightarrow\)</span> Ejemplos <span class="arithmatex">\(\rightarrow\)</span> ESP8266 <span class="arithmatex">\(\rightarrow\)</span> Blink</strong>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/abrir_esp8266_blink.png" data-desc-position="bottom"><img alt="Abrir Archivo \(\rightarrow\) Ejemplos \(\rightarrow\) ESP8266 \(\rightarrow\) Blink" src="../../img/sentry2/abrir_esp8266_blink.png"></a>  </p>
+<p>Conecta Sentry2 a tu ordenador con un cable USB-C. Abre <strong>Herramientas</strong> y cambia la configuración como se muestra a continuación:</p>
+<ul>
+<li>Puerto：selecciona el puerto al que está conectado Sentry2. En la imagen ttyACM0</li>
+<li>Upload Speed：<strong>“57600”</strong></li>
+<li>Crystal Frequency: <strong>26 MHz”</strong> o <strong>40 MHz”</strong></li>
+<li>Builtin Led: <strong>“4”</strong></li>
+<li>Reset Method：<strong>“no dtr (aka ck)”</strong></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">"Sobre no dtr (aka ck)"</p>
+<p>El método de reinicio “no dtr (aka ck)” en el IDE de Arduino para placas ESP8266 se utiliza cuando el circuito de reinicio automático (normalmente controlado por el pin DTR) del convertidor de serie a USB no funciona correctamente. Esto puede deberse a diversas causas, como problemas con el controlador USB o la ausencia de la función de reinicio automático en la placa. Al seleccionarlo, el IDE no intentará utilizar el pin DTR para el reinicio y será necesario reiniciar la placa manualmente.</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/config_herr.png" data-desc-position="bottom"><img alt="Configuraciones en Herramientas" src="../../img/sentry2/config_herr.png"></a>  </p>
+<p>Mueve el joystick hacia abajo y mantenlo en esa posición (NO lo presiones verticalmente).</p>
+<p>En el IDE de Arduino, pulsa en el botón <strong>Cargar</strong> para iniciar la compilación y la carga del programa a la placa. Manten el joystick hacia abajo hasta que en la pantalla del IDE se muestre Writing at … (xx% progress).</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/acciones_joys_carga.png" data-desc-position="bottom"><img alt="Acción sobre el joystick y botón Cargar" src="../../img/sentry2/acciones_joys_carga.png"></a><br>
+<a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/acciones_joys_carga1.png" data-desc-position="bottom"><img alt="Acción sobre el joystick y botón Cargar" src="../../img/sentry2/acciones_joys_carga1.png"></a>  </p>
+<p>Se iniciará la carga.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/ini_carga.png" data-desc-position="bottom"><img alt="Inicio de la carga" src="../../img/sentry2/ini_carga.png"></a>  </p>
+<div class="admonition note">
+<p class="admonition-title">Nota:</p>
+<p>Si Sentry2 no entra automáticamente en modo de descarga, pruebe los siguientes métodos:
+* <strong>Método 1</strong>: con el dispositivo <strong>apagado</strong>, pulsa y manten pulsado el botón del joystick, conéctalo mediante el cable USB para encenderlo y suelta el botón.
+* <strong>Método 2</strong>: con Sentry2 <strong>encendido</strong>, pulsa y manten pulsado el botón del joystick y, a continuación, pulsa el botón RESET.</p>
+</div>
+<p>Espera que se cargue el 100%.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/fin_carga.png" data-desc-position="bottom"><img alt="Fin de la carga" src="../../img/sentry2/fin_carga.png"></a>  </p>
+<p>Reinicia Sentry2 y ejecuta el algoritmo <strong>“Custom”</strong>. El indicador LED azul de WiFi del lado izquierdo se mantendrá encendido.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Prueba_simple_azul.png" data-desc-position="bottom"><img alt="Resultados prueba simple. LED azul" src="../../img/sentry2/Prueba_simple_azul.png"></a>  </p>
+<p>El parpadeo del LED situado a la derecha deben coincidir con la configuración del programa: encendido durante dos segundos, apagado durante un segundo de manera continuada. Esto indica que el firmware se ha grabado correctamente.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Prueba_simple_verde.png" data-desc-position="bottom"><img alt="Resultados prueba simple. LED verde" src="../../img/sentry2/Prueba_simple_verde.png"></a>  </p>
+<p>En el gif animado siguiente se ve el funcionamiento.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Prueba_simple_anim.gif" data-desc-position="bottom"><img alt="Resultados prueba simple" src="../../img/sentry2/Prueba_simple_anim.gif"></a>  </p>
+<h3 id="solucion-de-problemas"><font color="#AA0000"><strong>Solución de problemas</strong></font><a class="headerlink" href="#solucion-de-problemas" title="Permanent link">¶</a></h3>
+<p>Si el comportamiento observado no coincide con la descripción anterior, considera las siguientes posibles causas:</p>
+<ul>
+<li><strong>Código de ejemplo incorrecto</strong>. Comprueba que el programa de ejemplo flasheado coincida con el contenido esperado. Compruebe el código fuente.</li>
+<li><strong>Fallo en la compilación del firmware</strong>. Asegúrate de que la placa ESP8285 se haya añadido correctamente al IDE de Arduino.</li>
+<li><strong>Problemas con la carga del firmware</strong>. Verifica el correcto funcionamiento de los botones de navegación durante la carga.Comprueba la configuración de carga:<ul>
+<li>Velocidad de carga.</li>
+<li>Modo de reinicio.</li>
+<li>Selección del puerto COM.</li>
+</ul>
+</li>
+<li><strong>Errores de configuración del hardware</strong>. Confirma las asignaciones de los puertos LED en el menú de configuración del hardware.</li>
+<li><strong>Algoritmo no habilitado</strong>. Asegúrate de que el algoritmo personalizado está activado.</li>
+<li><strong>Otros problemas</strong>: Pónte en contacto con el servicio técnico en <strong><em>support@aitosee.com</em></strong> para obtener más ayuda.</li>
+</ul>
+<h2 id="aplicaciones-de-demostracion"><font color="#007575"><strong>Aplicaciones de demostración</strong></font><a class="headerlink" href="#aplicaciones-de-demostracion" title="Permanent link">¶</a></h2>
+<p>Se proporcionan algunos programas WiFi de código abierto.</p>
+<div class="admonition note">
+<p class="admonition-title">NOTAS:</p>
+<p>NOTA 1: el AI Cloud Servide (servicio en la nube de IA) de terceros puede requerir una cuenta o un pago para utilizarla. Por favor, lea atentamente las condiciones de uso.</p>
+<p>NOTA 2: estas demostraciones sólo se utilizan como referencia para el uso de la función WiFi y no garantizan el rendimiento, seguridad o disponibilidad de la identificación.</p>
+</div>
+<h3 id="bemfa-aiot-carga-de-imagenes"><font color="#AA0000">Bemfa AIoT - Carga de imágenes</font><a class="headerlink" href="#bemfa-aiot-carga-de-imagenes" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/950c9ed9c029c2c5c717fda0fcca5305/sentry2_esp8285_bemfa_image_transfer.zip">sentry2_esp8285_bemfa_image_transfer.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Benfa.png" data-desc-position="bottom"><img alt="Bemfa AIoT - Carga de imágenes" src="../../img/sentry2/Benfa.png"></a>  </p>
+<h3 id="bemfa-aiot-mqtt-para-sentry2"><font color="#AA0000">Bemfa AIoT - MQTT para Sentry2</font><a class="headerlink" href="#bemfa-aiot-mqtt-para-sentry2" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/8453ff9578a1ff72a79c970a396aa8c8/sentry2_esp8285_bemfa_mqtt_run_vision.zip">sentry2_esp8285_bemfa_mqtt_run_vision.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Benfa1.png" data-desc-position="bottom"><img alt="Bemfa AIoT - MQTT para Sentry 2" src="../../img/sentry2/Benfa1.png"></a>  </p>
+<h3 id="baidu-ai-clasificacion-de-ingredientes-por-url"><font color="#AA0000">Baidu AI - Clasificación de ingredientes por URL</font><a class="headerlink" href="#baidu-ai-clasificacion-de-ingredientes-por-url" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/b2b6e3aa796caef9d94946093cbd9f2f/sentry2_esp8285_baidu_ingredient_classify_by_url.zip">sentry2_esp8285_baidu_ingredient_classify_by_url.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Baidu.png" data-desc-position="bottom"><img alt="Baidu AI - Clasificación de ingredientes por URL" src="../../img/sentry2/Baidu.png"></a>  </p>
+<h3 id="baidu-ai-clasificacion-de-ingredientes-por-imagen"><font color="#AA0000">Baidu AI - Clasificación de ingredientes por imagen</font><a class="headerlink" href="#baidu-ai-clasificacion-de-ingredientes-por-imagen" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/213ea58607489c99f888c3691a23c04a/sentry2_esp8285_baidu_ingredient_classify_by_image.zip">sentry2_esp8285_baidu_ingredient_classify_by_image.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Baidu1.png" data-desc-position="bottom"><img alt="Baidu AI - Clasificación de ingredientes por URL" src="../../img/sentry2/Baidu1.png"></a>  </p>
+<h3 id="baidu-ai-matricula"><font color="#AA0000">Baidu AI - Matricula</font><a class="headerlink" href="#baidu-ai-matricula" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/7adc88c456494825a4b66ba3885327a6/sentry2_esp8285_baidu_ocr_license_plate_by_image.zip">sentry2_esp8285_baidu_ocr_license_plate_by_image.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Baidu2.png" data-desc-position="bottom"><img alt="Baidu AI - Matricula" src="../../img/sentry2/Baidu2.png"></a>  </p>
+<h3 id="baidu-ai-ocr-reconocimiento-optico-de-caracteres"><font color="#AA0000">Baidu AI - OCR (Reconocimiento óptico de caracteres)</font><a class="headerlink" href="#baidu-ai-ocr-reconocimiento-optico-de-caracteres" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/348fcb5f1ccb14655b08531eee5cbbb1/sentry2_esp8285_baidu_ocr_general_basic_by_image.zip">sentry2_esp8285_baidu_ocr_general_basic_by_image.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Baidu3.png" data-desc-position="bottom"><img alt="Baidu AI - OCR (Reconocimiento óptico de caracteres)" src="../../img/sentry2/Baidu3.png"></a>  </p>
+<h3 id="baidu-ai-clasificacion-general-de-objetos"><font color="#AA0000">Baidu AI - Clasificación general de objetos</font><a class="headerlink" href="#baidu-ai-clasificacion-general-de-objetos" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/7284a7af7e4b9a7db1b228e1bbae628a/sentry2_esp8285_baidu_general_by_image.zip">sentry2_esp8285_baidu_general_by_image.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Baidu4.png" data-desc-position="bottom"><img alt="Baidu AI - Clasificación general de objetos" src="../../img/sentry2/Baidu4.png"></a>  </p>
+<h3 id="baidu-ai-gestos"><font color="#AA0000">Baidu AI - Gestos</font><a class="headerlink" href="#baidu-ai-gestos" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/42edfbf6498b0b23ad78f1376f2839c0/sentry2_esp8285_baidu_gesture_by_image.zip">sentry2_esp8285_baidu_gesture_by_image.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Baidu5.png" data-desc-position="bottom"><img alt="Baidu AI - Gestos" src="../../img/sentry2/Baidu5.png"></a>  </p>
+<h3 id="microsoft-azure-clasificacion-general-de-objetos"><font color="#AA0000">Microsoft Azure - Clasificación general de objetos</font><a class="headerlink" href="#microsoft-azure-clasificacion-general-de-objetos" title="Permanent link">¶</a></h3>
+<p>Necesitas una cuenta de Azure para utilizar esta demostración. Tienes más detalles en la página de inicio de Azure: <a href="https://azure.microsoft.com/es-es/">https://azure.microsoft.com/es-es/</a></p>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/49df44f30dc9f62cf0fbfd76042c8c3f/sentry2_esp8285_microsoft_azure_detect_objects_by_image.zip">sentry2_esp8285_microsoft_azure_detect_objects_by_image.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Azure.png" data-desc-position="bottom"><img alt="Microsoft Azure - Clasificación general de objetos" src="../../img/sentry2/Azure.png"></a>  </p>
+<h3 id="transmision-de-imagenes-y-mando-a-distancia"><font color="#AA0000">Transmisión de imágenes y mando a distancia</font><a class="headerlink" href="#transmision-de-imagenes-y-mando-a-distancia" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/aabff8254bf5d03ddc6e7baba90e057d/sentry2_esp8285_image_transfer_remoter.zip">sentry2_esp8285_image_transfer_remoter.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/trans_images.png" data-desc-position="bottom"><img alt="Transmisión de imágenes y mando a distancia" src="../../img/sentry2/trans_images.png"></a>  </p>
+<h3 id="activa-vision-desde-el-chip-wifi"><font color="#AA0000">Activa visión desde el chip WiFi</font><a class="headerlink" href="#activa-vision-desde-el-chip-wifi" title="Permanent link">¶</a></h3>
+<p>Código Arduino → <a href="https://tosee.readthedocs.io/en/latest/_downloads/4b40d0a83f5c0f08d71b5908d30f00b7/sentry2_esp8285_run_vision.zip">sentry2_esp8285_run_vision.zip</a></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/act_vision_desde__chip_wifi.png" data-desc-position="bottom"><img alt="Activa visión desde el chip WiFi" src="../../img/sentry2/act_vision_desde__chip_wifi.png"></a>  </p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © Copyright y copia; 2025 Federico Coca – <a href="#consent">Cambiar configuración de cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>Consentimiento de cookies</h4>
+<p>Se utilizan cookies para reconocer las visitas repetidas y sus preferencias, así como para medir la eficacia de nuestra documentación y si los usuarios encuentran lo que buscan. Al aceptar, nos ayuda a mejorar nuestra documentación.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked="">
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Aceptar</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Rechazar</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestionar cookies</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../plugins/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

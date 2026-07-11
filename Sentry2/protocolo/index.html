@@ -1,0 +1,2637 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Página dedica a la descripción y uso de la cámara de visión artificial Sentry2">
+      
+      
+        <meta name="author" content="Federico Coca">
+      
+      
+        <link rel="canonical" href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/protocolo/">
+      
+      
+        <link rel="prev" href="../act_firmw/">
+      
+      
+        <link rel="next" href="../../Miscelanea/about/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Protocolo de comunicaciones - Guia Fundamental Sentry2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#protocolo-de-comandos-estandar" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-header__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Fundamental Sentry2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protocolo de comunicaciones
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-nav__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    Guia Fundamental Sentry2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../py3_10min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos de Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sentry2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contSentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general del sensor Sentry2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ideas de utilización y videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_MC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y MakeCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_SMBlocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sentry2MV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10">
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de CanMV a base de ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso de CanMV a base de ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dibujo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dibujo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtrosCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instantánea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deteccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pantalla LCD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dif_cuadros_imagen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación de imágenenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../control_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control del sensor IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../april/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etiquetas April
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act_firmw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualización del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-comandos-estandar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de comandos estándar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocolo de comandos estándar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formato-del-comando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formato del comando
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modo-de-interaccion-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modo de interacción de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comando-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comando Introducción
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-comandos-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de comandos simples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocolo de comandos simples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formato-del-comando_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formato del comando
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lista-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lista de comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-transmision-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de transmisión de imágenes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocolo de transmisión de imágenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rgb565" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RGB565
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jpeg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JPEG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jpeg-base64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JPEG-Base64
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscelanea
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscelanea
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/lic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/soft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software utilizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-comandos-estandar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de comandos estándar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocolo de comandos estándar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formato-del-comando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formato del comando
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modo-de-interaccion-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modo de interacción de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comando-introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comando Introducción
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-comandos-simples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de comandos simples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocolo de comandos simples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formato-del-comando_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formato del comando
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lista-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lista de comandos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocolo-de-transmision-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocolo de transmisión de imágenes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protocolo de transmisión de imágenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rgb565" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RGB565
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jpeg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JPEG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jpeg-base64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JPEG-Base64
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Protocolo de comunicaciones</h1>
+
+<p>Cuando un dispositivo periférico se comunica con el controlador principal a través del puerto serie, es necesario un protocolo de interacción determinado para completar la transmisión de datos o comandos. Sentry2 es compatible con los protocolos de comandos estándar y simples, y utilizan el mismo formato de protocolo de comunicación. No obstante, es posible que diferentes productos admitan comandos de protocolo ligeramente diferentes. A continuación, se toma como base el Sentry2. Para obtener más información detallada o requisitos técnicos, hay que ponerse en contacto con:</p>
+<ul>
+<li>Soporte técnico: support@aitosee.com</li>
+<li>Ventas: sales@aitosee.com.</li>
+</ul>
+<h2 id="protocolo-de-comandos-estandar"><font color="#007575"><strong>Protocolo de comandos estándar</strong></font><a class="headerlink" href="#protocolo-de-comandos-estandar" title="Permanent link">¶</a></h2>
+<p>El protocolo de comando estándar tiene un formato de datos estandarizado, y combinado con la tabla de registro, puede lograr funciones completas de interacción de datos y una alta eficiencia de comunicación.</p>
+<h3 id="formato-del-comando"><font color="#AA0000"><strong>Formato del comando</strong></font><a class="headerlink" href="#formato-del-comando" title="Permanent link">¶</a></h3>
+<p><code>START | LEN | ADDR | CMD | DATA | CHKSUM | END</code></p>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+<th>Longitud</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>START</td>
+<td>Marco Cabecera</td>
+<td>1 Byte</td>
+<td>Indica el inicio de un paquete de datos, siempre 0xFF</td>
+</tr>
+<tr>
+<td>LEN</td>
+<td>Longitud</td>
+<td>1 Byte</td>
+<td>Longitud total del paquete de datos (en bytes), incluyendo la cabecera y el final de la trama</td>
+</tr>
+<tr>
+<td>ADDR</td>
+<td>Dirección</td>
+<td>1 Byte</td>
+<td>Dirección física del dispositivo</td>
+</tr>
+<tr>
+<td>CMD</td>
+<td>Comando</td>
+<td>1 Byte</td>
+<td>Código de comando, véase la lista de comandos para más detalles</td>
+</tr>
+<tr>
+<td>DATA</td>
+<td>Dato</td>
+<td>(LEN-6)Byte</td>
+<td>Contenido de los datos, véase la lista de comandos para más detalles</td>
+</tr>
+<tr>
+<td>CHKSUM</td>
+<td>Suma de comprobación</td>
+<td>1 Byte</td>
+<td>La suma de todos los bytes desde la cabecera de la trama (inclusive) hasta los datos DATA, con el carry descartado</td>
+</tr>
+<tr>
+<td>END</td>
+<td>Fin del frame</td>
+<td>1 Byte</td>
+<td>Indica el final de un paquete de datos, siempre 0xED</td>
+</tr>
+</tbody>
+</table>
+<h3 id="modo-de-interaccion-de-datos"><font color="#AA0000"><strong>Modo de interacción de datos</strong></font><a class="headerlink" href="#modo-de-interaccion-de-datos" title="Permanent link">¶</a></h3>
+<p>El mecanismo de respuesta se adopta en el modo de puerto serie. El proceso de intercambio de datos está completamente controlado por el controlador principal y el sensor no envía datos de forma activa a este. Durante la interacción de datos, el controlador principal envía primero una trama de comando y, a continuación, el sensor devuelve una o varias tramas de respuesta para completarla.</p>
+<h3 id="comando-introduccion"><font color="#AA0000"><strong>Comando Introducción</strong></font><a class="headerlink" href="#comando-introduccion" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Código del comando</th>
+<th>Nombre</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>SetRegister</td>
+<td>Establecer registro</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>GetRegister</td>
+<td>Leer registro</td>
+</tr>
+<tr>
+<td>0x20</td>
+<td>SetParam</td>
+<td>Establecer los parámetros del algoritmo</td>
+</tr>
+<tr>
+<td>0x21</td>
+<td>SetParamGroup</td>
+<td>Establecer los parámetros del algoritmo por grupo</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td>GetResult</td>
+<td>Obtener resultados del algoritmo</td>
+</tr>
+<tr>
+<td>0x23</td>
+<td>GetResultGroup</td>
+<td>Obtener resultados del algoritmo por grupo</td>
+</tr>
+<tr>
+<td>0x24</td>
+<td>SetResult</td>
+<td>Establecer los resultados del algoritmo</td>
+</tr>
+<tr>
+<td>0x25</td>
+<td>SetResultGroup</td>
+<td>Establecer los resultados del algoritmo por grupo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Grupo de parámetros:</strong> cada grupo de parámetros contiene hasta cinco valores, cuyo significado puede variar según los diferentes algoritmos.</li>
+</ul>
+<p>Solo algunos algoritmos tienen funciones de configuración de parámetros y algunos también pueden configurar varios grupos de parámetros, cada uno de los cuales está marcado con un ParamID. Por ejemplo, para el algoritmo Color, si se necesitan configurar 25 regiones de reconocimiento, se deben escribir 25 grupos de parámetros.</p>
+<ul>
+<li><strong>Valor del parámetro</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Valor 1</th>
+<th>Valor 2</th>
+<th>Valor 3</th>
+<th>Valor 4</th>
+<th>Valor 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color</td>
+<td>Coordenada x central de la región de reconocimiento</td>
+<td>Coordenada y central de la región de reconocimiento</td>
+<td>Anchura de la región de reconocimiento</td>
+<td>Altura de la región de reconocimiento</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Anchura mínima del bloque de color</td>
+<td>Altura mínima del bloque de color</td>
+<td>Etiqueta de clasificación de color</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>0 = borrar los datos del objeto, <br>100 = aprender el objeto de destino<br></td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>Ninguno</td>
+<td>0 = borrar los datos de caras, <br>100 = aprender la cara destino<br></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Grupo de resultados:</strong> Un grupo de datos de resultados representa un resultado, y cada grupo contiene 5 valores de retorno. El significado de estos valores de retorno puede variar según los distintos algoritmos. Algunos algoritmos pueden devolver múltiples resultados, cada uno marcado por un ResultID.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Algoritmo</th>
+<th>Valor 1</th>
+<th>Valor 2</th>
+<th>Valor 3</th>
+<th>Valor 4</th>
+<th>Valor 5</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color</td>
+<td>Valor del canal rojo R</td>
+<td>Valor del canal verde G</td>
+<td>Valor del canal azul B</td>
+<td>Ninguno</td>
+<td>Etiqueta de clasificación de color</td>
+<td></td>
+</tr>
+<tr>
+<td>Blob</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho</td>
+<td>Alto</td>
+<td>Etiqueta de clasificación de color</td>
+<td></td>
+</tr>
+<tr>
+<td>Line</td>
+<td>Punto final coordenada X</td>
+<td>Punto final coordenada Y</td>
+<td>Punto inicial coordenada X</td>
+<td>Punto inicial coordenada Y</td>
+<td>Ángulo de inclinación</td>
+<td></td>
+</tr>
+<tr>
+<td>Apriltag</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho</td>
+<td>Alto</td>
+<td>Etiqueta n de clasificación</td>
+<td></td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>Centro coordenada X (valor fijo)</td>
+<td>Centro coordenada Y (valor fijo)</td>
+<td>Ancho (valor fijo)</td>
+<td>Alto (valor fijo)</td>
+<td>Etiqueta n de clasificación</td>
+<td>Primero hay que aprender el objeto de destino</td>
+</tr>
+<tr>
+<td>Card</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho</td>
+<td>Alto</td>
+<td>Etiqueta n de clasificación</td>
+<td></td>
+</tr>
+<tr>
+<td>Face</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho</td>
+<td>Alto</td>
+<td>Etiqueta n de clasificación</td>
+<td>Primero hay que aprender la cara objetivo</td>
+</tr>
+<tr>
+<td>20Class</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho</td>
+<td>Alto</td>
+<td>Etiqueta n de clasificación</td>
+<td></td>
+</tr>
+<tr>
+<td>QrCode</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho</td>
+<td>Alto</td>
+<td>Número de caracteres</td>
+<td>El siguiente grupo de resultados son datos de caracteres</td>
+</tr>
+<tr>
+<td>Custom</td>
+<td>Significado personalizado</td>
+<td>Significado personalizado</td>
+<td>Significado personalizado</td>
+<td>Significado personalizado</td>
+<td>Significado personalizado</td>
+<td></td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Centro coordenada X</td>
+<td>Centro coordenada Y</td>
+<td>Ancho (valor fijo)</td>
+<td>Alto (valor fijo)</td>
+<td>Ninguno</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x01-SetRegister. Descripción:</strong> Establece el registro, sólo se puede establecer un registro (un byte) cada vez.</li>
+</ul>
+<p><code>command frame CMD: 0x01</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de direcciones</td>
+<td>Dato a escribir</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>Respuesta desde CMD: 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>Dato escrito</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x02-GetRegister. Descripción:</strong> Leer el registro, sólo un registro (un byte) se puede leer cada vez.</li>
+</ul>
+<p><code>command frame CMD: 0x02</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registro de direcciones</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>Respuesta desde CMD: 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x01</td>
+<td>Dato leido</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x20-SetParam. Descripción:</strong> Establece los valores de los parámetros del mismo tipo para el algoritmo especificado, y se pueden establecer varios parámetros al mismo tiempo. Por ejemplo, se pueden establecer las coordenadas x de 10 regiones de reconocimiento del algoritmo "Color" solo.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del algoritmo</td>
+<td>Tipo de parámetro</td>
+<td>Inicio ID1 de parámetro</td>
+<td>Fin IDn de parámetro</td>
+<td>Parámetro 1</td>
+<td>Parámetro 2</td>
+<td>Parámetro n</td>
+</tr>
+</tbody>
+</table>
+<p><code>Respuesta desde CMD: 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x20</td>
+<td>ID del algoritmo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x21-SetParamGroup. Descripción:</strong> Establece los parámetros del algoritmo especificado por grupo, cada grupo contiene 5 elementos de datos. Por ejemplo, establezca los parámetros x, y, w, h de 10 regiones de reconocimiento del algoritmo "Color" al mismo tiempo.</li>
+</ul>
+<p><code>command frame CMD: 0x21</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Bytes</th>
+<th>Bytes</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del algoritmo</td>
+<td>Inicio ID1 de parámetro</td>
+<td>Fin IDn de parámetro</td>
+<td>Parámetro grupo 1</td>
+<td>Parámetro grupo 2</td>
+<td>Parámetro grupo n</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>Respuesta desde CMD: 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x21</td>
+<td>ID del algoritmo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x22-GetResult. Descripción:</strong> Obtener un determinado tipo de datos de resultado del algoritmo especificado. Por ejemplo, obtener únicamente la etiqueta de clasificación del algoritmo "Color".</li>
+</ul>
+<p><code>command frame CMD: 0x22</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del algoritmo</td>
+<td>Tipo de dato</td>
+<td>Inicio ID1 de resultado</td>
+<td>Fin IDn de resultado</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Dado que la longitud máxima de cada trama de datos es de sólo 255 bytes, cuando la longitud supere este valor se generarán múltiples tramas de datos. Cuando el CMD es 0xEC, indica una trama intermedia, y cuando es 0xE0, indica una trama final.</p>
+<p><code>Respuesta desde CMD: 0xEC o 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x22</td>
+<td>Número de cuadro de imagen</td>
+<td>ID del algoritmo</td>
+<td>Tipo de dato</td>
+<td>Inicio ID1 de resultado</td>
+<td>Fin IDn de resultado</td>
+<td>Datos de resultados</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x23-GetResultGroup. Descripción:</strong> Obtener los datos de resultado del algoritmo especificado por grupo, cada grupo contiene 5 elementos de datos. Por ejemplo, obtener los valores RGB y las etiquetas de clasificación de 5 regiones del algoritmo "Color" al mismo tiempo.</li>
+</ul>
+<p><code>command frame CMD: 0x23</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del algoritmo</td>
+<td>Inicio ID1 de resultado</td>
+<td>Fin IDn de resultado</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Dado que la longitud máxima de cada trama de datos es de sólo 255 bytes, cuando la longitud de los datos de la trama de resultados de detección supere este valor, se generarán múltiples tramas de datos. Cuando el CMD es 0xEC, indica una trama intermedia, y cuando es 0xE0, indica una trama final.</p>
+<p><code>Respuesta desde CMD: 0xEC o 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x23</td>
+<td>Número de cuadro de imagen</td>
+<td>ID del algoritmo</td>
+<td>Inicio ID1 de resultado</td>
+<td>Fin IDn de resultado</td>
+<td>Grupo 1 de resultados</td>
+<td>Grupo n de resultados</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x24-SetResult. Descripción:</strong> Establece un determinado tipo de datos de resultado del algoritmo especificado, que se utiliza para escribir los datos de resultado del algoritmo "Custom" que se ejecuta en el chip WiFi en el registro K210 para que el controlador principal los lea.</li>
+</ul>
+<p><code>command frame CMD: 0x24</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Byte7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del algoritmo</td>
+<td>Tipo de dato</td>
+<td>Inicio ID1 de resultado</td>
+<td>Fin IDn de resultado</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>Respuesta desde CMD: 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x24</td>
+<td>ID del algoritmo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>0x25-SetResultGroup. Descripción:</strong> Establecer varios grupos de datos de resultado del algoritmo especificado, cada grupo contiene 5 elementos de datos, que se utiliza para escribir los resultados del algoritmo personalizado que se ejecuta en el chip WiFi en el registro K210 para que el controlador principal lo lea.</li>
+</ul>
+<p><code>command frame CMD: 0x25</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID del algoritmo</td>
+<td>Inicio ID1 de resultado</td>
+<td>Fin IDn de resultado</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>Respuesta desde CMD: 0xE0</code></p>
+<table>
+<thead>
+<tr>
+<th>Byte1</th>
+<th>Byte2</th>
+<th>Byte3</th>
+<th>Byte4</th>
+<th>Byte5</th>
+<th>Byte6</th>
+<th>Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x25</td>
+<td>ID del algoritmo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="protocolo-de-comandos-simples"><font color="#007575"><strong>Protocolo de comandos simples</strong></font><a class="headerlink" href="#protocolo-de-comandos-simples" title="Permanent link">¶</a></h2>
+<p>Este comando no tiene especificaciones de protocolo complejas. Solo es necesario enviar un carácter y/o números a través del puerto serie para iniciar el algoritmo y obtener datos. No es necesario desarrollar una librería de controladores. Es adecuado para cualquier plataforma de control principal con función UART, pero solo para escenarios de aplicación simples.</p>
+<h3 id="formato-del-comando_1"><font color="#AA0000"><strong>Formato del comando</strong></font><a class="headerlink" href="#formato-del-comando_1" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>Send (Enviar)</strong></li>
+</ul>
+<p><code>CMD | DATA | END</code></p>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+<th>Longitud</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMD</td>
+<td>Símbolo de comando</td>
+<td>1</td>
+<td>Ver la lista de comandos para mas detalles</td>
+</tr>
+<tr>
+<td>DATA</td>
+<td>Parámetro</td>
+<td>-</td>
+<td>Parámetro del comando</td>
+</tr>
+<tr>
+<td>END</td>
+<td>La bandera del final del paquete de datos</td>
+<td>1</td>
+<td>No es necesario, también puede ser un salto de línea, un retorno de carro o un espacioen blanco</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Return (Retorno)</strong></li>
+</ul>
+<p><code>DATA | END</code></p>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+<th>Longitud</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DATA</td>
+<td>Resultado de Dato</td>
+<td>-</td>
+<td>Resultado de Dato</td>
+</tr>
+<tr>
+<td>END</td>
+<td>La bandera del final del paquete de datos</td>
+<td>1</td>
+<td>Todos terminan con un salto de línea</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lista-de-comandos"><font color="#AA0000"><strong>Lista de comandos</strong></font><a class="headerlink" href="#lista-de-comandos" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Carácter del comando</th>
+<th>Parámetro</th>
+<th>Retorno</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ejecuta algoritmo</td>
+<td>O u o</td>
+<td>ID algoritmo</td>
+<td>1:Éxito<br>0:Fallo<br></td>
+<td>O7: Ejecuta algoritmo Face</td>
+</tr>
+<tr>
+<td>Detén algoritmo</td>
+<td>C o c</td>
+<td>ID algoritmo</td>
+<td>1:Éxito<br>0:Fallo<br></td>
+<td>C7: Detén algoritmo Face</td>
+</tr>
+<tr>
+<td>Obtener el número de resultados de detección</td>
+<td>N o n</td>
+<td>ID algoritmo</td>
+<td>Número de objetos detectados, 0 si no se detectan</td>
+<td>N7: retorna el número de caras</td>
+</tr>
+<tr>
+<td>Obtener la coordenada horizontal (X)</td>
+<td>X o x</td>
+<td>ID resultado, se puede omitir, por defecto es 1</td>
+<td>Valor de la coordenada horizontal del objeto</td>
+<td>X1: Devuelve la coordenada de la primera cara</td>
+</tr>
+<tr>
+<td>Obtener la coordenada vertical (Y)</td>
+<td>Y o y</td>
+<td>ID resultado, se puede omitir, por defecto es 1</td>
+<td>Valor de la coordenada vertical del objeto</td>
+<td>Y3: Devuelve la coordenada de la tercera cara</td>
+</tr>
+<tr>
+<td>Obtener el ancho del objeto (W)</td>
+<td>W o w</td>
+<td>ID resultado, se puede omitir, por defecto es 1</td>
+<td>Valor del ancho del objeto</td>
+<td>W: retorna el ancho de la primera cara</td>
+</tr>
+<tr>
+<td>Obtener el alto del objeto (H)</td>
+<td>H o h</td>
+<td>ID resultado, se puede omitir, por defecto es 1</td>
+<td>Valor de la altura del objeto</td>
+<td>H: retorna la altura de la primera cara</td>
+</tr>
+<tr>
+<td>Obtener la etiqueta de clasificación del objeto (L)</td>
+<td>L o l</td>
+<td>ID resultado, se puede omitir, por defecto es 1</td>
+<td>Etiqueta de clasificación del objeto</td>
+<td>L2: retorna la etiqueta de clasificación de la segunda cara</td>
+</tr>
+<tr>
+<td>Obtener todos los resultados</td>
+<td>A o a</td>
+<td>ID resultado, se puede omitir, por defecto es 1</td>
+<td>El comando A devuelve la descripción del resultado</td>
+<td>A2: Devuelve todos los datos de la segunda cara</td>
+</tr>
+<tr>
+<td>Obtener imagen</td>
+<td>I o i</td>
+<td>Ninguno</td>
+<td>Marco de datos de imagen</td>
+<td>I: retorna una imagen</td>
+</tr>
+<tr>
+<td>Establecer parámetros</td>
+<td>S o s</td>
+<td>Parámetro ID+X<br>parámetro+Y<br><br>parámetro+W<br><br>parámetro+H<br><br>parámetro+L<br><br>parámetro<br></td>
+<td>1:Éxito<br>0:Fallo<br></td>
+<td>S2+100+50+10+10+0: Establece el segundo conjunto de parámetros, x=100, y=50, w=10, h=10, l=0(asumiendo que el algoritmo Color está funcionando)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Comando A Descripción de los datos del resultado devuelto</li>
+</ul>
+<p>El formato de los datos devueltos es: A+001+002+003+004+005</p>
+<p>Donde 001 es la coordenada X, 002 es la coordenada Y, 003 es la anchura W, 004 es la altura H y 005 es la etiqueta L.</p>
+<p>Para facilitar el análisis, cada resultado se compone de 3 dígitos fijos,  y la parte que falta se rellena con 0.</p>
+<div class="admonition note">
+<p class="admonition-title">Nota:</p>
+<p>Para los algoritmos con resultados de retorno especiales, como Color, Línea y Código QR, el significado de los resultados de retorno se muestra en la introducción de cada algoritmo.</p>
+</div>
+<ul>
+<li>Comando S de descripción del parámetro</li>
+</ul>
+<p>No a todos los algoritmos se pueden establecer parámetros. <strong>El algoritmo debe iniciarse antes de establecer los parámetros</strong>.
+El primer parámetro que sigue al comando S es Param-ID, que es el ID del conjunto de parámetros que se va a establecer. El sensor admite hasta 25 conjuntos de parámetros, y el ID no debe superar este límite.</p>
+<p>Al establecer los parámetros, los cinco parámetros XYWHL deben escribirse al mismo tiempo. Si los parámetros de entrada son insuficientes, se establecerán por defecto en 0.</p>
+<p>No se puede omitir el símbolo de conexión «+» entre los números.</p>
+<h2 id="protocolo-de-transmision-de-imagenes"><font color="#007575"><strong>Protocolo de transmisión de imágenes</strong></font><a class="headerlink" href="#protocolo-de-transmision-de-imagenes" title="Permanent link">¶</a></h2>
+<p>Sentry2 admite la función de transmisión de imágenes, que puede enviar imágenes al chip WiFi, al puerto UART o al puerto USB, y es compatible con los formatos RGB565, JPEG y JPEG-Base64.</p>
+<p><strong>Formato del comando</strong></p>
+<p><code>START | TYPE | WIDTH | HEIGHT | LEN | DATA</code></p>
+<p>|Símbolo|Significado|Longitud|Descripción|
+|START|Cabecera del marco|1 byte|Indica el inicio de un paquete de datos, siempre 0xF0|
+|TYPE|Formato de imagen|1 byte|2=RGB565, 4=JPEG, 5=JPEG-Base64|
+|WIDTH|Ancho de la imagen|2 bytes|Ancho de la imagen|
+|HEIGHT|Alto de la imagen|2 bytes|Alto de la imagen|
+|LEN|Longitud del dato|4 bytes|Longitud de los datos de la imagen|
+|DATA|Datos de imagen|LEN|Datos de imagen|</p>
+<h3 id="rgb565"><font color="#AA0000"><strong>RGB565</strong></font><a class="headerlink" href="#rgb565" title="Permanent link">¶</a></h3>
+<p>Los datos de muestreo originales de la imagen, que utilizan dos bytes para representar un punto de píxel, tienen un volumen relativamente grande: una imagen de 320 x 240 píxeles equivale a 153 600 bytes.</p>
+<p>El RGB565 es un RGB de 16 bits (2 bytes). Podemos encontrar mas detalles en esta entrada de la <a href="https://en.wikipedia.org/wiki/List_of_monochrome_and_RGB_color_formats#:~:text=16%2Dbit%20RGB%20(also%20known%20as%20RGB565),-Most%20modern%20systems&amp;text=It%20utilizes%20a%20color%20palette,human%20eye%20to%20this%20color.">Wikipedia</a></p>
+<h3 id="jpeg"><font color="#AA0000"><strong>JPEG</strong></font><a class="headerlink" href="#jpeg" title="Permanent link">¶</a></h3>
+<p>Un formato de compresión de imágenes común, que puede comprimir una imagen RGB565 a un tamaño de entre 10 y 30 KB. El tamaño de la relación de compresión depende de la riqueza cromática de la imagen. Cuanto menos color, mayor será la relación de compresión.</p>
+<p>Se trata del formato de archivo estándar para las imágenes digitales. Las imágenes JPG pueden tener tambien la extensión JPEG.</p>
+<p>En la entrada <a href="https://es.wikipedia.org/wiki/Joint_Photographic_Experts_Group">Joint Photographic Experts Group</a> de la Wikipedia se encuentran todos los detalles.</p>
+<h3 id="jpeg-base64"><font color="#AA0000"><strong>JPEG-Base64</strong></font><a class="headerlink" href="#jpeg-base64" title="Permanent link">¶</a></h3>
+<p>Se trata de codificar la imagen JPEG según las reglas Base64, convertir los datos hexadecimales en caracteres de texto, lo que resulta conveniente para la transmisión y el análisis en red, y se utiliza normalmente para el reconocimiento de imágenes en la nube.</p>
+<p>Base64 es un grupo de esquemas de codificación similares para convertir datos binarios en un formato de texto ASCII. Base64 se usa generalmente para transferir datos a través de Internet. El resultado de convertir una imagen a Base64 es solo un conjunto de letras latinas, números y dos caracteres: “+” y “/”.</p>
+<p>En la Wikipedia podemos encontrar la entrada <a href="https://es.wikipedia.org/wiki/Base64">Base64</a> donde están todos los detalles.</p>
+<p>Hay numerosos sitios web que ofrecen convertidores de JPG a Base64. Algunos ejemplos son <a href="https://www.base64-image.de/">Base64 Image Encoder</a>, <a href="https://www.browserling.com/tools/file-to-base64">Browserling</a>, y <a href="https://onlinejpgtools.com/convert-jpg-to-base64">Online JPG Tools</a>. Simplemente sube tu archivo JPG y obtendrás la cadena Base64 correspondiente.</p>
+<p>Para convertir una imagen JPG a Base64, también puedes escribir código en lenguajes como JavaScript o Python.</p>
+<ul>
+<li>Ejemplo en JavaScript</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="kd">function</span><span class="w"> </span><span class="nx">toBase64</span><span class="p">(</span><span class="nx">file</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">FileReader</span><span class="p">();</span>
+<span class="w">            </span><span class="nx">reader</span><span class="p">.</span><span class="nx">readAsDataURL</span><span class="p">(</span><span class="nx">file</span><span class="p">);</span>
+<span class="w">            </span><span class="nx">reader</span><span class="p">.</span><span class="nx">onload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">reader</span><span class="p">.</span><span class="nx">result</span><span class="p">);</span>
+<span class="w">            </span><span class="nx">reader</span><span class="p">.</span><span class="nx">onerror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">reject</span><span class="p">(</span><span class="nx">error</span><span class="p">);</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">convertImageToBase64</span><span class="p">(</span><span class="nx">file</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">base64String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">toBase64</span><span class="p">(</span><span class="nx">file</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">base64String</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Ejemplo de uso:</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">fileInput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'imageInput'</span><span class="p">);</span><span class="w"> </span><span class="c1">// Asume un input de tipo file</span>
+<span class="w">    </span><span class="nx">fileInput</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'change'</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">event</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">files</span><span class="p">[</span><span class="mf">0</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">file</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">const</span><span class="w"> </span><span class="nx">base64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">convertImageToBase64</span><span class="p">(</span><span class="nx">file</span><span class="p">);</span>
+<span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">base64</span><span class="p">);</span><span class="w"> </span><span class="c1">// Imprime la cadena Base64</span>
+<span class="w">                </span><span class="c1">// Aquí puedes usar la cadena Base64 como necesites</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s2">"Error al convertir la imagen:"</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+</code></pre></div>
+<ul>
+<li>Ejemplo en Python</li>
+</ul>
+<div class="highlight"><pre><span></span><code>    <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">image_to_base64</span><span class="p">(</span><span class="n">image_path</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">image_path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">img_file</span><span class="p">:</span>
+            <span class="n">encoded_string</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">img_file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">encoded_string</span>
+
+    <span class="c1"># Ejemplo de uso:</span>
+    <span class="n">image_path</span> <span class="o">=</span> <span class="s1">'ruta/a/tu/imagen.jpg'</span>
+    <span class="n">base64_string</span> <span class="o">=</span> <span class="n">image_to_base64</span><span class="p">(</span><span class="n">image_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">base64_string</span><span class="p">)</span>
+    <span class="c1"># Agregar el prefijo (opcional)</span>
+    <span class="n">prefixed_string</span> <span class="o">=</span> <span class="s2">"data:image/jpeg;base64,"</span> <span class="o">+</span> <span class="n">base64_string</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">prefixed_string</span><span class="p">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © Copyright y copia; 2025 Federico Coca – <a href="#consent">Cambiar configuración de cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>Consentimiento de cookies</h4>
+<p>Se utilizan cookies para reconocer las visitas repetidas y sus preferencias, así como para medir la eficacia de nuestra documentación y si los usuarios encuentran lo que buscan. Al aceptar, nos ayuda a mejorar nuestra documentación.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked="">
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Aceptar</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Rechazar</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestionar cookies</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../plugins/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

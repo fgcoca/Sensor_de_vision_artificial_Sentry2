@@ -1,0 +1,2821 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Página dedica a la descripción y uso de la cámara de visión artificial Sentry2">
+      
+      
+        <meta name="author" content="Federico Coca">
+      
+      
+        <link rel="canonical" href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/filtrosCanMV/">
+      
+      
+        <link rel="prev" href="../dibujo/">
+      
+      
+        <link rel="next" href="../snapshot/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Filtros de imagen - Guia Fundamental Sentry2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ecualizacion-de-histograma-adaptativa" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-header__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Fundamental Sentry2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Filtros de imagen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-nav__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    Guia Fundamental Sentry2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../py3_10min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos de Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sentry2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contSentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general del sensor Sentry2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ideas de utilización y videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_MC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y MakeCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_SMBlocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sentry2MV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de CanMV a base de ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso de CanMV a base de ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dibujo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dibujo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#ecualizacion-de-histograma-adaptativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ecualización de histograma adaptativa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desenfoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desenfoque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caricatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caricatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-bilateral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro bilateral
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-binario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro binario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deteccion-de-brillos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detección de brillos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-laplaciano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro laplaciano
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correccion-gamma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corrección gamma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-bilateral-en-escala-de-grises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro bilateral en escala de grises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eliminacion-de-luz-en-escala-de-grises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eliminación de luz en escala de grises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecualizacion-del-histograma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ecualización del histograma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distorsion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distorsión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cartografia-polar-lineal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cartografía polar lineal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordenadas-polares-logaritmicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordenadas polares logarítmicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-valor-medio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro valor medio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtrado-de-umbral-adaptativo-de-valor-medio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrado de umbral adaptativo de valor medio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-de-mediana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro de mediana
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-de-umbral-adaptativo-mediana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro de umbral adaptativo mediana
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-modal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro modal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-de-umbral-adaptativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro de umbral adaptativo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#negativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negativo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correccion-de-perspectivas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corrección de perspectivas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rotacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nitidez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nitidez
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enfoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enfoque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inversion-vertical-espejo-horizontal-transposicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inversión vertical - Espejo horizontal - Transposición
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instantánea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deteccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pantalla LCD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dif_cuadros_imagen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación de imágenenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../control_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control del sensor IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../april/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etiquetas April
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act_firmw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualización del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscelanea
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscelanea
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/lic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/soft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software utilizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#ecualizacion-de-histograma-adaptativa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ecualización de histograma adaptativa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desenfoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desenfoque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caricatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caricatura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-bilateral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro bilateral
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-binario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro binario
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deteccion-de-brillos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detección de brillos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-laplaciano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro laplaciano
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correccion-gamma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corrección gamma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-bilateral-en-escala-de-grises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro bilateral en escala de grises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eliminacion-de-luz-en-escala-de-grises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eliminación de luz en escala de grises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ecualizacion-del-histograma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ecualización del histograma
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distorsion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distorsión
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cartografia-polar-lineal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cartografía polar lineal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordenadas-polares-logaritmicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordenadas polares logarítmicas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-valor-medio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro valor medio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtrado-de-umbral-adaptativo-de-valor-medio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtrado de umbral adaptativo de valor medio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-de-mediana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro de mediana
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-de-umbral-adaptativo-mediana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro de umbral adaptativo mediana
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-modal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro modal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtro-de-umbral-adaptativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filtro de umbral adaptativo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#negativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negativo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correccion-de-perspectivas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corrección de perspectivas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rotacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rotación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nitidez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nitidez
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enfoque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enfoque
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inversion-vertical-espejo-horizontal-transposicion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inversión vertical - Espejo horizontal - Transposición
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Filtros de imagen</h1>
+
+<h2 id="ecualizacion-de-histograma-adaptativa"><font color="#007575"><strong>Ecualización de histograma adaptativa</strong></font><a class="headerlink" href="#ecualizacion-de-histograma-adaptativa" title="Permanent link">¶</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Histograma</p>
+<p>Un histograma de imagen es un tipo de histograma que actúa como representación gráfica de la distribución tonal en una imagen digital. Traza el número de píxeles para cada valor tonal. Al observar el histograma de una imagen específica, el espectador podrá evaluar toda la distribución tonal de un solo vistazo.</p>
+<p>Más información en las entradas de Wikipedia <a href="https://en.wikipedia.org/wiki/Image_histogram">Image histogram</a> y <a href="https://es.wikipedia.org/wiki/Ecualizaci%C3%B3n_del_histograma">Ecualización del histograma</a>.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ejemplo de ecualización del histograma</span>
+<span class="c1">#</span>
+<span class="c1"># Utilizar la ecualización de histograma para mejorar el contraste de una imagen</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="c1"># Un clip_limit inferior a 0 proporciona una ecualización adaptativa normal del histograma,</span>
+    <span class="c1"># lo que puede dar lugar a una gran cantidad de ruido de contraste...</span>
+
+    <span class="c1"># Un clip_limit de 1 no hace nada. Para obtener los mejores resultados, utiliza un valor</span>
+    <span class="c1"># ligeramente superior a 1, como se muestra a continuación. Cuanto más alto sea el valor, </span>
+    <span class="c1"># más se acercará a la ecualización adaptativa estándar del histograma con grandes cambios</span>
+    <span class="c1"># de contraste</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">histeq</span><span class="p">(</span><span class="n">adaptive</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">clip_limit</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Ecualizaci%C3%B3n_histograma.py">Descargar el programa Ecualización_histograma.py</a>
+</font></p>
+<h2 id="desenfoque"><font color="#007575"><strong>Desenfoque</strong></font><a class="headerlink" href="#desenfoque" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutinas de filtrado difuso</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>   <span class="c1"># Tamaño de salida de la cámara QVGA (320x240)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>        <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># Aplicar desenfoque gaussiano a la imagen</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">gaussian</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../img/sentry2/Sentry2MV/P_CanMV/.py">Descargar el programa .py</a>
+</font></p>
+<h2 id="caricatura"><font color="#007575"><strong>Caricatura</strong></font><a class="headerlink" href="#caricatura" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutina de filtro de caricaturización</span>
+<span class="c1"># Este ejemplo muestra un filtro de caricaturización sencillo en una imagen.</span>
+<span class="c1"># El filtro de caricaturización funciona conectando regiones de píxeles similares en una imagen</span>
+<span class="c1"># y sustituyendo los píxeles de estas regiones por el valor medio de la región.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># o GRAYSCALE...</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span> <span class="c1"># o QQVGA...</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="c1"># seed_threshold: Controla el crecimiento máximo del área de coloración. Al ampliarla,</span>
+    <span class="c1"># se fusionarán más píxeles.</span>
+
+    <span class="c1"># floating_threshold: La diferencia máxima entre píxeles al controlar el área de crecimiento.</span>
+    <span class="c1"># Si se establece un valor alto, se combinarán rápidamente todos los píxeles de la imagen.</span>
+    <span class="c1"># Se recomienda reducirlo.</span>
+
+    <span class="c1"># cartoon() Regiones que satisfacen ambas restricciones de crecimiento...</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">cartoon</span><span class="p">(</span><span class="n">seed_threshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">floating_thresholds</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Caricatura.py">Descargar el programa Caricatura.py</a>
+</font></p>
+<h2 id="filtro-bilateral"><font color="#007575"><strong>Filtro bilateral</strong></font><a class="headerlink" href="#filtro-bilateral" title="Permanent link">¶</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Filtro bilateral</p>
+<p>Un filtro bilateral es un filtro de suavizado no lineal que preserva los bordes y reduce el ruido de las imágenes . Reemplaza la intensidad de cada píxel con un promedio ponderado de los valores de intensidad de los píxeles cercanos. Esta ponderación puede basarse en una distribución gaussiana. El filtro bilateral es casi como un filtro gaussiano.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Este ejemplo muestra el uso del filtrado bilateral en una imagen en color.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>   <span class="c1"># Tamaño de salida de la cámara QVGA (320x240)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># color_sigma: Controla lo cerca que deben estar los píxeles de color para que se difuminen</span>
+    <span class="c1"># blured togheter.Los valores más pequeños significan que deben estar más cerca de.</span>
+    <span class="c1"># Los valores más altos son menos estrictos</span>
+
+    <span class="c1"># space_sigma: Controla la distancia mínima que deben tener entre sí los píxeles espaciales</span>
+    <span class="c1"># para que se difuminen juntos. Un valor más pequeño significa que deben estar más cerca.</span>
+    <span class="c1"># Un valor más grande es menos estricto.</span>
+
+    <span class="c1"># Ejecutar el núcleo en cada píxel de la imagen</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">bilateral</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color_sigma</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">space_sigma</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Tengase en cuenta que el filtro bilateral puede introducir defectos en la imagen si se </span>
+    <span class="c1"># establece color_sigma/space_sigma de forma agresiva. Aumenta los valores sigma hasta que</span>
+    <span class="c1"># desaparezcan los defectos si los hay.</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_bilateral.py">Descargar el programa Filtro_bilateral.py</a>
+</font></p>
+<h2 id="filtro-binario"><font color="#007575"><strong>Filtro binario</strong></font><a class="headerlink" href="#filtro-binario" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Filtro binario</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="c1"># Establece el umbral:</span>
+<span class="c1"># para el caso de imágenes rgb los seis números son (minL, maxL, minA, maxA, minB, maxB)</span>
+<span class="c1"># para el caso de escala de grises, basta con establecer los números (mín, máx).</span>
+<span class="n">red_threshold</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span><span class="mi">127</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span><span class="mi">127</span><span class="p">)</span> <span class="c1"># L A B</span>
+<span class="n">green_threshold</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span>   <span class="o">-</span><span class="mi">128</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">,</span><span class="mi">127</span><span class="p">)</span> <span class="c1"># L A B</span>
+<span class="n">blue_threshold</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">100</span><span class="p">,</span>   <span class="o">-</span><span class="mi">128</span><span class="p">,</span><span class="mi">127</span><span class="p">,</span>   <span class="o">-</span><span class="mi">128</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span> <span class="c1"># L A B</span>
+
+<span class="c1"># Utiliza Herramientas -&gt; Visión de maquina -&gt; Editor de Umbrales para seleccionar un umbral mejor.</span>
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+
+    <span class="c1"># Umbral rojo</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">red_threshold</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+
+    <span class="c1"># Umbral verde</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">green_threshold</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+
+    <span class="c1"># Umbral azul</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">blue_threshold</span><span class="p">])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+
+    <span class="c1"># Sin umbral rojo</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">red_threshold</span><span class="p">],</span> <span class="n">invert</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+
+    <span class="c1"># Sin umbral verde</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">green_threshold</span><span class="p">],</span> <span class="n">invert</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+
+    <span class="c1"># Sin umbral azul</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+        <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">blue_threshold</span><span class="p">],</span> <span class="n">invert</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_binario.py">Descargar el programa Filtro_binario.py</a>
+</font></p>
+<h2 id="deteccion-de-brillos"><font color="#007575"><strong>Detección de brillos</strong></font><a class="headerlink" href="#deteccion-de-brillos" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutina de deteccion y eliminación de brillos en imágenes</span>
+<span class="c1"># Este ejemplo muestra cómo eliminar los brillos de una imagen.</span>
+<span class="c1"># Para ello, se puede utilizar el método binary() con el parámetro "zero ="</span>
+
+<span class="c1"># La eliminación de los brillos de una imagen permite utilizar histeq() en la imagen</span>
+<span class="c1"># sin que los valores atípicos de las partes sobresaturadas de la imagen corrompan el algoritmo</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="n">thresholds</span> <span class="o">=</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">128</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="o">-</span><span class="mi">128</span><span class="p">,</span> <span class="mi">127</span><span class="p">)</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span> <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">thresholds</span><span class="p">],</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Brillos.py">Descargar el programa Brillos.py</a>
+</font></p>
+<h2 id="filtro-laplaciano"><font color="#007575"><strong>Filtro laplaciano</strong></font><a class="headerlink" href="#filtro-laplaciano" title="Permanent link">¶</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">filtro laplaciano</p>
+<p>El filtro laplaciano se usa en visión por computadora para detectar bordes en una imagen al resaltar áreas con cambios rápidos de intensidad, es decir, donde hay discontinuidades pronunciadas en los píxeles. Este filtro calcula la segunda derivada de la imagen y usa un núcleo con suma cero para realzar los bordes y suprimir las regiones planas, produciendo bordes delgados y nítidos.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Filtro laplaciano</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># Ejecuta el algoritmo en cada píxel de la imagen.</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">laplacian</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_laplaciano.py">Descargar el programa Filtro_laplaciano.py</a>
+</font></p>
+<h2 id="correccion-gamma"><font color="#007575"><strong>Corrección gamma</strong></font><a class="headerlink" href="#correccion-gamma" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Corrección gamma</span>
+<span class="c1">#</span>
+<span class="c1"># Este ejemplo muestra cómo desactivar la corrección gamma para que la imagen sea más brillante</span>
+<span class="c1"># El método de corrección gamma también corrige el contraste y el brillo</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="c1"># Corrección de gamma, contraste y brillo aplicada a cada canal</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">gamma_corr</span><span class="p">(</span><span class="n">gamma</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">contrast</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">brightness</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Correccion_gamma.py">Descargar el programa Correccion_gamma.py</a>
+</font></p>
+<h2 id="filtro-bilateral-en-escala-de-grises"><font color="#007575"><strong>Filtro bilateral en escala de grises</strong></font><a class="headerlink" href="#filtro-bilateral-en-escala-de-grises" title="Permanent link">¶</a></h2>
+<p></p><div class="highlight"><pre><span></span><code><span class="c1"># Rutinas de filtrado bilateral</span>
+<span class="c1"># Este ejemplo muestra el uso del filtrado bilateral en una imagen en escala de grises</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+
+    <span class="c1"># color_sigma: Controla lo cerca que deben estar los píxeles de color para que se difuminen juntos</span>
+    <span class="c1"># Los valores más pequeños significan que deben estar más cerca de.</span>
+    <span class="c1"># Los valores más altos son menos estrictos</span>
+
+    <span class="c1"># space_sigma: Controla la distancia mínima que deben tener entre sí los píxeles espaciales</span>
+    <span class="c1"># para que se difuminen juntos. Un valor más pequeño significa que deben estar más cerca.</span>
+    <span class="c1"># Un valor más grande es menos estricto.</span>
+
+    <span class="c1"># Ejecutar el algoritmo para cada pixel de la imagen</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">bilateral</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color_sigma</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">space_sigma</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Ten en cuenta que los filtros bilaterales pueden introducir defectos en la imagen</span>
+    <span class="c1"># Si observas un defecto, aumenta el valor sigma hasta que el defecto desaparezca。</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_bilateral_escala_grises.py">Descargar el programa Filtro_bilateral_escala_grises.py</a>
+</font><p></p>
+<h2 id="eliminacion-de-luz-en-escala-de-grises"><font color="#007575"><strong>Eliminación de luz en escala de grises</strong></font><a class="headerlink" href="#eliminacion-de-luz-en-escala-de-grises" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutina de filtrado en escala de grises</span>
+<span class="c1"># Este ejemplo muestra cómo eliminar las partes brillantes de una imagen.</span>
+<span class="c1"># Puedes hacerlo utilizando el método binary() con el parámetro "zero =".</span>
+
+<span class="c1"># Al eliminar las partes brillantes de la imagen, puedes utilizar histeq() en la imagen sin</span>
+<span class="c1"># que los valores atípicos de las partes sobresaturadas de la imagen corrompan el algoritmo...</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                         <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">GRAYSCALE</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara GRAYSCALE (también puede ser RGB565）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>     <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>        <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                   <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="n">thresholds</span> <span class="o">=</span> <span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span> <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">binary</span><span class="p">([</span><span class="n">thresholds</span><span class="p">],</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">zero</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Eliminacion_luz_escala_grises.py">Descargar el programa Eliminacion_luz_escala_grises.py</a>
+</font></p>
+<h2 id="ecualizacion-del-histograma"><font color="#007575"><strong>Ecualización del histograma</strong></font><a class="headerlink" href="#ecualizacion-del-histograma" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ecualización del histograma</span>
+<span class="c1">#</span>
+<span class="c1"># Este ejemplo muestra cómo se puede utilizar la ecualización de histograma para mejorar</span>
+<span class="c1"># el contraste de una imagen</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">histeq</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Ecualizacion_histograma.py">Descargar el programa Ecualizacion_histograma.py</a>
+</font></p>
+<h2 id="distorsion"><font color="#007575"><strong>Distorsión</strong></font><a class="headerlink" href="#distorsion" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Distorsión</span>
+
+<span class="c1"># Este ejemplo muestra cómo utilizar métodos de corrección de distorsión para rectificar problemas</span>
+<span class="c1"># de distorsión de imágenes.</span>
+<span class="c1"># Aumente el valor de strength (potencia) hasta que aparezcan líneas rectas en la vista.</span>
+<span class="c1"># zoom representa el factor de escala aplicado a la imagen. El valor predeterminado es 1.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">lens_corr</span><span class="p">(</span><span class="n">strength</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">zoom</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Distorsion.py">Descargar el programa Distorsion.py</a>
+</font></p>
+<h2 id="cartografia-polar-lineal"><font color="#007575"><strong>Cartografía polar lineal</strong></font><a class="headerlink" href="#cartografia-polar-lineal" title="Permanent link">¶</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Coordenadas polares lineales</p>
+<p>Las coordenadas polares lineales son aquellas en las que una imagen se transforma o se manipula utilizando un filtro que la convierte de un formato rectangular o de proyección a un formato de "circunferencia", como en un globo terráqueo. Se pueden aplicar como un filtro en programas de edición de imágenes.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ejemplo de mapeo de coordenadas polares lineales</span>
+<span class="c1"># Este ejemplo muestra cómo reproyectar una imagen utilizando una transformación de coordenadas</span>
+<span class="c1"># polares lineales. Las imágenes polares lineales resultan útiles, ya que las rotaciones se traducen</span>
+<span class="c1"># en desplazamientos lineales a lo largo del eje X, mientras que los cambios lineales en la escala</span>
+<span class="c1"># se convierten en desplazamientos lineales a lo largo del eje Y.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">linpolar</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Cartografia_polar_lineal.py">Descargar el programa Cartografia_polar_lineal.py</a>
+</font></p>
+<h2 id="coordenadas-polares-logaritmicas"><font color="#007575"><strong>Coordenadas polares logarítmicas</strong></font><a class="headerlink" href="#coordenadas-polares-logaritmicas" title="Permanent link">¶</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Coordenadas polares logarítmicas</p>
+<p>Las coordenadas polares logarítmicas son un sistema bidimensional que representa un punto con un ángulo y el logaritmo de la distancia a un punto de referencia (el polo). La imagen resultante de aplicar esta transformación no muestra la forma de la función en su distancia real, sino la distancia en una escala logarítmica, donde la distancia a lo largo de una espiral, por ejemplo, se vería como una línea recta o menos pronunciada que en su representación polar estándar.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="c1"># Coordenadas polares logarítmicas</span>
+<span class="c1"># Este ejemplo muestra cómo reproyectar una imagen utilizando la transformación de coordenadas polares</span>
+<span class="c1"># logarítmicas. Las imágenes de coordenadas polares logarítmicas resultan útiles, ya que las rotaciones</span>
+<span class="c1"># se convierten en traslaciones a lo largo del eje X y los cambios de escala exponenciales (x², x⁴, etc.)</span>
+<span class="c1"># se transforman en traslaciones lineales a lo largo del eje Y.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># # Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">logpolar</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Coordenadas_polares_log.py">Descargar el programa Coordenadas_polares_log.py</a>
+</font></p>
+<h2 id="filtro-valor-medio"><font color="#007575"><strong>Filtro valor medio</strong></font><a class="headerlink" href="#filtro-valor-medio" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutina de filtro valor medio</span>
+
+<span class="c1"># Ejemplo de filtrado del valor medio. El filtro de media es el filtro de media estándar para areas NxN</span>
+<span class="c1"># El filtrado del valor medio elimina el ruido de una imagen difuminando todo el contenido</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># El único argumento es el tamaño del kernel. N corresponde a un tamaño de kernel ((N*2)+1)^2.</span>
+    <span class="c1"># Por ejemplo, 1 == kernel 3x3, 2 == kernel 5x5, etc.</span>
+    <span class="c1"># Nota: Nunca debería ser necesario utilizar un valor superior a 2.</span>
+
+    <span class="n">img</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_valor_medio.py">Descargar el programa Filtro_valor_medio.py</a>
+</font></p>
+<h2 id="filtrado-de-umbral-adaptativo-de-valor-medio"><font color="#007575"><strong>Filtrado de umbral adaptativo de valor medio</strong></font><a class="headerlink" href="#filtrado-de-umbral-adaptativo-de-valor-medio" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ejemplo de filtrado de umbral adaptativo medio</span>
+<span class="c1">#</span>
+<span class="c1"># Este ejemplo muestra el filtrado medio con procesamiento de umbral adaptativo. Cuando</span>
+<span class="c1"># mean(threshold = True), el método mean() aplica un umbral adaptativo a la imagen comparando</span>
+<span class="c1"># el valor medio de los píxeles circundantes menos un desplazamiento.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># El primer parámetro es el tamaño del kernel. N corresponde a un tamaño de núcleo de ((N * 2) + 1)^2.</span>
+    <span class="c1"># Por ejemplo: 1 corresponde a un núcleo de 3x3, 2 corresponde a un núcleo de 5x5, y así sucesivamente.</span>
+    <span class="c1"># Nota: No se debe utilizar valores superiores a 2.</span>
+
+    <span class="n">img</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/umbral_adaptativo_valor_medio.py">Descargar el programa umbral_adaptativo_valor_medio.py</a>
+</font></p>
+<h2 id="filtro-de-mediana"><font color="#007575"><strong>Filtro de mediana</strong></font><a class="headerlink" href="#filtro-de-mediana" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Filtro de mediana</span>
+<span class="c1">#</span>
+<span class="c1"># El filtro de mediana sustituye cada píxel por la mediana de su area NxN. El filtrado de mediana</span>
+<span class="c1"># es bueno para eliminar el ruido de una imagen preservando los bordes mientras se elimina el</span>
+<span class="c1"># ruido de la imagen.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># Size es el tamaño del kernel. 1 (kernel3x3)、2 (kernel 5x5) o superior</span>
+
+    <span class="c1"># El percentil controla el percentil de los valores utilizados dentro del núcleo. Por defecto,</span>
+    <span class="c1"># cada píxel se sustituye por el quinto percentil adyacente (centro). Cuando se utiliza el</span>
+    <span class="c1"># filtrado mínimo, se puede establecer este valor en 0; cuando se utiliza el filtrado del</span>
+    <span class="c1"># cuartil inferior, se establece en 0,75; y cuando se utiliza el filtrado máximo, se establece</span>
+    <span class="c1"># en 1. Cuando se utiliza el filtro del cuartil inferior, 0,75 cuando se utiliza el filtro del</span>
+    <span class="c1"># cuartil superior y 1 cuando se utiliza el filtro máximo.</span>
+
+    <span class="n">img</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">percentile</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_mediana.py">Descargar el programa Filtro_mediana.py</a>
+</font></p>
+<h2 id="filtro-de-umbral-adaptativo-mediana"><font color="#007575"><strong>Filtro de umbral adaptativo mediana</strong></font><a class="headerlink" href="#filtro-de-umbral-adaptativo-mediana" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ejemplo de filtrado de umbral adaptativo mediana.</span>
+
+<span class="c1"># Este ejemplo muestra el filtrado mediana con umbral adaptativo. Cuando median(threshold=True),</span>
+<span class="c1"># el método median() aplica un umbral adaptativo a la imagen comparando la mediana de los píxeles</span>
+<span class="c1"># circundantes menos un desplazamiento.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># El primer parámetro es el tamaño del kernel. N corresponde a un tamaño de kernel de ((N * 2) + 1)^2.</span>
+    <span class="c1"># Por ejemplo: 1 corresponde a un kernel de 3x3, 2 corresponde a un kernel de 5x5, y así sucesivamente.</span>
+
+    <span class="c1"># El segundo parámetro "percentil" denota el percentil seleccionado del area proxima NxN.</span>
+    <span class="c1"># 0,5 representa la mediana, 0,25 el cuartil inferior y 0,75 el cuartil superior.</span>
+
+    <span class="n">img</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">percentile</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/umbral_adaptativo_mediana.py">Descargar el programa umbral_adaptativo_mediana.py</a>
+</font></p>
+<h2 id="filtro-modal"><font color="#007575"><strong>Filtro modal</strong></font><a class="headerlink" href="#filtro-modal" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutina de filtro modal</span>
+<span class="c1">#</span>
+<span class="c1"># Este ejemplo muestra el filtrado modal. El filtrado modal es una operación altamente no lineal que</span>
+<span class="c1"># sustituye cada píxel por el modo de su area proxima NxN.</span>
+<span class="c1"># Evitese utilizar filtros modales en imágenes RGB565. Provocan errores en los bordes de la imagen.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># Size es el tamaño del kernel, 1 (kernel de 3x3)、2 (kernel de 5x5)</span>
+
+    <span class="n">img</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_modal.py">Descargar el programa Filtro_modal.py</a>
+</font></p>
+<h2 id="filtro-de-umbral-adaptativo"><font color="#007575"><strong>Filtro de umbral adaptativo</strong></font><a class="headerlink" href="#filtro-de-umbral-adaptativo" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Filtro de umbral adaptativo</span>
+
+<span class="c1"># Ejemplo que muestra el filtrado utilizando umbrales adaptativos.</span>
+<span class="c1"># El método `mode(threshold=True)` adapta el umbral comparando la</span>
+<span class="c1"># mediana de los píxeles proximos con el valor del píxel y restando luego un desplazamiento.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># El parámetro es el tamaño del kernel, que puede ser 0, 1 o 2</span>
+    <span class="c1"># para kernels de 1x1, 3x3 o 5x5, respectivamente.</span>
+
+    <span class="n">img</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Filtro_umbral_adaptativo.py">Descargar el programa Filtro_umbral_adaptativo.py</a>
+</font></p>
+<h2 id="negativo"><font color="#007575"><strong>Negativo</strong></font><a class="headerlink" href="#negativo" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rutina de inversión del valor de los píxeles</span>
+<span class="c1">#</span>
+<span class="c1"># Este ejemplo muestra una imagen con los valores de los píxeles invertidos.</span>
+<span class="c1"># Aunque no es especialmente útil, en ocasiones puede resultar práctico.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">negate</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Negativo.py">Descargar el programa Negativo.py</a>
+</font></p>
+<h2 id="correccion-de-perspectivas"><font color="#007575"><strong>Corrección de perspectivas</strong></font><a class="headerlink" href="#correccion-de-perspectivas" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Corrección de perspectivas</span>
+<span class="c1">#</span>
+<span class="c1"># Ejemplo que muestra cómo utilizar rotation_corr() para corregir la distorsión de la perspectiva y,</span>
+<span class="c1"># a continuación, rotar la nueva imagen corregida hacia la derecha en el espacio 3D para tener en</span>
+<span class="c1"># cuenta el movimiento.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="c1"># La imagen se distorsionará de forma que los siguientes puntos se conviertan en nuevos.</span>
+<span class="c1">#</span>
+<span class="c1">#   (0,   0)</span>
+<span class="c1">#   (w-1, 0)</span>
+<span class="c1">#   (w-1, h-1)</span>
+<span class="c1">#   (0,   h-1)</span>
+<span class="c1">#</span>
+<span class="c1"># Intenta colocar los siguientes puntos en las esquinas de un </span>
+<span class="c1"># cuadrilátero (en el sentido de las agujas del reloj).</span>
+<span class="c1"># Puedes obtener puntos en la imagen haciendo clic y arrastrando</span>
+<span class="c1"># el búfer de fotogramas y registrando los valores que se muestran en el widget del histograma.</span>
+
+<span class="n">w</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">width</span><span class="p">()</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
+
+<span class="n">TARGET_POINTS</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">),</span>   <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+                 <span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>   <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+                 <span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">h</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+                 <span class="p">(</span><span class="mi">0</span><span class="p">,</span>   <span class="n">h</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span> <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">rotation_corr</span><span class="p">(</span><span class="n">corners</span> <span class="o">=</span> <span class="n">TARGET_POINTS</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Correcci%C3%B3n_perspectivas.py">Descargar el programa Corrección_perspectivas.py</a>
+</font></p>
+<h2 id="rotacion"><font color="#007575"><strong>Rotación</strong></font><a class="headerlink" href="#rotacion" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Rotación</span>
+<span class="c1">#</span>
+<span class="c1"># Este ejemplo muestra cómo utilizar rotation_corr() </span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="n">w</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">width</span><span class="p">()</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">height</span><span class="p">()</span>
+
+<span class="n">TARGET_POINTS</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span>   <span class="mi">0</span><span class="p">),</span>   <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+                 <span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>   <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+                 <span class="p">(</span><span class="n">w</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">h</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+                 <span class="p">(</span><span class="mi">0</span><span class="p">,</span>   <span class="n">h</span><span class="o">-</span><span class="mi">1</span><span class="p">)]</span> <span class="c1"># (x, y) ¡CÁMBIAME!</span>
+
+<span class="c1"># Ángulo de rotación por fotograma...</span>
+<span class="n">X_ROTATION_DEGREE_RATE</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">Y_ROTATION_DEGREE_RATE</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">Z_ROTATION_DEGREE_RATE</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">X_OFFSET</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">Y_OFFSET</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">ZOOM_AMOUNT</span> <span class="o">=</span> <span class="mi">1</span> <span class="c1"># Valores más bajos reducen y valores más altos aumentan</span>
+<span class="n">FOV_WINDOW</span> <span class="o">=</span> <span class="mi">25</span> <span class="c1"># Entre 0 y 180. Representa el campo de visión de la ventana de la escena</span>
+                <span class="c1"># al girar la imagen en el espacio tridimensional.</span>
+                <span class="c1"># Cuando se acerca a 0, las líneas parecen más rectas a medida que la ventana </span>
+                <span class="c1"># se aleja de la imagen que gira en el espacio tridimensional.</span>
+                <span class="c1"># En el espacio tridimensional, los valores más altos acercan la ventana a la</span>
+                <span class="c1"># imagen, lo que provoca una mayor distorsión de la perspectiva, lo que en</span>
+                <span class="c1"># ocasiones puede hacer que la imagen tridimensional se cruce con la ventana de la escena.</span>
+
+<span class="n">x_rotation_counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">y_rotation_counter</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">z_rotation_counter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">rotation_corr</span><span class="p">(</span><span class="n">x_rotation</span> <span class="o">=</span> <span class="n">x_rotation_counter</span><span class="p">,</span> \
+                                          <span class="n">y_rotation</span> <span class="o">=</span> <span class="n">y_rotation_counter</span><span class="p">,</span> \
+                                          <span class="n">z_rotation</span> <span class="o">=</span> <span class="n">z_rotation_counter</span><span class="p">,</span> \
+                                          <span class="n">x_translation</span> <span class="o">=</span> <span class="n">X_OFFSET</span><span class="p">,</span> \
+                                          <span class="n">y_translation</span> <span class="o">=</span> <span class="n">Y_OFFSET</span><span class="p">,</span> \
+                                          <span class="n">zoom</span> <span class="o">=</span> <span class="n">ZOOM_AMOUNT</span><span class="p">,</span> \
+                                          <span class="n">fov</span> <span class="o">=</span> <span class="n">FOV_WINDOW</span><span class="p">,</span> \
+                                          <span class="n">corners</span> <span class="o">=</span> <span class="n">TARGET_POINTS</span><span class="p">)</span>
+
+    <span class="n">x_rotation_counter</span> <span class="o">+=</span> <span class="n">X_ROTATION_DEGREE_RATE</span>
+    <span class="n">y_rotation_counter</span> <span class="o">+=</span> <span class="n">Y_ROTATION_DEGREE_RATE</span>
+    <span class="n">z_rotation_counter</span> <span class="o">+=</span> <span class="n">Z_ROTATION_DEGREE_RATE</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Rotacion.py">Descargar el programa Rotacion.py</a>
+</font></p>
+<h2 id="nitidez"><font color="#007575"><strong>Nitidez</strong></font><a class="headerlink" href="#nitidez" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Nitidez</span>
+<span class="c1">#</span>
+<span class="c1">#  Utilizar transformaciones para aumentar la nitidez de una imagen.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">GRAYSCALE</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># Ejecutar el kernel en cada píxel de la imagen</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">laplacian</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sharpen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Nitidez.py">Descargar el programa Nitidez.py</a>
+</font></p>
+<h2 id="enfoque"><font color="#007575"><strong>Enfoque</strong></font><a class="headerlink" href="#enfoque" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># muestra el uso de un filtro gaussiano para eliminar el efecto</span>
+<span class="c1"># del filtro de de nitidez de una imagen.</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reiniciar e inicializar Sentry2</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">GRAYSCALE</span><span class="p">)</span> <span class="c1"># Formato de salida de la cámara RGB565 (también puede ser GRAYSCALE)）</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>  <span class="c1"># Tamaño de salida de la cámara QQVGA (160x120)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Saltar fotogramas cada 2000ms</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Crea un objeto reloj para calcular la frecuencia de imagen</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Actualizar el reloj que calcula la velocidad en fotogramas</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Obtener una imagen</span>
+
+    <span class="c1"># Ejecutar el kernel en cada píxel de la imagen</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">gaussian</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">unsharp</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Enfoque.py">Descargar el programa Enfoque.py</a>
+</font></p>
+<h2 id="inversion-vertical-espejo-horizontal-transposicion"><font color="#007575"><strong>Inversión vertical - Espejo horizontal - Transposición</strong></font><a class="headerlink" href="#inversion-vertical-espejo-horizontal-transposicion" title="Permanent link">¶</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1"># Inversión vertical - Espejo horizontal - Transposición</span>
+<span class="c1">#</span>
+<span class="c1"># Muestra cómo voltear verticalmente, reflejar horizontalmente o transponer una imagen.</span>
+<span class="c1">#</span>
+<span class="c1"># vflip=False, hmirror=False, transpose=False -&gt; 0 grados de rotacion</span>
+<span class="c1"># vflip=True,  hmirror=False, transpose=True  -&gt; 90 grados de rotacion</span>
+<span class="c1"># vflip=True,  hmirror=True,  transpose=False -&gt; 180 grados de rotacion</span>
+<span class="c1"># vflip=False, hmirror=True,  transpose=True  -&gt; grados de rotacion</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="n">mills</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+<span class="n">counter</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">vflip</span><span class="o">=</span><span class="p">(</span><span class="n">counter</span><span class="o">//</span><span class="mi">2</span><span class="p">)</span><span class="o">%</span><span class="mi">2</span><span class="p">,</span>
+                                    <span class="n">hmirror</span><span class="o">=</span><span class="p">(</span><span class="n">counter</span><span class="o">//</span><span class="mi">4</span><span class="p">)</span><span class="o">%</span><span class="mi">2</span><span class="p">,</span>
+                                    <span class="n">transpose</span><span class="o">=</span><span class="p">(</span><span class="n">counter</span><span class="o">//</span><span class="mi">8</span><span class="p">)</span><span class="o">%</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span> <span class="o">&gt;</span> <span class="p">(</span><span class="n">mills</span> <span class="o">+</span> <span class="mi">1000</span><span class="p">)):</span>
+        <span class="n">mills</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_ms</span><span class="p">()</span>
+        <span class="n">counter</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<p><font size="6">
+<a href="../../img/sentry2/Sentry2MV/P_CanMV/Transposicion.py">Descargar el programa Transposicion.py</a>
+</font></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © Copyright y copia; 2025 Federico Coca – <a href="#consent">Cambiar configuración de cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>Consentimiento de cookies</h4>
+<p>Se utilizan cookies para reconocer las visitas repetidas y sus preferencias, así como para medir la eficacia de nuestra documentación y si los usuarios encuentran lo que buscan. Al aceptar, nos ayuda a mejorar nuestra documentación.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked="">
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Aceptar</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Rechazar</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestionar cookies</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../plugins/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

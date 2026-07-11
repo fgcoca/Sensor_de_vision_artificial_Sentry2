@@ -1,0 +1,2228 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Página dedica a la descripción y uso de la cámara de visión artificial Sentry2">
+      
+      
+        <meta name="author" content="Federico Coca">
+      
+      
+        <link rel="canonical" href="https://fgcoca.github.io/Sensor_de_vision_artificial_Sentry2/Sentry2/Sentry2MV/">
+      
+      
+        <link rel="prev" href="../sentry2_SMBlocks/">
+      
+      
+        <link rel="next" href="../introCanMV/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Modo Sentry2MV (micropython) - Guia Fundamental Sentry2</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduccion-a-sentrymv" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-header__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Guia Fundamental Sentry2
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Modo Sentry2MV (micropython)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo Oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="light-blue" data-md-color-accent="deep-purple" aria-label="Modo Claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo Claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Guia Fundamental Sentry2" class="md-nav__button md-logo" aria-label="Guia Fundamental Sentry2" data-md-component="logo">
+      
+  <img src="../../img/favicon.png" alt="logo">
+
+    </a>
+    Guia Fundamental Sentry2
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fgcoca/Sensor_de_vision_artificial_Sentry2" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    Sensor_de_vision_artificial_Sentry2
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../py3_10min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos de Python 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sentry2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contSentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Antes de
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision_general/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visión general del sensor Sentry2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ideas de utilización y videos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wifi_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 - WiFi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_MC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y MakeCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sentry2_SMBlocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sentry2 y STEAMakersBlocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo Sentry2MV (micropython)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-sentrymv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción a SentryMV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descarga-y-actualizacion-del-firmware-de-sentrymv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga y actualización del firmware de SentryMV
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Descarga y actualización del firmware de SentryMV">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descarga-del-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga del firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actualizacion-del-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualización del firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descarga-e-instalacion-del-software-canmv-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga e instalación del software CanMV IDE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Descarga e instalación del software CanMV IDE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descarga-del-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga del software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instalacion-del-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación del software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#introduccion-a-la-interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción a la interfaz
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-del-dispositivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión del dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guia-de-uso-de-sentry2mv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guía de uso de Sentry2MV
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guía de uso de Sentry2MV">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primer-programa-de-muestra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primer programa de muestra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguimiento-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguimiento de color
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seguimiento de color">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#umbral-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Umbral de color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configurar-parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurar parámetros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-configurar-parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo de configurar parámetros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dibujo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dibujo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dibujo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-dibujo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo de dibujo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apriltags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AprilTags
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AprilTags">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generalidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generalidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-apriltags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo de AprilTags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10">
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso de CanMV a base de ejemplos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso de CanMV a base de ejemplos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basicos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conceptos básicos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dibujo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dibujo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtrosCanMV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de imagen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instantánea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deteccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seguimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seguimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pantalla LCD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dif_cuadros_imagen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparación de imágenenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../control_sentry2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Control del sensor IA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../april/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Etiquetas April
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act_firmw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualización del firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocolo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocolo de comunicaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscelanea
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscelanea
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/lic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Miscelanea/soft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software utilizado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#introduccion-a-sentrymv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción a SentryMV
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descarga-y-actualizacion-del-firmware-de-sentrymv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga y actualización del firmware de SentryMV
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Descarga y actualización del firmware de SentryMV">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descarga-del-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga del firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#actualizacion-del-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actualización del firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#descarga-e-instalacion-del-software-canmv-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga e instalación del software CanMV IDE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Descarga e instalación del software CanMV IDE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descarga-del-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Descarga del software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instalacion-del-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación del software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#introduccion-a-la-interfaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción a la interfaz
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conexion-del-dispositivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conexión del dispositivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#guia-de-uso-de-sentry2mv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Guía de uso de Sentry2MV
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guía de uso de Sentry2MV">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primer-programa-de-muestra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primer programa de muestra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguimiento-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguimiento de color
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seguimiento de color">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#umbral-de-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Umbral de color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configurar-parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurar parámetros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-configurar-parametros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo de configurar parámetros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dibujo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dibujo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Dibujo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Métodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-dibujo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo de dibujo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apriltags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AprilTags
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AprilTags">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#generalidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generalidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-de-apriltags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo de AprilTags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Modo Sentry2MV (micropython)</h1>
+
+<div class="admonition info">
+<p class="admonition-title">Documentación basa en:</p>
+<p><a href="https://tosee.readthedocs.io/zh/latest/_downloads/80ce373d5704a6c697ef8556b1f4f584/SentryMV%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C_v1.1.pdf">Manual de uso para el modo Sentry2MV</a></p>
+</div>
+<h2 id="introduccion-a-sentrymv"><font color="#007575"><strong>Introducción a SentryMV</strong></font><a class="headerlink" href="#introduccion-a-sentrymv" title="Permanent link">¶</a></h2>
+<p>El modo SentryMV se ha desarrollado a partir del firmware de código abierto CanMV de <a href="https://github.com/kendryte/canmv?tab=readme-ov-file">Canaan Technology</a>. Este modo utiliza el lenguaje de programación MicroPython para programar e interactuar con el hardware. MicroPython es un intérprete de scripts de Python muy conocido en el sector por su bajo consumo de recursos, que se ejecuta directamente en el procesador integrado. Solo es necesario transmitir el script de Python al dispositivo de hardware a través del puerto serie para controlarlo y procesar su lógica (leer la cámara, ejecutar algoritmos, generar datos, etc.), sin necesidad de compilar el firmware, lo que lo hace sencillo y fácil de usar. <strong>CanMV IDE</strong> es un software de entorno de desarrollo visual proporcionado por Canaan Technology para escribir programas MicroPython.</p>
+<p>CanMV IDE es un entorno de desarrollo integrado (IDE) que proporciona CanMV para escribir programas MicroPython, así como para realizar operaciones como cargar código e imprimir registros de depuración. El software incluye una gran cantidad de programas de ejemplo de código abierto para que los usuarios aprendan y los utilicen. El modelo <strong>SentryMV</strong> también se puede desarrollar a través de este software y ejecutar los programas de código abierto que contiene.</p>
+<p>Desde el enlace puedes descargar <a href="https://github.com/kendryte/canmv_ide/releases">canMV IDE</a>. En concreto nosotros trabajaremos con la versión instalada a partir de <strong><em>canmv-ide-linux-x86_64-4.0.9.run</em></strong></p>
+<h2 id="descarga-y-actualizacion-del-firmware-de-sentrymv"><font color="#007575"><strong>Descarga y actualización del firmware de SentryMV</strong></font><a class="headerlink" href="#descarga-y-actualizacion-del-firmware-de-sentrymv" title="Permanent link">¶</a></h2>
+<p>Para utilizar el sensor Sentry2 en modo SentryMV, es necesario grabar el firmware sentry2mv, que ha sido adaptado al hardware correspondiente y optimizado en cuanto a funciones para el algoritmo del modelo, lo que lo hace más fácil de entender y utilizar.</p>
+<h3 id="descarga-del-firmware"><font color="#AA0000"><strong>Descarga del firmware</strong></font><a class="headerlink" href="#descarga-del-firmware" title="Permanent link">¶</a></h3>
+<p>Actualmente, el firmware SentryMV se encuentra en fase de pruebas internas y se puede descargar a través de la <a href="https://pan.baidu.com/s/1Ur39pkhnL8yznRqGbX2tkA?pwd=1022#list/path=%2F%E8%B5%84%E6%96%99%E4%B8%8B%E8%BD%BD%2F%E8%A7%86%E8%A7%89%E4%BC%A0%E6%84%9F%E5%99%A8%2FSentry2%2FSentry2MV%E5%9B%BA%E4%BB%B6">nube inteligente Tongxin</a>. Haz clic en el enlace para acceder a la nube o abre la URL <a href="https://pan.baidu.com/s/1Ur39pkhnL8yznRqGbX2tkA?pwd=1022">https://pan.baidu.com/s/1Ur39pkhnL8yznRqGbX2tkA?pwd=1022</a>. El código de extracción es 1022.</p>
+<p>Navegando por las carpetas podemos llegar a la carpeta dedicada a la Sentry2 dentro de los sensores de visión AI. En esta carpeta nos encontramos con todo lo necesario para continuar.</p>
+<div class="admonition warning">
+<p class="admonition-title">A tener en cuenta:</p>
+<p>Ten <strong>MUY PRESENTE</strong> que la URL con la información de la imagen está inicialmente en Chino. Si no controlas el idioma puede utilizar algún traductor para entender los contenidos.</p>
+</div>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/Carpeta_Sentry2.png" data-desc-position="bottom"><img alt="Carpeta Sentry2" src="../../img/sentry2/Sentry2MV/Carpeta_Sentry2.png"></a><br>
+<strong><em><a href="https://pan.baidu.com/s/1Ur39pkhnL8yznRqGbX2tkA?pwd=1022#list/path=%2F%E8%B5%84%E6%96%99%E4%B8%8B%E8%BD%BD%2F%E8%A7%86%E8%A7%89%E4%BC%A0%E6%84%9F%E5%99%A8%2FSentry2">URL a la carpeta con la información de la imagen</a></em></strong></p>
+<p>Para Linux interesan las dos carpetas señaladas, la superior para descargar el firmware Sentr2MV y la inferior para tener a mano la versión actual del firmware normal para la Sentr2.</p>
+<p>En "Firmware Sentry2MV" tenemos disponibles las dos versiones, la de consumidores y versión para empresas.</p>
+<ul>
+<li>Versión empresarial: vs_sentry2mv_k210_vX_X_X_XXXXXXXX_enterprise_e.kfpkg</li>
+<li>Versión de consumo: vs_sentry2mv_k210_vX_X_X_XXXXXXXX_consumer_e.kfpkg</li>
+</ul>
+<p>En mi caso voy a trabajar con <a href="https://tosee.readthedocs.io/zh/latest/_downloads/82e54874418a8011d8c9000bda8edb61/vs_sentry2mv_k210_v1_0_4_20250221_consumer_e.kfpkg">vs_sentry2mv_k210_v1_0_4_20250221_consumer_e.kfpkg</a> que se puede <a href="https://tosee.readthedocs.io/zh/latest/Sentry2/Download/index.html#chapter-download-firmware-sentry2mv-index">descargar en línea</a>, si desde la página anterior tenemos problemas, desde el enlace asociado al nombre del archivo.</p>
+<h3 id="actualizacion-del-firmware"><font color="#AA0000"><strong>Actualización del firmware</strong></font><a class="headerlink" href="#actualizacion-del-firmware" title="Permanent link">¶</a></h3>
+<p>Los pasos a seguir están descritos en la entrada <a href="https://fgcoca.github.io/GuiasFundamentales/Sentry2/act_firmw/">Actualización del firmware</a> del apartado Sentry2 de esta web.</p>
+<p>Después de actualizar el nuevo firmware se mostrará la siguiente pantalla de inicio:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/Pantalla_ini_Sentry2MV.jpg" data-desc-position="bottom"><img alt="Pantalla inicial Sentry2MV" src="../../img/sentry2/Sentry2MV/Pantalla_ini_Sentry2MV.jpg"></a>  </p>
+<div class="admonition danger">
+<p class="admonition-title">Aviso:</p>
+<p>Después de usar el firmware Sentry2MV, las funciones estándar de Sentry2 no estarán disponibles. Si deseas volver al modo estándar, deberás volver a grabar el firmware estándar.</p>
+</div>
+<h2 id="descarga-e-instalacion-del-software-canmv-ide"><font color="#007575"><strong>Descarga e instalación del software CanMV IDE</strong></font><a class="headerlink" href="#descarga-e-instalacion-del-software-canmv-ide" title="Permanent link">¶</a></h2>
+<h3 id="descarga-del-software"><font color="#AA0000"><strong>Descarga del software</strong></font><a class="headerlink" href="#descarga-del-software" title="Permanent link">¶</a></h3>
+<p>La versión de CanMV IDE es V2.9.2 y se puede descargar directamente desde Github: <a href="https://github.com/kendryte/canmv_ide/releases">https://github.com/kendryte/canmv_ide/releases</a>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/cananMV292.png" data-desc-position="bottom"><img alt="Versión cananMV a descargar" src="../../img/sentry2/Sentry2MV/cananMV292.png"></a>  </p>
+<h3 id="instalacion-del-software"><font color="#AA0000"><strong>Instalación del software</strong></font><a class="headerlink" href="#instalacion-del-software" title="Permanent link">¶</a></h3>
+<p>El archivo descargado es una aplicación de tipo ejecutable y hay que darle permisos de ejecución, de manera idéntica a lo que se hace con programas tipo AppImage. Una vez que se abre el paquete de instalación basta seguir las instrucciones para instalarlo.</p>
+<p>❶ Pantalla de bienvenida a la instalación</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins1.png" data-desc-position="bottom"><img alt="Pantalla de bienvenida a la instalación" src="../../img/sentry2/Sentry2MV/ins1.png"></a>  </p>
+<p>❷ Opción de escoger el directorio de instalación o dejar el propuesto por defecto.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins2.png" data-desc-position="bottom"><img alt="Directorio de instalación" src="../../img/sentry2/Sentry2MV/ins2.png"></a>  </p>
+<p>❸ Hay que aceptar la licencia para poder continuar.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins3.png" data-desc-position="bottom"><img alt="Licencia no aceptada" src="../../img/sentry2/Sentry2MV/ins3.png"></a><br>
+<a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins4.png" data-desc-position="bottom"><img alt="Licencia aceptada" src="../../img/sentry2/Sentry2MV/ins4.png"></a>  </p>
+<div class="admonition bug">
+<p class="admonition-title">Aviso:</p>
+<p>Antes de aceptar la licencia, como es habitual, conviene leerla completa para saber que estamos aceptando.</p>
+</div>
+<p>❹ El programa de instalación está listo para realizar la misma.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins5.png" data-desc-position="bottom"><img alt="Todo listo para la instalación" src="../../img/sentry2/Sentry2MV/ins5.png"></a><br>
+<a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins6.png" data-desc-position="bottom"><img alt="Progreso de la instalación" src="../../img/sentry2/Sentry2MV/ins6.png"></a>  </p>
+<p>❺ Instalación finalizada. Por defecto está marcado el lanzamiento del programa.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ins7.png" data-desc-position="bottom"><img alt="Instalación finalizada" src="../../img/sentry2/Sentry2MV/ins7.png"></a>  </p>
+<p>❻ Primera ejecución de canMV IDE 2.9.2:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/canMV_IDE.png" data-desc-position="bottom"><img alt="Primera ejecución de canMV IDE 2.9.2" src="../../img/sentry2/Sentry2MV/canMV_IDE.png"></a>  </p>
+<p>Si tienes algún problema, o quieres ampliar información, puede consultar la documentación oficial en línea en el <a href="https://www.kendryte.com/en/sdkResource/210canmv">Document Center - CanMV K210</a>.</p>
+<p>También puedes consultar la documentación oficial en línea: <a href="https://developer.canaan-creative.com/canmv/main/canmv/get-start/quickstart.html#canmv-ide">https://developer.canaan-creative.com/canmv/main/canmv/get-start/quickstart.html#canmv-ide</a>.</p>
+<p>Si te diriges a "Tools <span class="arithmatex">\(\rightarrow\)</span> Options", en ""Enviroment" se puede poner la interfaz en Español:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/canMV_IDE_sp.png" data-desc-position="bottom"><img alt="canMV IDE 2.9.2 en Español" src="../../img/sentry2/Sentry2MV/canMV_IDE_sp.png"></a>  </p>
+<p>Cuando haces clic en el botón "Apply" se indica que el cambio tendrá efecto después de reiniciar el IDE:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/canMV_IDE_sp_apply.png" data-desc-position="bottom"><img alt="canMV IDE 2.9.2 en Español - Apply" src="../../img/sentry2/Sentry2MV/canMV_IDE_sp_apply.png"></a>  </p>
+<p>Ya se puede salir de CanMV y volver a iniciar para tener el entorno en Español.</p>
+<h3 id="introduccion-a-la-interfaz"><font color="#AA0000"><strong>Introducción a la interfaz</strong></font><a class="headerlink" href="#introduccion-a-la-interfaz" title="Permanent link">¶</a></h3>
+<p>Al abrir CanMV IDE, verá la siguiente interfaz:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/canMV_IDE_num.png" data-desc-position="bottom"><img alt="Interfaz de canMV IDE 2.9.2" src="../../img/sentry2/Sentry2MV/canMV_IDE_num.png"></a>  </p>
+<p><font color="#FF0000"><strong>①</strong></font> Barra de menús.</p>
+<p><font color="#FF0000"><strong>②</strong></font> Barra de botones. Accesos directos a algunas funciones.</p>
+<p><font color="#FF0000"><strong>③</strong></font> Conexión de dispositivos y botón de control de ejecución del programa.</p>
+<p><font color="#FF0000"><strong>④</strong></font> Editor de código.</p>
+<p><font color="#FF0000"><strong>⑤</strong></font> Terminal serie, para mostrar de depuración de la información enviada al puerto serie.</p>
+<p><font color="#FF0000"><strong>⑥</strong></font> Información del firmware y del puerto serie conectado.</p>
+<p><font color="#FF0000"><strong>⑦</strong></font> Vista previa de la imagen de la cámara.</p>
+<h3 id="conexion-del-dispositivo"><font color="#AA0000"><strong>Conexión del dispositivo</strong></font><a class="headerlink" href="#conexion-del-dispositivo" title="Permanent link">¶</a></h3>
+<p>Conecta Sentry2 al puerto USB del ordenador mediante un cable de datos tipo C, luego haz clic en el botón Conectar en la esquina inferior izquierda del IDE de CanMV.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/Conex_dispositivo.png" data-desc-position="bottom"><img alt="Conexión del dispositivo" src="../../img/sentry2/Sentry2MV/Conex_dispositivo.png"></a>  </p>
+<p>Aparecerá una ventana emergente para seleccionar el puerto serie. Selecciona el puerto serie correspondiente a Sentry2. Si hay varios puertos serie, confirma primero el que se corresponde con Sentry2 y luego haz clic en "Aceptar" para abrir la conexión.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/Conex_dispositivo_port.png" data-desc-position="bottom"><img alt="Puerto para la conexión del dispositivo" src="../../img/sentry2/Sentry2MV/Conex_dispositivo_port.png"></a>  </p>
+<p>Una conexión exitosa cambiará el ícono a un estado conectado y el botón de reproducción gris se volverá verde.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/Conex_dispositivo_OK.png" data-desc-position="bottom"><img alt="Conexión establecida" src="../../img/sentry2/Sentry2MV/Conex_dispositivo_OK.png"></a>  </p>
+<h2 id="guia-de-uso-de-sentry2mv"><font color="#007575"><strong>Guía de uso de Sentry2MV</strong></font><a class="headerlink" href="#guia-de-uso-de-sentry2mv" title="Permanent link">¶</a></h2>
+<h3 id="primer-programa-de-muestra"><font color="#AA0000"><strong>Primer programa de muestra</strong></font><a class="headerlink" href="#primer-programa-de-muestra" title="Permanent link">¶</a></h3>
+<p>CanMV IDE cuenta con un amplio conjunto de programas de ejemplo integrados, que incluyen operación de interfaz de hardware, procesamiento de imágenes, detección de características de bordes, dibujo de imágenes, salida de texto, reconocimiento de formas, reconocimiento de códigos de barras, reconocimiento de color, reconocimiento facial, etc. Puedes consultar us listado completo en <a href="https://www.kendryte.com/canmv/main/canmv/demo/index.html">https://www.kendryte.com/canmv/main/canmv/demo/index.html</a>.</p>
+<p>Después de instalar CanMV IDE, conecta Sentry2 a cualquier puerto USB de tu ordenador con un cable tipo C. Abre el software CanMV IDE y se mostrará la interfaz predeterminada con el programa "helloworld_1.py" cargado. Si no lo está lo tienes en "Archivo <span class="arithmatex">\(\rightarrow\)</span> Ejemplos <span class="arithmatex">\(\rightarrow\)</span> Basics". La interfaz debe verse así:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/interfaz_helloworld_1.png" data-desc-position="bottom"><img alt="Interfaz por defecto" src="../../img/sentry2/Sentry2MV/interfaz_helloworld_1.png"></a>  </p>
+<p>Haz clic en el icono de la esquina inferior izquierda marcado y el software se conectará automáticamente a la Sentry2. Si el ordenador ya está conectado a varios puertos serie, aparecerá un cuadro de diálogo para que selecciones el puerto serie correcto. Si no estás seguro de cuál es el correcto, verifícalo antes de continuar.</p>
+<p>Una vez encontrado el correcto, el proceso de conexión suele tardar entre 10 y 20 segundos, y la placa podría reiniciarse una vez durante este tiempo. ¡Ten paciencia!</p>
+<p>Hay cuatro configuraciones posibles. Por defecto, el IDE de CanMV utiliza el modo 3 para la conexión. Si la configuración de tu placa es diferente y no conecta, puedes probar diferentes configuraciones:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/modos_conex.png" data-desc-position="bottom"><img alt="Modos de conexión" src="../../img/sentry2/Sentry2MV/modos_conex.png"></a>  </p>
+<p>Haz clic en el botón verde para ejecutar el script activo. Normalmente, se puede ver la actividad de la cámara en tiempo real en el área de vista previa de la esquina superior derecha del IDE de CanMV, y también se mostrará en la pantalla LCD de la Sentry2.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/helloworld_1_eje.png" data-desc-position="bottom"><img alt="Programa helloworld_1.py en ejecución" src="../../img/sentry2/Sentry2MV/helloworld_1_eje.png"></a>  </p>
+<p>El terminal IDE de CanMV mostrará la salida del registro en tiempo real. Actualmente no se admite la entrada desde el terminal.</p>
+<p>El código del programa "helloworld_1.py" es:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Hello World Example</span>
+<span class="c1">#</span>
+<span class="c1"># Welcome to the CanMV IDE! Click on the green run arrow button below to run the script!</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">lcd</span>
+
+<span class="n">lcd</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>                          <span class="c1"># Init lcd display</span>
+<span class="n">lcd</span><span class="o">.</span><span class="n">clear</span><span class="p">(</span><span class="n">lcd</span><span class="o">.</span><span class="n">RED</span><span class="p">)</span>                  <span class="c1"># Clear lcd screen.</span>
+
+<span class="c1"># sensor.reset(dual_buff=True) # improve fps</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                      <span class="c1"># Reset and initialize the sensor.</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span> <span class="c1"># Set pixel format to RGB565 (or GRAYSCALE)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>   <span class="c1"># Set frame size to QVGA (320x240)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>     <span class="c1"># Wait for settings take effect.</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>                <span class="c1"># Create a clock object to track the FPS.</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>                    <span class="c1"># Update the FPS clock.</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>         <span class="c1"># Take a picture and return the image.</span>
+    <span class="n">lcd</span><span class="o">.</span><span class="n">display</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>                <span class="c1"># Display image on lcd.</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>              <span class="c1"># Note: CanMV Cam runs about half as fast when connected</span>
+                                    <span class="c1"># to the IDE. The FPS should increase once disconnected.</span>
+</code></pre></div>
+<p>Si sobre el área de código dejas quieto el cursor sobre cualquier orden se mostrará una ventana con ayuda e información de la misma. En la imagen se ve dicha ventana al situar el cursor sobre <code>sensor</code>.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ventana_ayuda.png" data-desc-position="bottom"><img alt="Ventana con ayuda e información" src="../../img/sentry2/Sentry2MV/ventana_ayuda.png"></a>  </p>
+<h3 id="seguimiento-de-color"><font color="#AA0000"><strong>Seguimiento de color</strong></font><a class="headerlink" href="#seguimiento-de-color" title="Permanent link">¶</a></h3>
+<p>Para reconocer bloques de un color específico con CanMV se dispone de un método denominado <code>find_blobs</code> que se invoca de la siguiente forma:</p>
+<div class="highlight"><pre><span></span><code><span class="n">image</span><span class="o">.</span><span class="n">find_blobs</span><span class="p">(</span><span class="n">thresholds</span><span class="p">,</span> <span class="n">roi</span><span class="o">=</span><span class="n">Auto</span><span class="p">,</span> <span class="n">x_stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">y_stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">area_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">pixels_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">merge</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">threshold_cb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">merge_cb</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="umbral-de-color"><font color="#0000FF"><strong>Umbral de color</strong></font><a class="headerlink" href="#umbral-de-color" title="Permanent link">¶</a></h4>
+<p>La estructura del umbral de color se define de la siguiente manera:</p>
+<div class="admonition quote">
+<p>red = (minL, maxL, minA, maxA, minB, maxB)</p>
+</div>
+<p>El espacio de color Lab utilizado aquí es un espacio de color cuya dimensión L representa el brillo y las dimensiones a y b representan la oposición de color. Se basa en las coordenadas del espacio de color CIE XYZ, comprimidas no linealmente. Los valores de la tupla son los valores máximo y mínimo del espacio de color Lab.</p>
+<div class="admonition tip">
+<p class="admonition-title">El sistema de color CIE XYZ</p>
+<p>El sistema de color CIE XYZ, o espacio de color CIE 1931, es un modelo de color estándar que representa todos los colores visibles por el ojo humano utilizando tres primarios imaginarios (X, Y, Z) en lugar de colores reales como el rojo, verde y azul. El valor 'Y' representa la luminancia, mientras que los valores 'x' e 'y' (derivados de X, Y, Z) especifican un punto en un diagrama de cromaticidad bidimensional, proporcionando un marco de referencia para la medición y comparación de colores.</p>
+</div>
+<h4 id="configurar-parametros"><font color="#0000FF"><strong>Configurar parámetros</strong></font><a class="headerlink" href="#configurar-parametros" title="Permanent link">¶</a></h4>
+<p>Si ajustamos los parámetros de umbral a simple vista, la depuración es una tarea muy laboriosa. El editor de umbrales integrado en CanMV IDE facilita la configuración de los ajustes de umbral.</p>
+<p>En primer lugar, ejecuta el programa para adquirir una imagen. Posteriormente, haz clic en "Herramientas <span class="arithmatex">\(\rightarrow\)</span> Visión de máquina <span class="arithmatex">\(\rightarrow\)</span> Editor de umbrales" y selecciona "Memoria intermedia de trama" en la ubicación de la imagen de origen.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/umbrales.png" data-desc-position="bottom"><img alt="Acceso al Editor de umbrales" src="../../img/sentry2/Sentry2MV/umbrales.png"></a>  </p>
+<p>Nos aparecerá la ventana "Editor de umbrales - CanMV IDE" en la que podemos arrastrar los controles deslizantes para ajustar el umbral y observar el área de vista previa hasta que el área de vista previa solo conserve el área que queremos detectar y registrar el valor en este momento.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/edit_umbrales.png" data-desc-position="bottom"><img alt="Editor de umbrales - CanMV IDE" src="../../img/sentry2/Sentry2MV/edit_umbrales.png"></a>  </p>
+<p>Es importante copiar y tener a mano los valores "Umbral de LAB": (13, 100, -6, 127, 18, 127)</p>
+<h4 id="ejemplo-de-configurar-parametros"><font color="#0000FF"><strong>Ejemplo de configurar parámetros</strong></font><a class="headerlink" href="#ejemplo-de-configurar-parametros" title="Permanent link">¶</a></h4>
+<p>El siguiente ejemplo demuestra cómo CanMV detecta bloques rojos en un teléfono dibujando un rectángulo donde detecta el rojo establecido.</p>
+<p>Ya usamos el "Editor de Umbrales" para determinar el valor de umbral adecuado y lo pegamos en el campo de umbrales del programa de ejemplo. Simplemente haz clic en Ejecutar para comenzar a rastrear los bloques. y en la pantalla del ordenador se verá algo como:</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ej_edit_umbrales.png" data-desc-position="bottom"><img alt="Ejemplo de configurar parámetros" src="../../img/sentry2/Sentry2MV/ej_edit_umbrales.png"></a><br>
+<strong><em><a href="../../img/sentry2/Sentry2MV/cambiar_umbral.py">Descargar el programa</a></em></strong></p>
+<p>El código del programa es el siguiente:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="c1"># Cambiar el umbral</span>
+
+<span class="n">thresholds</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">127</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">127</span><span class="p">)]</span> <span class="c1"># Valores obtenidos en el Editor de umbrales</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_auto_gain</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># must be turned off for color tracking</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_auto_whitebal</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># must be turned off for color tracking</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">blob</span> <span class="ow">in</span> <span class="n">img</span><span class="o">.</span><span class="n">find_blobs</span><span class="p">(</span><span class="n">thresholds</span><span class="p">,</span> <span class="n">pixels_threshold</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">area_threshold</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+                               <span class="n">merge</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">blob</span><span class="o">.</span><span class="n">code</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">draw_rectangle</span><span class="p">(</span><span class="n">blob</span><span class="o">.</span><span class="n">rect</span><span class="p">())</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">draw_cross</span><span class="p">(</span><span class="n">blob</span><span class="o">.</span><span class="n">cx</span><span class="p">(),</span> <span class="n">blob</span><span class="o">.</span><span class="n">cy</span><span class="p">())</span>
+            <span class="n">img</span><span class="o">.</span><span class="n">draw_keypoints</span><span class="p">([(</span><span class="n">blob</span><span class="o">.</span><span class="n">cx</span><span class="p">(),</span> <span class="n">blob</span><span class="o">.</span><span class="n">cy</span><span class="p">(),</span>
+                                 <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">blob</span><span class="o">.</span><span class="n">rotation</span><span class="p">())))],</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">clock</span><span class="o">.</span><span class="n">fps</span><span class="p">())</span>
+</code></pre></div>
+<h3 id="dibujo"><font color="#AA0000"><strong>Dibujo</strong></font><a class="headerlink" href="#dibujo" title="Permanent link">¶</a></h3>
+<p>Como hemos visto en el ejemplo anterior y en todo lo visto sobre Sentry2, suele ser necesario mostrar los resultados de detección o reconocimiento en tiempo real dentro de una imagen para proporcionar retroalimentación al usuario. CanMV también proporciona métodos para cumplir con este requisito.</p>
+<h4 id="metodos"><font color="#0000FF"><strong>Métodos</strong></font><a class="headerlink" href="#metodos" title="Permanent link">¶</a></h4>
+<p>Están disponibles los siguientes métodos:</p>
+<ul>
+<li><strong>draw_line (dibujar línea)</strong>. Dibuja una línea recta en la imagen.</li>
+</ul>
+<div class="admonition quote">
+<div class="highlight"><pre><span></span><code><span class="n">image</span><span class="o">.</span><span class="n">draw_line</span><span class="p">(</span><span class="n">line_tuple</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">White</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<p>El formato de line_tuple es (x0, y0, x1, y1), lo que dibuja una línea recta desde (x0, y0) a (x1, y1). El color puede ser un valor de escala de grises (0-255) o una tupla de valores de color (r, g, b). El valor predeterminado es blanco.</p>
+<ul>
+<li><strong>draw_rectangle (dibuja marco)</strong>. Dibuja un cuadrado o rectangular en la imagen.</li>
+</ul>
+<div class="admonition quote">
+<div class="highlight"><pre><span></span><code><span class="n">image</span><span class="o">.</span><span class="n">draw_rectangle</span><span class="p">(</span><span class="n">line_tuple</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">White</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<p>El formato de line_tuple es (x0, y0, x1, y1), lo que dibuja una línea recta desde (x0, y0) a (x1, y1). El color puede ser un valor de escala de grises (0-255) o una tupla de valores de color (r, g, b). El valor predeterminado es blanco.</p>
+<ul>
+<li><strong>draw_circle (dibuja círculo)</strong>. Dibuja un círculo en la imagen.</li>
+</ul>
+<div class="admonition quote">
+<div class="highlight"><pre><span></span><code><span class="n">image</span><span class="o">.</span><span class="n">draw_circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">White</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<p>x,y son las coordenadas del centro del círculo y radius es el radio del círculo.</p>
+<ul>
+<li><strong>draw_cross (dibuja aspa)</strong>. Dibuja un aspa o cruz en la imagen.</li>
+</ul>
+<div class="admonition quote">
+<div class="highlight"><pre><span></span><code><span class="n">image</span><span class="o">.</span><span class="n">draw_string</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">White</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<p>x,y son coordenadas y size es el tamaño de ambos lados de la cruz.</p>
+<ul>
+<li><strong>draw_string (escribir cadena)</strong>. Dibuja una cadena de 8x10 píxeles comenzando en la posición (x,y) en la imagen.</li>
+</ul>
+<p>x,y son las coordenadas iniciales. Text es el texto o cadena que se dibujará. Puedes usar \n, \r o \r\n para mover el cursor a la siguiente línea.</p>
+<h4 id="ejemplo-de-dibujo"><font color="#0000FF"><strong>Ejemplo de dibujo</strong></font><a class="headerlink" href="#ejemplo-de-dibujo" title="Permanent link">¶</a></h4>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ej_dibujo.png" data-desc-position="bottom"><img alt="Ejemplo de dibujo" src="../../img/sentry2/Sentry2MV/ej_dibujo.png"></a><br>
+<strong><em><a href="../../img/sentry2/Sentry2MV/Dibujo.py">Descargar el programa</a></em></strong></p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">draw_line</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="mi">200</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">draw_line</span><span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">70</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">draw_rectangle</span><span class="p">((</span><span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">81</span><span class="p">,</span> <span class="mi">61</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">255</span><span class="p">))</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">draw_circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">255</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">draw_cross</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="mi">60</span><span class="p">,</span><span class="n">size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="mi">255</span><span class="p">,</span><span class="mi">0</span><span class="p">))</span>
+    <span class="n">img</span><span class="o">.</span><span class="n">draw_string</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"Ejemplo de dibujo"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="mi">255</span><span class="p">,</span><span class="mi">255</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="apriltags"><font color="#AA0000"><strong>AprilTags</strong></font><a class="headerlink" href="#apriltags" title="Permanent link">¶</a></h3>
+<h4 id="generalidades"><font color="#0000FF"><strong>Generalidades</strong></font><a class="headerlink" href="#generalidades" title="Permanent link">¶</a></h4>
+<p>AprilTag es un sistema fiducial visual que se puede utilizar para una variedad de tareas, incluidas la robótica y la calibración de cámaras.</p>
+<p>La etiqueta se puede imprimir directamente desde una impresora y el programa de detección AprilTag puede calcular la posición precisa, la orientación y la identificación en relación con la cámara.</p>
+<p>Los tipos de etiquetas AprilTags se agrupan por familias y, en el caso de la edición Consumer, son las siguientes:</p>
+<ul>
+<li>TAG16H5 → 0 a 29</li>
+<li>TAG25H9 → 0 a 34</li>
+<li>TAG36H11 → 0 a 586</li>
+</ul>
+<p>Es decir, hay 30 etiquetas en la familia TAG16H5, cada una con un ID correspondiente, que va de 0 a 29. ¿Cuáles son las diferencias entre las distintas familias? Por ejemplo, en TAG16H5 el área efectiva es un cuadrado de 4x4, mientras que en TAG36H11 es un cuadrado de 6x6, por lo que puede verse desde más lejos. Sin embargo para la TAG16H5, la tasa de error es bastante mayor que la tasa de error de TAG36H11 porque esta última tiene más información para la suma de comprobación. Por lo tanto, a menos que exista una razón de peso, se recomienda usar la TAG36H11.</p>
+<p>En el apartado <a href="https://fgcoca.github.io/GuiasFundamentales/Sentry2/vision/#id3-apriltag-etiquetas">Algoritmos <span class="arithmatex">\(\rightarrow\)</span> Apriltag <span class="arithmatex">\(^{*}\)</span> (etiquetas)</a> se encuentra toda la información sobre el tema y como obtener y generar estas etiquetas.</p>
+<p>En CanMV también disponemos de un generador de etiquetas April que se encuentra en:</p>
+<p><strong>Herramientas <span class="arithmatex">\(\rightarrow\)</span> Visión de máquina <span class="arithmatex">\(\rightarrow\)</span> Generador de Apriltag</strong></p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/gen_april.png" data-desc-position="bottom"><img alt="Herramientas \(\rightarrow\) Visión de máquina \(\rightarrow\) Generador de Apriltag" src="../../img/sentry2/Sentry2MV/gen_april.png"></a>  </p>
+<p>Una vez escogida la familia tenemos la posibilidad de generar todas o las indicadas entre los valores y también podemos hacer que se incluya la familia y el ID de la etiqueta o que no se incluya.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/gen_april_opc.png" data-desc-position="bottom"><img alt="Herramientas \(\rightarrow\) Visión de máquina \(\rightarrow\) Generador de Apriltag" src="../../img/sentry2/Sentry2MV/gen_april_opc.png"></a>  </p>
+<p>Después de generarlo, puedes imprimirlo o usarlo en la pantalla para visualizarlo, aunque puede haber reflejos que impidan la lectura correcta.</p>
+<h4 id="ejemplo-de-apriltags"><font color="#0000FF"><strong>Ejemplo de AprilTags</strong></font><a class="headerlink" href="#ejemplo-de-apriltags" title="Permanent link">¶</a></h4>
+<p>En la imagen podemos apreciar como se ha activado el "Terminal serie" para visualizar los resultados de la detección.</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/sentry2/Sentry2MV/ej_AprilTags.png" data-desc-position="bottom"><img alt="Ejemplo de AprilTags" src="../../img/sentry2/Sentry2MV/ej_AprilTags.png"></a><br>
+<strong><em><a href="../../img/sentry2/Sentry2MV/Apriltags.py">Descargar el programa</a></em></strong></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ejemplo de AprilTags</span>
+<span class="c1">#</span>
+<span class="c1"># Ejemplo demostrativo del uso de AprilTags en CanMV</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sensor</span><span class="o">,</span><span class="w"> </span><span class="nn">image</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_pixformat</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">RGB565</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_framesize</span><span class="p">(</span><span class="n">sensor</span><span class="o">.</span><span class="n">QQVGA</span><span class="p">)</span> <span class="c1"># Si la resolución es mayor, nos quedamos sin memoria</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">skip_frames</span><span class="p">(</span><span class="n">time</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_auto_gain</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># Esta función debe desactivarse para evitar que el procesamiento de imágenes</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">set_auto_whitebal</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">clock</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">clock</span><span class="p">()</span>
+
+<span class="c1"># El código apriltag admite hasta 3 familias de etiquetas  (version Consumer) que pueden procesarse simultáneamente.</span>
+<span class="c1"># El objeto etiquetado devuelto tendrá su familia etiquetada y su id dentro de la familia etiquetada</span>
+
+<span class="n">tag_families</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">tag_families</span> <span class="o">|=</span> <span class="n">image</span><span class="o">.</span><span class="n">TAG16H5</span>
+<span class="n">tag_families</span> <span class="o">|=</span> <span class="n">image</span><span class="o">.</span><span class="n">TAG25H9</span>
+<span class="n">tag_families</span> <span class="o">|=</span> <span class="n">image</span><span class="o">.</span><span class="n">TAG36H11</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">family_name</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">family</span><span class="p">()</span> <span class="o">==</span> <span class="n">image</span><span class="o">.</span><span class="n">TAG16H5</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"TAG16H5"</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">family</span><span class="p">()</span> <span class="o">==</span> <span class="n">image</span><span class="o">.</span><span class="n">TAG25H9</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"TAG25H9"</span>
+    <span class="k">if</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">family</span><span class="p">()</span> <span class="o">==</span> <span class="n">image</span><span class="o">.</span><span class="n">TAG36H11</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"TAG36H11"</span>
+
+<span class="k">while</span><span class="p">(</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">()</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">snapshot</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">img</span><span class="o">.</span><span class="n">find_apriltags</span><span class="p">(</span><span class="n">families</span><span class="o">=</span><span class="n">tag_families</span><span class="p">):</span> <span class="c1"># Si no se indica ninguna familia, por defecto TAG36H11</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">draw_rectangle</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">rect</span><span class="p">(),</span> <span class="n">color</span> <span class="o">=</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">draw_cross</span><span class="p">(</span><span class="n">tag</span><span class="o">.</span><span class="n">cx</span><span class="p">(),</span> <span class="n">tag</span><span class="o">.</span><span class="n">cy</span><span class="p">(),</span> <span class="n">color</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="n">print_args</span> <span class="o">=</span> <span class="p">(</span><span class="n">family_name</span><span class="p">(</span><span class="n">tag</span><span class="p">),</span> <span class="n">tag</span><span class="o">.</span><span class="n">id</span><span class="p">(),</span> <span class="p">(</span><span class="mi">180</span> <span class="o">*</span> <span class="n">tag</span><span class="o">.</span><span class="n">rotation</span><span class="p">())</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Familia Apriltag </span><span class="si">%s</span><span class="s2">, ID de la tarjeta </span><span class="si">%d</span><span class="s2">, rotacion </span><span class="si">%f</span><span class="s2"> (grados)"</span> <span class="o">%</span> <span class="n">print_args</span><span class="p">)</span>
+    <span class="n">sleep</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+   <span class="c1"># print(clock.fps())</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © Copyright y copia; 2025 Federico Coca – <a href="#consent">Cambiar configuración de cookies</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden="">
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>Consentimiento de cookies</h4>
+<p>Se utilizan cookies para reconocer las visitas repetidas y sus preferencias, así como para medir la eficacia de nuestra documentación y si los usuarios encuentran lo que buscan. Al aceptar, nos ayuda a mejorar nuestra documentación.</p>
+<input class="md-toggle" type="checkbox" id="__settings">
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked="">
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Aceptar</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">Rechazar</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Gestionar cookies</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs.sticky", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../plugins/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
